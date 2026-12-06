@@ -314,20 +314,16 @@
         <button id="createRoom" class="primary">Tạo phòng mới</button>
         <div id="teacherMsg" class="notice hidden" role="status"></div>
         <div id="newRoom" class="hidden" style="margin-top:14px"><p class="small">Mã phòng cho sinh viên</p><div id="newRoomCode" class="code"></div><p class="small">Chiếu mã này hoặc đọc cho sinh viên.</p></div>
-        <div id="qrSection" class="hidden" style="margin-top:14px">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center">
-            <div>
-              <h3 style="color:var(--blue)">QR — Nhóm sinh viên</h3>
-              <p class="small">Quét để vào bài nhóm (mã phòng tự điền).</p>
-              <img id="qrImgGroup" alt="QR Code Nhóm" style="border:1px solid var(--line);border-radius:12px;max-width:200px;margin:8px auto">
-              <p id="qrLinkGroup" class="small" style="word-break:break-all"></p>
-            </div>
-            <div>
-              <h3 style="color:var(--navy)">QR — Prompt Battle</h3>
-              <p class="small">Quét để vào chấm prompt cá nhân.</p>
-              <img id="qrImg" alt="QR Code Prompt Battle" style="border:1px solid var(--line);border-radius:12px;max-width:200px;margin:8px auto">
-              <p id="qrLink" class="small" style="word-break:break-all"></p>
-            </div>
+        <div id="qrSection" class="hidden" style="margin-top:14px;text-align:center">
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px">
+            <button class="secondary" id="qrBtnGroup" onclick="showQR('group')" style="font-weight:800">QR Nhóm sinh viên</button>
+            <button class="secondary" id="qrBtnBattle" onclick="showQR('battle')">QR Prompt Battle</button>
+          </div>
+          <div id="qrDisplay">
+            <h3 id="qrTitle" style="color:var(--blue)"></h3>
+            <p id="qrDesc" class="small"></p>
+            <img id="qrActiveImg" alt="QR Code" style="border:1px solid var(--line);border-radius:12px;max-width:280px;margin:8px auto">
+            <p id="qrActiveLink" class="small" style="word-break:break-all"></p>
           </div>
         </div>
       </div>
@@ -626,16 +622,28 @@ $("createRoom").addEventListener("click",async()=>{
     msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
     $("screenRoom").value=d.code;
     const base=location.origin+location.pathname;
-    const qrApi="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=";
-    const groupUrl=base+"?tab=wizard&room="+d.code;
-    $("qrImgGroup").src=qrApi+encodeURIComponent(groupUrl);
-    $("qrLinkGroup").textContent=groupUrl;
-    const qrUrl=base+"?tab=scoring&room="+d.code;
-    $("qrImg").src=qrApi+encodeURIComponent(qrUrl);
-    $("qrLink").textContent=qrUrl;
+    window._qrData={
+      group:{url:base+"?tab=wizard&room="+d.code,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
+      battle:{url:base+"?tab=scoring&room="+d.code,title:"QR — Prompt Battle",desc:"Sinh viên quét để vào chấm prompt cá nhân.",color:"var(--navy)"}
+    };
     $("qrSection").classList.remove("hidden");
+    showQR("group");
   }catch(e){msg("teacherMsg",e.message,"error");}finally{btn.disabled=false;}
 });
+
+function showQR(key){
+  const d=window._qrData[key];if(!d)return;
+  $("qrTitle").textContent=d.title;$("qrTitle").style.color=d.color;
+  $("qrDesc").textContent=d.desc;
+  $("qrActiveImg").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(d.url);
+  $("qrActiveLink").textContent=d.url;
+  $("qrBtnGroup").style.fontWeight=key==="group"?"800":"";
+  $("qrBtnGroup").style.borderColor=key==="group"?"var(--blue)":"";
+  $("qrBtnGroup").style.color=key==="group"?"var(--blue)":"";
+  $("qrBtnBattle").style.fontWeight=key==="battle"?"800":"";
+  $("qrBtnBattle").style.borderColor=key==="battle"?"var(--navy)":"";
+  $("qrBtnBattle").style.color=key==="battle"?"var(--navy)":"";
+}
 
 // Timer
 let timerSec=900,timerID=null,timerRunning=false;
