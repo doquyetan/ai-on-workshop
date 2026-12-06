@@ -963,22 +963,22 @@ async function loadBattleBoard(){
   try{
     const d=await callApi("list-scores",{code},10000);
     if(!d.items.length){$("battleBoard").innerHTML="<div class='card muted'>Chưa có bài nộp Prompt Battle.</div>";return;}
-    const labels={boi_canh:"BC",doi_tuong:"ĐT",nhiem_vu:"NV",gioi_han:"GH",dinh_dang:"ĐD"};
+    const labels={boi_canh:{name:"Bối cảnh",color:"#2563eb"},doi_tuong:{name:"Đối tượng",color:"#059669"},nhiem_vu:{name:"Nhiệm vụ",color:"#d97706"},gioi_han:{name:"Giới hạn",color:"#7c3aed"},dinh_dang:{name:"Định dạng",color:"#dc2626"}};
     let html=d.items.map((it,i)=>{
       const medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"";
       const sc=it.scores||{};
-      const bars=Object.entries(labels).map(([k,l])=>{
+      const bars=Object.entries(labels).map(([k,cfg])=>{
         const v=sc[k]?.score||0;
-        return `<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:24px;font-weight:700">${l}</span><div style="flex:1;background:var(--line);border-radius:4px;height:6px;overflow:hidden"><div style="background:var(--blue);height:100%;width:${v*10}%"></div></div><span>${v}</span></div>`;
+        return `<div style="display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0"><span style="width:72px;font-weight:700;color:${cfg.color}">${cfg.name}</span><div style="flex:1;background:var(--line);border-radius:4px;height:8px;overflow:hidden"><div style="background:${cfg.color};height:100%;width:${v*10}%;border-radius:4px"></div></div><span style="font-weight:700;min-width:28px;text-align:right">${v}/10</span></div>`;
       }).join("");
       return `<article class="submission" style="${i<3?"border-color:var(--blue);border-width:2px":""}">
         <div class="team">${medal} #${i+1} · ${esc(it.student_name)} · <span style="font-weight:400;text-transform:none">${esc(it.major||"")}</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0">
-          <div style="font:800 28px/1 ui-monospace;color:${it.total_score>=40?"var(--green)":it.total_score>=25?"var(--blue)":"var(--red)"}">${it.total_score}/50</div>
-          <div style="flex:1;max-width:200px;margin-left:16px">${bars}</div>
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:16px;margin:10px 0;flex-wrap:wrap">
+          <div style="font:800 32px/1 ui-monospace;color:${it.total_score>=40?"var(--green)":it.total_score>=25?"var(--blue)":"var(--red)"}">${it.total_score}/50</div>
+          <div style="flex:1;min-width:220px">${bars}</div>
         </div>
-        <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--blue)">Xem prompt</summary><div class="answer" style="margin-top:6px;max-height:180px">${esc(it.prompt_text)}</div></details>
-        <div class="small" style="margin-top:6px"><strong>Nhận xét:</strong> ${esc(it.feedback)}</div>
+        <details open style="margin-top:8px"><summary style="cursor:pointer;font-size:14px;font-weight:700;color:var(--blue)">Prompt gốc</summary><div class="answer" style="margin-top:8px;max-height:none;white-space:pre-wrap;font-size:14px;line-height:1.7;padding:14px">${esc(it.prompt_text)}</div></details>
+        <div style="margin-top:8px;font-size:14px;line-height:1.6;background:#f8fafd;border-radius:9px;padding:10px 14px"><strong>Nhận xét:</strong> ${esc(it.feedback)}</div>
       </article>`;
     }).join("");
     $("battleBoard").innerHTML=`<div class="submissions">${html}</div>`;
