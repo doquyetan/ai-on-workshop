@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
     if (body.action === "list-scores") {
       const { data, error } = await db
         .from("prompt_scores")
-        .select("id,student_name,prompt_text,scores,feedback,total_score,created_at")
+        .select("id,student_name,major,prompt_text,scores,feedback,total_score,created_at")
         .eq("session_id", session.id)
         .order("total_score", { ascending: false })
         .limit(60);
@@ -146,9 +146,10 @@ Deno.serve(async (req) => {
     // --- Score a prompt ---
     if (body.action === "score-prompt") {
       const studentName = clean(body.student_name, 50);
+      const major = clean(body.major, 100);
       const promptText = clean(body.prompt_text, 2000);
       if (!studentName || studentName.length < 2)
-        return json({ error: "Nhập tên hoặc biệt danh (ít nhất 2 ký tự)." }, 400);
+        return json({ error: "Nhập họ và tên (ít nhất 2 ký tự)." }, 400);
       if (promptText.length < 12)
         return json({ error: "Prompt cần ít nhất 12 ký tự." }, 400);
 
@@ -224,6 +225,7 @@ Deno.serve(async (req) => {
         .insert({
           session_id: session.id,
           student_name: studentName,
+          major,
           prompt_text: promptText,
           scores,
           feedback,

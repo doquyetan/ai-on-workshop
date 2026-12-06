@@ -314,6 +314,12 @@
         <button id="createRoom" class="primary">Tạo phòng mới</button>
         <div id="teacherMsg" class="notice hidden" role="status"></div>
         <div id="newRoom" class="hidden" style="margin-top:14px"><p class="small">Mã phòng cho sinh viên</p><div id="newRoomCode" class="code"></div><p class="small">Chiếu mã này hoặc đọc cho sinh viên.</p></div>
+        <div id="qrSection" class="hidden" style="margin-top:14px;text-align:center">
+          <h3>QR Code — Prompt Battle</h3>
+          <p class="small">Sinh viên quét mã để vào trang Chấm Prompt với mã phòng tự điền.</p>
+          <img id="qrImg" alt="QR Code Prompt Battle" style="border:1px solid var(--line);border-radius:12px;max-width:250px;margin:8px auto">
+          <p id="qrLink" class="small" style="word-break:break-all"></p>
+        </div>
       </div>
       <div id="teacherTools" class="card narrow hidden">
         <h2>Bộ đếm thời gian</h2>
@@ -340,13 +346,18 @@
     <section id="screen" class="panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-          <div><h1>Màn hình các nhóm</h1><p class="muted">Kết quả xuất hiện tự động sau khi nhóm gửi.</p></div>
+          <div><h1>Màn hình chung</h1><p class="muted">Kết quả xuất hiện tự động.</p></div>
           <div><label for="screenRoom">Mã phòng</label><input id="screenRoom" maxlength="8" placeholder="Nhập mã phòng" style="min-width:150px"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin:12px 0">
+          <button class="secondary" id="screenTabGroup" onclick="switchScreenView('group')" style="font-weight:800;border-color:var(--blue);color:var(--blue)">Nhóm</button>
+          <button class="secondary" id="screenTabBattle" onclick="switchScreenView('battle')">Prompt Battle</button>
         </div>
         <div id="teamOverview" class="team-overview hidden"></div>
         <div id="screenMsg" class="notice hidden"></div>
       </div>
       <div id="submissions" class="submissions"></div>
+      <div id="battleBoard" class="hidden"></div>
     </section>
 
     <!-- ===== CHẤM PROMPT ===== -->
@@ -354,13 +365,14 @@
       <div class="card narrow">
         <h1>Prompt Battle</h1>
         <p class="muted">Viết prompt tốt nhất để giải bài toán kinh doanh. AI chấm điểm theo 5 năng lực.</p>
-        <div class="notice warning small">Không nhập thông tin cá nhân (họ tên đầy đủ, SĐT, tài khoản).</div>
 
         <div id="scoreForm">
           <label for="scRoom">Mã phòng</label>
           <input id="scRoom" maxlength="8" placeholder="Nhập mã phòng" autocomplete="off">
-          <label for="scName">Tên hiển thị</label>
-          <input id="scName" maxlength="50" placeholder="Ví dụ: Minh N3, Lan nhóm 2…" autocomplete="off">
+          <label for="scName">Họ và tên</label>
+          <input id="scName" maxlength="50" placeholder="Ví dụ: Nguyễn Văn Minh" autocomplete="off">
+          <label for="scMajor">Chuyên ngành</label>
+          <input id="scMajor" maxlength="100" placeholder="Ví dụ: Quản trị kinh doanh, CNTT, Marketing…" autocomplete="off">
           <div class="notice" style="margin:14px 0;font-size:14px">
             <strong>Đề bài:</strong> Bạn có <strong>10 triệu đồng</strong> và <strong>2 tháng hè</strong>. Viết prompt yêu cầu AI giúp bạn lên kế hoạch kinh doanh phù hợp với sinh viên. Áp dụng 5 thành phần: <em>Bối cảnh, Đối tượng, Nhiệm vụ, Giới hạn, Định dạng</em>.
           </div>
@@ -545,7 +557,8 @@ $("wRoom").addEventListener("input",()=>{$("wRoom").value=$("wRoom").value.toUpp
 function showTab(panel){
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel===panel));
   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===panel));
-  if(panel==="screen") startScreen(); else stopScreen();
+  if(panel==="screen") startScreen();
+  else stopScreen();
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
 if(endpointReady){$("connection").textContent="Sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
@@ -686,6 +699,10 @@ $("createRoom").addEventListener("click",async()=>{
     $("teacherTools").classList.remove("hidden");
     msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
     $("screenRoom").value=d.code;
+    const qrUrl=location.origin+location.pathname+"?tab=scoring&room="+d.code;
+    $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(qrUrl);
+    $("qrLink").textContent=qrUrl;
+    $("qrSection").classList.remove("hidden");
   }catch(e){msg("teacherMsg",e.message,"error");}finally{btn.disabled=false;}
 });
 
@@ -783,7 +800,8 @@ async function loadSubmissions(){
     }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
   }catch(e){/* silent on screen refresh */}
 }
-function startScreen(){stopScreen();loadSubmissions();screenTimer=setInterval(loadSubmissions,3500);}
+function startScreen(){stopScreen();loadScreenData();screenTimer=setInterval(loadScreenData,3500);}
+function loadScreenData(){if(screenView==="battle") loadBattleBoard(); else loadSubmissions();}
 function stopScreen(){if(screenTimer){clearInterval(screenTimer);screenTimer=null;}}
 
 // ===== CHẤM PROMPT =====
@@ -793,15 +811,17 @@ charCounter("scPrompt","scPromptC",2000);
 async function submitScore(){
   const room=$("scRoom").value.trim().toUpperCase();
   const name=$("scName").value.trim();
+  const major=$("scMajor").value.trim();
   const prompt=$("scPrompt").value.trim();
   if(!room){msg("scoreMsg","Nhập mã phòng.","error");return;}
-  if(!name||name.length<2){msg("scoreMsg","Nhập tên hiển thị (ít nhất 2 ký tự).","error");return;}
+  if(!name||name.length<2){msg("scoreMsg","Nhập họ và tên (ít nhất 2 ký tự).","error");return;}
+  if(!major){msg("scoreMsg","Nhập chuyên ngành.","error");return;}
   if(prompt.length<12){msg("scoreMsg","Prompt cần ít nhất 12 ký tự.","error");return;}
 
   const btn=$("btnScore");btn.disabled=true;btn.textContent="Đang chấm điểm…";
   msg("scoreMsg","AI đang đọc và chấm điểm prompt của bạn…");
   try{
-    const d=await callApi("score-prompt",{code:room,student_name:name,prompt_text:prompt},45000);
+    const d=await callApi("score-prompt",{code:room,student_name:name,major:major,prompt_text:prompt},45000);
     $("scoreForm").classList.add("hidden");
     $("scoreResult").classList.remove("hidden");
     $("scoreTotal").textContent=d.total+"/50";
@@ -835,18 +855,73 @@ async function loadLeaderboard(){
   try{
     const d=await callApi("list-scores",{code},10000);
     if(!d.items.length){$("lbList").innerHTML="<p class='muted'>Chưa có bài nộp.</p>";return;}
-    let html="<table style='width:100%;border-collapse:collapse;font-size:14px'><thead><tr style='text-align:left;border-bottom:2px solid var(--line)'><th style='padding:8px 6px;width:40px'>#</th><th style='padding:8px 6px'>Tên</th><th style='padding:8px 6px;text-align:center'>Điểm</th><th style='padding:8px 6px'>Chi tiết</th></tr></thead><tbody>";
+    let html="<table style='width:100%;border-collapse:collapse;font-size:14px'><thead><tr style='text-align:left;border-bottom:2px solid var(--line)'><th style='padding:8px 6px;width:40px'>#</th><th style='padding:8px 6px'>Họ tên</th><th style='padding:8px 6px'>Chuyên ngành</th><th style='padding:8px 6px;text-align:center'>Điểm</th><th style='padding:8px 6px'>Chi tiết</th></tr></thead><tbody>";
     d.items.forEach((it,i)=>{
       const medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1;
       const sc=it.scores||{};
       const detail=[sc.boi_canh,sc.doi_tuong,sc.nhiem_vu,sc.gioi_han,sc.dinh_dang].map(x=>(x?.score??0)).join(" · ");
-      html+=`<tr style="border-bottom:1px solid var(--line)${i<3?";background:#f8fafd":""}"><td style="padding:8px 6px;font-weight:800">${medal}</td><td style="padding:8px 6px">${esc(it.student_name)}</td><td style="padding:8px 6px;text-align:center;font-weight:800;font-size:16px;color:${it.total_score>=40?"var(--green)":it.total_score>=25?"var(--blue)":"var(--red)"}">${it.total_score}/50</td><td style="padding:8px 6px" class="small">${detail}</td></tr>`;
+      html+=`<tr style="border-bottom:1px solid var(--line)${i<3?";background:#f8fafd":""}"><td style="padding:8px 6px;font-weight:800">${medal}</td><td style="padding:8px 6px">${esc(it.student_name)}</td><td style="padding:8px 6px" class="small">${esc(it.major||"")}</td><td style="padding:8px 6px;text-align:center;font-weight:800;font-size:16px;color:${it.total_score>=40?"var(--green)":it.total_score>=25?"var(--blue)":"var(--red)"}">${it.total_score}/50</td><td style="padding:8px 6px" class="small">${detail}</td></tr>`;
     });
     html+="</tbody></table>";
     html+=`<p class="small" style="margin-top:8px">${d.items.length} bài nộp · Chi tiết: Bối cảnh · Đối tượng · Nhiệm vụ · Giới hạn · Định dạng</p>`;
     $("lbList").innerHTML=html;
   }catch(e){$("lbList").innerHTML="<p class='error'>"+esc(e.message)+"</p>";}
 }
+
+// ===== SHARED SCREEN: VIEW TOGGLE =====
+let screenView="group";
+function switchScreenView(v){
+  screenView=v;
+  $("screenTabGroup").style.borderColor=v==="group"?"var(--blue)":"var(--line)";
+  $("screenTabGroup").style.color=v==="group"?"var(--blue)":"var(--ink)";
+  $("screenTabBattle").style.borderColor=v==="battle"?"var(--blue)":"var(--line)";
+  $("screenTabBattle").style.color=v==="battle"?"var(--blue)":"var(--ink)";
+  $("submissions").classList.toggle("hidden",v!=="group");
+  $("teamOverview").classList.toggle("hidden",v!=="group");
+  $("battleBoard").classList.toggle("hidden",v!=="battle");
+  if(v==="battle") loadBattleBoard();
+}
+
+async function loadBattleBoard(){
+  const code=$("screenRoom").value.trim().toUpperCase();if(!code)return;
+  try{
+    const d=await callApi("list-scores",{code},10000);
+    if(!d.items.length){$("battleBoard").innerHTML="<div class='card muted'>Chưa có bài nộp Prompt Battle.</div>";return;}
+    const labels={boi_canh:"BC",doi_tuong:"ĐT",nhiem_vu:"NV",gioi_han:"GH",dinh_dang:"ĐD"};
+    let html=d.items.map((it,i)=>{
+      const medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"";
+      const sc=it.scores||{};
+      const bars=Object.entries(labels).map(([k,l])=>{
+        const v=sc[k]?.score||0;
+        return `<div style="display:flex;align-items:center;gap:6px;font-size:12px"><span style="width:24px;font-weight:700">${l}</span><div style="flex:1;background:var(--line);border-radius:4px;height:6px;overflow:hidden"><div style="background:var(--blue);height:100%;width:${v*10}%"></div></div><span>${v}</span></div>`;
+      }).join("");
+      return `<article class="submission" style="${i<3?"border-color:var(--blue);border-width:2px":""}">
+        <div class="team">${medal} #${i+1} · ${esc(it.student_name)} · <span style="font-weight:400;text-transform:none">${esc(it.major||"")}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0">
+          <div style="font:800 28px/1 ui-monospace;color:${it.total_score>=40?"var(--green)":it.total_score>=25?"var(--blue)":"var(--red)"}">${it.total_score}/50</div>
+          <div style="flex:1;max-width:200px;margin-left:16px">${bars}</div>
+        </div>
+        <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--blue)">Xem prompt</summary><div class="answer" style="margin-top:6px;max-height:180px">${esc(it.prompt_text)}</div></details>
+        <div class="small" style="margin-top:6px"><strong>Nhận xét:</strong> ${esc(it.feedback)}</div>
+      </article>`;
+    }).join("");
+    $("battleBoard").innerHTML=`<div class="submissions">${html}</div>`;
+  }catch(e){$("battleBoard").innerHTML="<div class='card error'>"+esc(e.message)+"</div>";}
+}
+
+// ===== URL PARAMS =====
+(function(){
+  const p=new URLSearchParams(location.search);
+  const tab=p.get("tab");
+  const room=p.get("room");
+  if(tab) showTab(tab);
+  if(room){
+    const uc=room.toUpperCase();
+    $("wRoom").value=uc;
+    $("scRoom").value=uc;
+    $("screenRoom").value=uc;
+  }
+})();
 
 // ===== SLIDE NAV =====
 let curSlide=1;const totalSlides=7;
