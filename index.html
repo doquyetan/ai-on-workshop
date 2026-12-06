@@ -623,7 +623,7 @@ $("createRoom").addEventListener("click",async()=>{
     $("screenRoom").value=d.code;
     const base=location.origin+location.pathname;
     window._qrData={
-      group:{url:base+"?tab=wizard&room="+d.code,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
+      group:{url:base+"?tab=student&room="+d.code,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
       battle:{url:base+"?tab=scoring&room="+d.code,title:"QR — Prompt Battle",desc:"Sinh viên quét để vào chấm prompt cá nhân.",color:"var(--navy)"}
     };
     $("qrSection").classList.remove("hidden");
@@ -944,9 +944,10 @@ async function loadBattleBoard(){
 // ===== URL PARAMS =====
 (function(){
   const p=new URLSearchParams(location.search);
+  const tabAlias={wizard:"student",group:"student",scoring:"scoring",screen:"screen",guide:"guide",script:"script",setup:"teacher",teacher:"teacher",student:"student"};
   const tab=p.get("tab");
   const room=p.get("room");
-  if(tab) showTab(tab);
+  if(tab) showTab(tabAlias[tab]||tab);
   if(room){
     const uc=room.toUpperCase();
     $("wRoom").value=uc;
