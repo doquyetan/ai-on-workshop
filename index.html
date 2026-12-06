@@ -489,8 +489,10 @@ $("wRoom").addEventListener("input",()=>{$("wRoom").value=$("wRoom").value.toUpp
 function showTab(panel){
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel===panel));
   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===panel));
-  if(panel==="screen") startScreen();
-  else stopScreen();
+  if(panel==="screen"){
+    if(teacherRoom&&!$("screenRoom").value) $("screenRoom").value=teacherRoom;
+    startScreen();
+  } else stopScreen();
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
 if(endpointReady){$("connection").textContent="Sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
@@ -620,13 +622,15 @@ document.querySelectorAll(".preset-btn").forEach(btn=>btn.addEventListener("clic
 }));
 
 // ===== GIẢNG VIÊN =====
-let teacherRoom="",teacherPin="";
+let teacherRoom=sessionStorage.getItem("aion_room")||"";
+let teacherPin=sessionStorage.getItem("aion_pin")||"";
 
 $("createRoom").addEventListener("click",async()=>{
   const btn=$("createRoom");btn.disabled=true;
   try{
     const d=await callApi("create-session",{pin:$("pin").value});
     teacherRoom=d.code;teacherPin=$("pin").value;
+    sessionStorage.setItem("aion_room",d.code);sessionStorage.setItem("aion_pin",teacherPin);
     $("newRoomCode").textContent=d.code;$("newRoom").classList.remove("hidden");
     $("teacherTools").classList.remove("hidden");
     msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
@@ -958,11 +962,11 @@ async function loadBattleBoard(){
   const tab=p.get("tab");
   const room=p.get("room");
   if(tab) showTab(tabAlias[tab]||tab);
-  if(room){
-    const uc=room.toUpperCase();
-    $("wRoom").value=uc;
-    $("scRoom").value=uc;
-    $("screenRoom").value=uc;
+  const code=room?room.toUpperCase():teacherRoom;
+  if(code){
+    $("wRoom").value=code;
+    $("scRoom").value=code;
+    $("screenRoom").value=code;
   }
 })();
 
