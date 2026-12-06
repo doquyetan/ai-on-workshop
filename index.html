@@ -41,10 +41,10 @@
     <nav class="tabs" aria-label="Chọn màn hình">
       <button class="tab" data-panel="guide">Hướng dẫn</button>
       <button class="tab active" data-panel="student">Nhóm sinh viên</button>
-      <button class="tab" data-panel="teacher">Giảng viên</button>
       <button class="tab" data-panel="screen">Màn hình chung</button>
       <button class="tab" data-panel="scoring">Chấm Prompt</button>
       <button class="tab" data-panel="script">Kịch bản</button>
+      <button class="tab" data-panel="teacher" style="opacity:.6;font-size:13px">Setup</button>
     </nav>
 
     <!-- ===== HƯỚNG DẪN ===== -->
@@ -309,7 +309,7 @@
     <!-- ===== GIẢNG VIÊN ===== -->
     <section id="teacher" class="panel">
       <div class="card narrow">
-        <h1>Điều phối</h1><p class="muted">Tạo phòng, quản lý thời gian và theo dõi hoạt động.</p>
+        <h1>Setup</h1><p class="muted">Tạo phòng, quản lý thời gian và theo dõi hoạt động.</p>
         <label for="pin">Mã điều phối</label><input id="pin" type="password" autocomplete="current-password" placeholder="Mã do quản trị viên cấu hình">
         <button id="createRoom" class="primary">Tạo phòng mới</button>
         <div id="teacherMsg" class="notice hidden" role="status"></div>
@@ -447,7 +447,7 @@
             <span class="tl-time" style="color:var(--green)">8:40 – 9:25</span>
           </div>
           <div class="steps">
-            <div><strong>8:40</strong> — Mở tab <em>Giảng viên</em>. Nhập PIN, bấm "Tạo phòng mới".</div>
+            <div><strong>8:40</strong> — Mở tab <em>Setup</em>. Nhập PIN, bấm "Tạo phòng mới".</div>
             <div>Chiếu mã phòng lên projector. Nói: <em>"Mở link trên điện thoại, nhập mã phòng, chọn nhóm."</em></div>
             <div><strong>8:42</strong> — Mở tab <em>Màn hình chung</em> trên projector (nhập mã phòng).</div>
             <div>Bật timer 15 phút cho lượt 1.</div>
@@ -502,7 +502,7 @@
             <div style="padding-left:16px">3. <strong>Lặp lại và cải thiện</strong> — lượt 3 tốt hơn lượt 1, kinh doanh cũng vậy</div>
             <div><strong>10:20</strong> — Q&A. Cho SV hỏi. Gợi ý: <em>"Bạn nào đã có ý tưởng kinh doanh muốn thử?"</em></div>
             <div><strong>10:25</strong> — Chụp hình chung. Chia sẻ QR code link app để SV dùng lại.</div>
-            <div><strong>10:30</strong> — Kết thúc. Bấm "Đóng phòng" trong tab Giảng viên. Tải bản tổng hợp (.txt).</div>
+            <div><strong>10:30</strong> — Kết thúc. Bấm "Đóng phòng" trong tab Setup. Tải bản tổng hợp (.txt).</div>
           </div>
         </div>
 
