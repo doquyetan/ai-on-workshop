@@ -622,15 +622,26 @@ document.querySelectorAll(".preset-btn").forEach(btn=>btn.addEventListener("clic
 }));
 
 // ===== GIẢNG VIÊN =====
-let teacherRoom=sessionStorage.getItem("aion_room")||"";
-let teacherPin=sessionStorage.getItem("aion_pin")||"";
+let teacherRoom=localStorage.getItem("aion_room")||"";
+let teacherPin=localStorage.getItem("aion_pin")||"";
+if(teacherRoom){
+  $("newRoomCode").textContent=teacherRoom;$("newRoom").classList.remove("hidden");
+  $("teacherTools").classList.remove("hidden");$("pin").value=teacherPin;
+  msg("teacherMsg","Phòng đang mở: "+teacherRoom,"success");
+  const base=location.origin+location.pathname;
+  window._qrData={
+    group:{url:base+"?tab=student&room="+teacherRoom,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
+    battle:{url:base+"?tab=scoring&room="+teacherRoom,title:"QR — Prompt Battle",desc:"Sinh viên quét để vào chấm prompt cá nhân.",color:"var(--navy)"}
+  };
+  $("qrSection").classList.remove("hidden");showQR("group");
+}
 
 $("createRoom").addEventListener("click",async()=>{
   const btn=$("createRoom");btn.disabled=true;
   try{
     const d=await callApi("create-session",{pin:$("pin").value});
     teacherRoom=d.code;teacherPin=$("pin").value;
-    sessionStorage.setItem("aion_room",d.code);sessionStorage.setItem("aion_pin",teacherPin);
+    localStorage.setItem("aion_room",d.code);localStorage.setItem("aion_pin",teacherPin);
     $("newRoomCode").textContent=d.code;$("newRoom").classList.remove("hidden");
     $("teacherTools").classList.remove("hidden");
     msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
@@ -689,6 +700,7 @@ $("closeRoomBtn").addEventListener("click",async()=>{
     await callApi("close-session",{code:teacherRoom,pin:teacherPin});
     msg("toolsMsg","Phòng đã đóng. Sinh viên không thể gửi bài mới.","success");
     btn.textContent="Đã đóng";
+    localStorage.removeItem("aion_room");localStorage.removeItem("aion_pin");
   }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
 });
 
