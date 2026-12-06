@@ -28,6 +28,10 @@
     .team-overview{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.team-chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:700 13px/1.4 inherit;background:#fff}.team-chip.active{background:#e8f7f1;border-color:var(--green);color:var(--green)}
     hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
     .slide{display:none}.slide.active{display:block}
+    .tl-block{border-left:4px solid var(--blue);padding:12px 16px;margin:14px 0;background:#f8fafd;border-radius:0 12px 12px 0}
+    .tl-block h2{margin:0;color:var(--blue)}.tl-time{font:700 14px/1 ui-monospace;color:var(--blue)}
+    .tl-block .steps{margin-top:10px;font-size:14px;line-height:1.8}
+    .tl-block .steps div{margin:2px 0}
     @media(max-width:700px){header{align-items:flex-start;flex-direction:column}main{margin-top:16px}.card{padding:17px}h1{font-size:24px}.act-cards{grid-template-columns:1fr}}
   </style>
 </head>
@@ -40,6 +44,7 @@
       <button class="tab" data-panel="teacher">Giảng viên</button>
       <button class="tab" data-panel="screen">Màn hình chung</button>
       <button class="tab" data-panel="scoring">Chấm Prompt</button>
+      <button class="tab" data-panel="script">Kịch bản</button>
     </nav>
 
     <!-- ===== HƯỚNG DẪN ===== -->
@@ -50,129 +55,141 @@
             <div class="brand" style="font-size:36px;color:var(--navy)">AI <span style="color:var(--cyan)">ON!</span></div>
             <p style="font-size:18px;color:var(--muted);margin:8px 0 0">Bật tư duy kinh doanh, làm chủ cách học</p>
           </div>
-          <h1 style="text-align:center;font-size:24px">Dùng AI hiệu quả trong 5 bước</h1>
-          <p class="muted" style="text-align:center">Buổi thực hành hôm nay giúp bạn:<br>Viết yêu cầu rõ ràng → Nhận gợi ý từ AI → Đánh giá có phản biện</p>
-          <div class="notice" style="text-align:center;font-size:15px">⏱ 2.5 giờ · 5 nhóm · Mỗi nhóm 3 lượt hỏi AI</div>
+          <h1 style="text-align:center;font-size:24px">Bật AI = Bật tư duy kinh doanh</h1>
+          <p class="muted" style="text-align:center">AI không nghĩ thay bạn — AI giúp bạn nghĩ nhanh hơn.<br>Hôm nay bạn sẽ học cách đặt câu hỏi như một người kinh doanh thực thụ.</p>
+          <div class="notice" style="text-align:center;font-size:15px">⏱ 2.5 giờ · 5 nhóm · 5 vòng thử thách</div>
+          <div style="background:var(--paper);border-radius:12px;padding:14px;margin-top:14px;font-size:14px;text-align:center">
+            <strong>Thông điệp:</strong> Viết prompt giỏi = tư duy kinh doanh giỏi.<br>Cùng công thức, cùng 5 thành phần.
+          </div>
         </div>
 
         <div id="slide2" class="slide">
-          <h1>AI làm được gì?</h1>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
-            <div style="background:#e8f7f1;border-radius:12px;padding:14px">
-              <h3 style="color:var(--green);margin:0 0 8px">AI giỏi</h3>
-              <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
-                <li>Tổng hợp thông tin nhanh</li>
-                <li>Gợi ý nhiều góc nhìn</li>
-                <li>Giải thích khái niệm bằng ví dụ</li>
-                <li>Tạo bản nháp, dàn ý</li>
-                <li>So sánh phương án</li>
-              </ul>
-            </div>
-            <div style="background:#fff0ee;border-radius:12px;padding:14px">
-              <h3 style="color:var(--red);margin:0 0 8px">AI chưa tốt</h3>
-              <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
-                <li>Có thể bịa thông tin (hallucination)</li>
-                <li>Không hiểu bối cảnh cá nhân</li>
-                <li>Không thay thế trải nghiệm thực</li>
-                <li>Dữ liệu có thể lỗi thời</li>
-                <li>Không chịu trách nhiệm thay bạn</li>
-              </ul>
-            </div>
+          <h1>Mini-game: Ai là ông chủ?</h1>
+          <p class="muted">Mỗi cặp có 2 cách hỏi AI. Cách nào thể hiện tư duy kinh doanh?</p>
+
+          <div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0">
+            <div style="font-weight:800;font-size:13px;color:var(--blue);margin-bottom:8px">CÂU 1</div>
+            <div style="background:#fff0ee;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>A:</strong> "Cho tôi cách kinh doanh online"</div>
+            <div style="background:#e8f7f1;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>B:</strong> "Tôi là SV năm 3, có 15 triệu vốn và 3 giờ rảnh/ngày. Muốn bán phụ kiện điện thoại cho SV. Gợi ý 3 kênh bán hàng, mỗi kênh nêu chi phí khởi đầu và cách thu hút 50 khách đầu tiên."</div>
+            <div id="gReveal1" class="hidden" style="background:#eaf3ff;border-radius:8px;padding:10px;font-size:13px;margin-top:8px"><strong style="color:var(--green)">B là ông chủ!</strong> Có bối cảnh (vốn, thời gian), đối tượng (SV), nhiệm vụ rõ, giới hạn (3 kênh), định dạng cụ thể.</div>
+            <button class="secondary" style="margin-top:8px;font-size:13px" onclick="$('gReveal1').classList.toggle('hidden')">Xem đáp án</button>
           </div>
-          <div class="notice warning" style="font-size:14px">Bài học quan trọng nhất: AI là công cụ hỗ trợ, không phải người ra quyết định.</div>
+
+          <div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0">
+            <div style="font-weight:800;font-size:13px;color:var(--blue);margin-bottom:8px">CÂU 2</div>
+            <div style="background:#fff0ee;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>A:</strong> "Viết cho tôi kế hoạch marketing"</div>
+            <div style="background:#e8f7f1;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>B:</strong> "CLB có 500k ngân sách, cần 200 SV đăng ký workshop trong 2 tuần. Đối tượng: SV năm 1-2 ngành kinh tế. Đề xuất 3 cách quảng bá chi phí thấp, ưu tiên kênh SV hay dùng."</div>
+            <div id="gReveal2" class="hidden" style="background:#eaf3ff;border-radius:8px;padding:10px;font-size:13px;margin-top:8px"><strong style="color:var(--green)">B là ông chủ!</strong> Có ngân sách cụ thể, mục tiêu đo đếm (200 SV), thời hạn (2 tuần), đối tượng rõ, giới hạn (chi phí thấp).</div>
+            <button class="secondary" style="margin-top:8px;font-size:13px" onclick="$('gReveal2').classList.toggle('hidden')">Xem đáp án</button>
+          </div>
+
+          <div style="border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0">
+            <div style="font-weight:800;font-size:13px;color:var(--blue);margin-bottom:8px">CÂU 3</div>
+            <div style="background:#fff0ee;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>A:</strong> "Tôi muốn mở quán trà sữa, tư vấn giúp"</div>
+            <div style="background:#e8f7f1;border-radius:10px;padding:10px;font-size:13px;margin:6px 0"><strong>B:</strong> "Nghiên cứu mở quán trà sữa gần cổng trường, khu vực có 3 quán cạnh tranh, vốn 50 triệu. Phân tích: (1) lợi thế cần tạo so với 3 quán, (2) 3 cách giảm chi phí nguyên liệu, trình bày dạng bảng."</div>
+            <div id="gReveal3" class="hidden" style="background:#eaf3ff;border-radius:8px;padding:10px;font-size:13px;margin-top:8px"><strong style="color:var(--green)">B là ông chủ!</strong> Có phân tích cạnh tranh, vốn cụ thể, yêu cầu hành động rõ ràng, định dạng bảng.</div>
+            <button class="secondary" style="margin-top:8px;font-size:13px" onclick="$('gReveal3').classList.toggle('hidden')">Xem đáp án</button>
+          </div>
+
+          <div class="notice success" style="font-size:14px"><strong>Bài học:</strong> Prompt tốt = tư duy kinh doanh tốt. Cùng 5 thành phần.</div>
         </div>
 
         <div id="slide3" class="slide">
-          <h1>Viết prompt hiệu quả</h1>
-          <p class="muted">Prompt = yêu cầu bạn gửi cho AI. Prompt tốt → kết quả tốt.</p>
+          <h1>5 thành phần = 5 năng lực kinh doanh</h1>
+          <p class="muted">Công thức viết prompt chính là công thức tư duy của người kinh doanh.</p>
           <div style="margin:14px 0">
-            <div style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
-              <div style="background:var(--red);color:white;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;flex-shrink:0">Kém</div>
-              <div style="background:#fff0ee;border-radius:10px;padding:10px 14px;font-size:14px;flex:1">"Cho tôi cách quản lý thời gian"</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px;background:#f8fafd;border-radius:10px">
+              <div style="background:var(--blue);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
+              <div><strong style="color:var(--blue)">Bối cảnh</strong> = <strong>Hiểu thị trường</strong><br><span class="small">Mình đang ở đâu? Tình hình thế nào? Có gì đặc biệt?</span></div>
             </div>
-            <div style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
-              <div style="background:var(--green);color:white;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;flex-shrink:0">Tốt</div>
-              <div style="background:#e8f7f1;border-radius:10px;padding:10px 14px;font-size:14px;flex:1">"Tôi là sinh viên năm 2, vừa học 18 tín chỉ vừa làm thêm 20 giờ/tuần. Hãy gợi ý 3 phương pháp quản lý thời gian mà tôi có thể thử trong 1 tuần, mỗi phương pháp nêu cách thực hiện cụ thể."</div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px;background:#f8fafd;border-radius:10px">
+              <div style="background:#059669;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
+              <div><strong style="color:#059669">Đối tượng</strong> = <strong>Hiểu khách hàng</strong><br><span class="small">Ai cần sản phẩm/dịch vụ? Nhu cầu, nỗi đau của họ là gì?</span></div>
             </div>
-          </div>
-          <h2 style="margin-top:18px">Công thức 5 thành phần</h2>
-          <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:10px 0">
-            <span style="font-weight:700;color:var(--blue)">1. Bối cảnh</span><span>Bạn là ai? Tình huống thế nào?</span>
-            <span style="font-weight:700;color:var(--blue)">2. Đối tượng</span><span>Ai gặp vấn đề? Nhu cầu của họ?</span>
-            <span style="font-weight:700;color:var(--blue)">3. Nhiệm vụ</span><span>Bạn muốn AI làm gì cụ thể?</span>
-            <span style="font-weight:700;color:var(--blue)">4. Giới hạn</span><span>Bao nhiêu ý? Thời gian? Phạm vi?</span>
-            <span style="font-weight:700;color:var(--blue)">5. Định dạng</span><span>Trình bày ra sao? Danh sách? Bảng?</span>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px;background:#f8fafd;border-radius:10px">
+              <div style="background:#d97706;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
+              <div><strong style="color:#d97706">Nhiệm vụ</strong> = <strong>Xác định bài toán</strong><br><span class="small">Cần giải quyết vấn đề gì cụ thể? Mục tiêu đo đếm được?</span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px;background:#f8fafd;border-radius:10px">
+              <div style="background:#7c3aed;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
+              <div><strong style="color:#7c3aed">Giới hạn</strong> = <strong>Nguồn lực thực tế</strong><br><span class="small">Bao nhiêu tiền? Bao nhiêu thời gian? Phạm vi đến đâu?</span></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px;background:#f8fafd;border-radius:10px">
+              <div style="background:#dc2626;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">5</div>
+              <div><strong style="color:#dc2626">Định dạng</strong> = <strong>Kết quả đo đếm được</strong><br><span class="small">Muốn nhận kết quả dạng gì? Bảng? Danh sách? So sánh?</span></div>
+            </div>
           </div>
         </div>
 
         <div id="slide4" class="slide">
           <h1>Đánh giá kết quả AI</h1>
-          <p class="muted">Nhận được gợi ý rồi — giờ cả nhóm cùng phản biện.</p>
+          <p class="muted">Người kinh doanh giỏi không tin AI mù quáng — họ phản biện.</p>
           <div style="margin:14px 0">
             <div style="border-left:3px solid var(--blue);padding:10px 14px;margin:10px 0;background:#f8fafd;border-radius:0 10px 10px 0">
               <h3 style="margin:0 0 4px;color:var(--blue)">Hữu ích?</h3>
-              <p style="margin:0;font-size:14px">Gợi ý nào thực sự áp dụng được? Gợi ý nào quá chung chung?</p>
+              <p style="margin:0;font-size:14px">Gợi ý nào khả thi với nguồn lực thật? Cái nào quá lý thuyết?</p>
             </div>
             <div style="border-left:3px solid #e68a00;padding:10px 14px;margin:10px 0;background:#fffcf5;border-radius:0 10px 10px 0">
               <h3 style="margin:0 0 4px;color:#b47300">Giả định?</h3>
-              <p style="margin:0;font-size:14px">AI đã coi điều gì là đúng mà chưa kiểm chứng? Có phù hợp hoàn cảnh thật không?</p>
+              <p style="margin:0;font-size:14px">AI giả định thị trường, giá cả, hành vi khách hàng có đúng không?</p>
             </div>
             <div style="border-left:3px solid var(--red);padding:10px 14px;margin:10px 0;background:#fffafa;border-radius:0 10px 10px 0">
               <h3 style="margin:0 0 4px;color:var(--red)">Kiểm chứng?</h3>
-              <p style="margin:0;font-size:14px">Thông tin nào cần hỏi thêm người thật, tra cứu số liệu, hoặc thử nghiệm?</p>
+              <p style="margin:0;font-size:14px">Số liệu nào cần hỏi người thật, khảo sát, hoặc thử nghiệm thực tế?</p>
             </div>
             <div style="border-left:3px solid var(--green);padding:10px 14px;margin:10px 0;background:#f5fdf9;border-radius:0 10px 10px 0">
               <h3 style="margin:0 0 4px;color:var(--green)">Hành động?</h3>
-              <p style="margin:0;font-size:14px">Nhóm sẽ làm gì tiếp theo? Chọn 1 việc có thể bắt đầu ngay trong tuần.</p>
+              <p style="margin:0;font-size:14px">Bước tiếp theo cụ thể trong 1 tuần? Ai làm? Chi phí bao nhiêu?</p>
             </div>
           </div>
+          <div class="notice warning" style="font-size:14px">Người kinh doanh ra quyết định, AI chỉ cung cấp dữ liệu.</div>
         </div>
 
         <div id="slide5" class="slide">
-          <h1>Luồng thực hành 5 bước</h1>
+          <h1>Luồng 5 vòng hôm nay</h1>
           <div style="margin:16px 0">
             <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
               <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
-              <div><strong>Bắt đầu</strong> — Nhập mã phòng, chọn nhóm, chọn hoạt động</div>
+              <div><strong>Phá băng</strong> (20') — Mini-game "Ai là ông chủ?", chia nhóm</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
               <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
-              <div><strong>Mô tả vấn đề</strong> — Chọn vấn đề mẫu hoặc nhập riêng, mô tả đối tượng</div>
+              <div><strong>Học nhanh</strong> (20') — 5 thành phần = 5 năng lực kinh doanh</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
-              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
-              <div><strong>Viết prompt</strong> — Áp dụng công thức 5 thành phần, gửi cho AI</div>
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
+              <div><strong>Thử thách nhóm</strong> (45') — 5 nhóm giải bài toán kinh doanh thật, 3 lượt</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
-              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
-              <div><strong>Đọc kết quả</strong> — Cả nhóm đọc gợi ý AI, chọn giải pháp phát triển</div>
+              <div style="width:36px;height:36px;border-radius:50%;background:#d97706;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
+              <div><strong>Prompt Battle</strong> (35') — Cá nhân viết prompt, AI chấm /50, bảng xếp hạng</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
-              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">5</div>
-              <div><strong>Đánh giá</strong> — Trả lời 4 câu hỏi phản biện, lưu kết quả</div>
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--red);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">5</div>
+              <div><strong>Trao giải</strong> (20') — Top 3 cá nhân + Nhóm xuất sắc</div>
             </div>
           </div>
-          <div class="notice success" style="font-size:14px">Mỗi nhóm có 3 lượt. Lượt sau hãy cải thiện prompt dựa trên kinh nghiệm lượt trước!</div>
+          <div class="notice success" style="font-size:14px">Mỗi nhóm có 3 lượt hỏi AI. Lượt sau phải cải thiện prompt dựa trên lượt trước!</div>
         </div>
 
         <div id="slide6" class="slide">
           <h1>Mẹo viết prompt hay hơn</h1>
           <div style="margin:14px 0;font-size:14px;line-height:1.8">
             <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
-              <strong style="color:var(--blue)">Yêu cầu định dạng cụ thể:</strong><br>
-              "Liệt kê dạng bảng gồm 3 cột: giải pháp, cách thực hiện, thời gian cần"
+              <strong style="color:var(--blue)">Nêu số liệu cụ thể:</strong><br>
+              "Vốn 20 triệu, cần hòa vốn trong 3 tháng, khu vực có 5000 sinh viên"
             </div>
             <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
-              <strong style="color:var(--blue)">Giới hạn phạm vi:</strong><br>
-              "Chỉ tập trung vào những cách miễn phí, có thể làm ngay không cần phần mềm"
+              <strong style="color:var(--blue)">Phân tích cạnh tranh:</strong><br>
+              "Khu vực có 3 quán tương tự, giá trung bình 25-35k, chưa quán nào giao hàng miễn phí"
             </div>
             <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
               <strong style="color:var(--blue)">Yêu cầu kiểm chứng:</strong><br>
-              "Với mỗi gợi ý, nêu 1 câu hỏi mà nhóm nên hỏi người thật để xác nhận"
+              "Với mỗi gợi ý, nêu 1 cách nhóm có thể kiểm tra giả thuyết trong 1 tuần"
             </div>
             <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
               <strong style="color:var(--blue)">Lượt 2 — cải thiện:</strong><br>
-              "Lần trước AI gợi ý X nhưng chưa phù hợp vì Y. Hãy gợi ý khác phù hợp hơn với Z."
+              "Lần trước AI gợi ý bán online nhưng chưa tính chi phí ship. Hãy tính lại với ship 15k/đơn."
             </div>
           </div>
         </div>
@@ -187,9 +204,9 @@
           <div style="background:var(--paper);border-radius:12px;padding:16px;margin:16px 0">
             <h3 style="margin:0 0 10px">Nhớ 3 điều</h3>
             <div style="font-size:14px;line-height:1.8">
-              <div>1. <strong>Prompt càng rõ → kết quả càng tốt.</strong> Nêu bối cảnh, đối tượng, giới hạn.</div>
-              <div>2. <strong>AI gợi ý, bạn quyết định.</strong> Luôn kiểm chứng trước khi áp dụng.</div>
-              <div>3. <strong>Lượt sau tốt hơn lượt trước.</strong> Dùng kinh nghiệm cải thiện prompt.</div>
+              <div>1. <strong>Tư duy trước, công cụ sau.</strong> AI không nghĩ thay bạn — bạn phải hiểu vấn đề trước khi hỏi.</div>
+              <div>2. <strong>Hỏi đúng = hiểu đúng vấn đề.</strong> Đây là kỹ năng #1 của người kinh doanh.</div>
+              <div>3. <strong>Lặp lại và cải thiện.</strong> Lượt 3 luôn tốt hơn lượt 1 — kinh doanh cũng vậy.</div>
             </div>
           </div>
           <div style="text-align:center"><button class="primary" onclick="showTab('student')">Bắt đầu thực hành</button></div>
@@ -223,28 +240,28 @@
           <select id="wTeam"><option value="1">Nhóm 1</option><option value="2">Nhóm 2</option><option value="3">Nhóm 3</option><option value="4">Nhóm 4</option><option value="5">Nhóm 5</option></select>
           <label>Chọn hoạt động</label>
           <div class="act-cards">
-            <div class="act-card sel" data-act="solve"><h3>Tìm giải pháp</h3><p>Giải quyết một vấn đề thật của sinh viên</p></div>
-            <div class="act-card" data-act="learn"><h3>Học với AI</h3><p>Tìm hiểu khái niệm bằng ví dụ và luyện tập</p></div>
+            <div class="act-card sel" data-act="solve"><h3>Giải bài toán kinh doanh</h3><p>Đặt câu hỏi cho AI như một người kinh doanh thực thụ</p></div>
+            <div class="act-card" data-act="learn"><h3>Học khái niệm kinh doanh</h3><p>Tìm hiểu khái niệm bằng ví dụ và luyện tập</p></div>
           </div>
           <button class="primary" onclick="wizNext()">Tiếp tục</button>
         </div>
 
         <!-- Bước 2: Vấn đề / Nội dung -->
         <div id="s2" class="wiz">
-          <h2 id="s2title">Bước 2: Vấn đề</h2>
-          <p id="s2desc" class="muted">Chọn một vấn đề gần gũi hoặc nhập vấn đề riêng.</p>
+          <h2 id="s2title">Bước 2: Bài toán kinh doanh</h2>
+          <p id="s2desc" class="muted">Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.</p>
           <div id="presets" class="presets">
-            <button class="preset-btn" data-v="Sinh viên khó quản lý thời gian giữa học tập, ngoại khóa và làm thêm">Quản lý thời gian</button>
-            <button class="preset-btn" data-v="Sinh viên khó tìm phương pháp học hiệu quả cho các môn khó hoặc nhiều lý thuyết">Phương pháp học</button>
-            <button class="preset-btn" data-v="Làm việc nhóm không hiệu quả: một vài người làm hết, các thành viên khác ít đóng góp">Làm việc nhóm</button>
-            <button class="preset-btn" data-v="Sinh viên khó tìm cơ hội thực tập hoặc việc làm phù hợp ngành học">Tìm thực tập</button>
-            <button class="preset-btn" data-v="">Vấn đề khác…</button>
+            <button class="preset-btn" data-v="Mở quán cà phê nhỏ gần cổng trường đại học, vốn 20 triệu, cạnh tranh với 3 quán hiện có">Mở quán cà phê</button>
+            <button class="preset-btn" data-v="Bán khóa học kỹ năng mềm online cho sinh viên, chưa có thương hiệu, ngân sách marketing 500k/tháng">Bán khóa học online</button>
+            <button class="preset-btn" data-v="Tổ chức sự kiện workshop cho CLB, mục tiêu 200 sinh viên đăng ký trong 2 tuần, ngân sách 1 triệu">Tổ chức sự kiện CLB</button>
+            <button class="preset-btn" data-v="Kinh doanh đồ ăn vặt healthy trên TikTok Shop, vốn 10 triệu, nhắm đến sinh viên nữ 18-22 tuổi">Bán đồ ăn TikTok</button>
+            <button class="preset-btn" data-v="">Ý tưởng khác…</button>
           </div>
-          <label id="s2lA" for="wProblem">Mô tả vấn đề</label>
-          <textarea id="wProblem" maxlength="700" placeholder="Mô tả chi tiết vấn đề nhóm muốn giải quyết…"></textarea>
+          <label id="s2lA" for="wProblem">Mô tả bài toán</label>
+          <textarea id="wProblem" maxlength="700" placeholder="Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…"></textarea>
           <div id="wProblemC" class="char-count">0 / 700</div>
-          <label id="s2lB" for="wUserDesc">Ai gặp vấn đề này? Nhu cầu của họ?</label>
-          <textarea id="wUserDesc" maxlength="500" placeholder="Ví dụ: Sinh viên năm 2, cần hoàn thành 5 bài tập lớn trong 3 tuần…" style="min-height:70px"></textarea>
+          <label id="s2lB" for="wUserDesc">Khách hàng mục tiêu là ai? Nhu cầu của họ?</label>
+          <textarea id="wUserDesc" maxlength="500" placeholder="Ví dụ: Sinh viên năm 1-2, thu nhập 2-3 triệu/tháng, cần bữa ăn nhanh, rẻ, gần trường…" style="min-height:70px"></textarea>
           <div id="wUserDescC" class="char-count">0 / 500</div>
           <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button class="primary" onclick="wizNext()">Tiếp tục</button></div>
         </div>
@@ -254,9 +271,9 @@
           <h2>Bước 3: Viết yêu cầu cho AI</h2>
           <div id="s3summary" class="summary-box"></div>
           <label for="wPrompt">Yêu cầu gửi cho AI</label>
-          <textarea id="wPrompt" maxlength="1800" placeholder="Nêu bối cảnh, đối tượng, nhiệm vụ, giới hạn và kết quả mong muốn."></textarea>
+          <textarea id="wPrompt" maxlength="1800" placeholder="Áp dụng 5 thành phần: Bối cảnh (thị trường), Đối tượng (khách hàng), Nhiệm vụ (cần giải quyết gì), Giới hạn (vốn, thời gian), Định dạng (bảng, danh sách)."></textarea>
           <div id="wPromptC" class="char-count">0 / 1 800</div>
-          <p id="s3tip" class="small">Gợi ý: yêu cầu AI đưa ra 3 giải pháp có thể thử trong một tuần; nêu cách thực hiện và điều cần kiểm chứng.</p>
+          <p id="s3tip" class="small">Gợi ý: yêu cầu AI đưa ra 3 phương án kinh doanh, mỗi phương án nêu chi phí, cách thực hiện trong 1 tuần, và điều cần kiểm chứng với khách hàng thật.</p>
           <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnSend" class="primary" onclick="wizSend()">Gửi yêu cầu cho AI</button></div>
         </div>
 
@@ -266,7 +283,7 @@
           <p class="muted">Đọc kỹ gợi ý. AI có thể sai hoặc giả định – cả nhóm cùng đánh giá.</p>
           <div id="s4answer" class="answer" style="max-height:400px"></div>
           <label id="s4choiceLabel" for="wChosen">Nhóm chọn phát triển giải pháp nào? Vì sao?</label>
-          <textarea id="wChosen" maxlength="500" placeholder="Ví dụ: Chọn giải pháp 2 vì khả thi nhất với thời gian một tuần…" style="min-height:70px"></textarea>
+          <textarea id="wChosen" maxlength="500" placeholder="Ví dụ: Chọn phương án 2 vì khả thi nhất với vốn 20 triệu…" style="min-height:70px"></textarea>
           <div class="nav-btns"><button class="primary" onclick="wizNext()">Tiếp tục đánh giá</button></div>
         </div>
 
@@ -274,10 +291,10 @@
         <div id="s5" class="wiz">
           <h2>Bước 5: Đánh giá & Kết luận</h2>
           <p class="muted">Cả nhóm thảo luận và trả lời ngắn gọn.</p>
-          <div class="eval-q"><label for="evUseful">1. Gợi ý nào của AI hữu ích nhất?</label><textarea id="evUseful" maxlength="300" placeholder="Liệt kê gợi ý nhóm thấy có giá trị…"></textarea></div>
-          <div class="eval-q"><label for="evAssumptions">2. AI đã giả định điều gì?</label><textarea id="evAssumptions" maxlength="300" placeholder="Những điều AI coi là đúng nhưng chưa kiểm chứng…"></textarea></div>
-          <div class="eval-q"><label for="evVerify">3. Thông tin nào cần kiểm chứng thêm?</label><textarea id="evVerify" maxlength="300" placeholder="Dữ liệu, con số hoặc ý kiến cần hỏi thêm người thật…"></textarea></div>
-          <div class="eval-q"><label for="evNextSteps">4. Nhóm sẽ làm gì tiếp theo? Vì sao?</label><textarea id="evNextSteps" maxlength="300" placeholder="Hành động cụ thể trong 1 tuần tới…"></textarea></div>
+          <div class="eval-q"><label for="evUseful">1. Gợi ý nào của AI hữu ích nhất cho bài toán kinh doanh?</label><textarea id="evUseful" maxlength="300" placeholder="Liệt kê gợi ý nhóm thấy khả thi nhất…"></textarea></div>
+          <div class="eval-q"><label for="evAssumptions">2. AI đã giả định điều gì về thị trường/khách hàng?</label><textarea id="evAssumptions" maxlength="300" placeholder="Những điều AI coi là đúng nhưng chưa kiểm chứng…"></textarea></div>
+          <div class="eval-q"><label for="evVerify">3. Thông tin nào cần kiểm chứng với khách hàng thật?</label><textarea id="evVerify" maxlength="300" placeholder="Giá cả, nhu cầu, hành vi mua hàng cần hỏi trực tiếp…"></textarea></div>
+          <div class="eval-q"><label for="evNextSteps">4. Nhóm sẽ làm gì tiếp theo trong 1 tuần?</label><textarea id="evNextSteps" maxlength="300" placeholder="Hành động cụ thể: khảo sát, thử nghiệm, tính toán chi phí…"></textarea></div>
           <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnEval" class="primary" onclick="wizSave()">Lưu đánh giá</button></div>
           <div id="afterEval" class="hidden" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
             <button class="secondary" onclick="wizNewAttempt()">Gửi lượt tiếp theo</button>
@@ -335,8 +352,8 @@
     <!-- ===== CHẤM PROMPT ===== -->
     <section id="scoring" class="panel">
       <div class="card narrow">
-        <h1>Chấm Prompt</h1>
-        <p class="muted">Viết prompt tốt nhất bạn có thể. AI sẽ chấm điểm theo 5 tiêu chí.</p>
+        <h1>Prompt Battle</h1>
+        <p class="muted">Viết prompt tốt nhất để giải bài toán kinh doanh. AI chấm điểm theo 5 năng lực.</p>
         <div class="notice warning small">Không nhập thông tin cá nhân (họ tên đầy đủ, SĐT, tài khoản).</div>
 
         <div id="scoreForm">
@@ -345,10 +362,10 @@
           <label for="scName">Tên hiển thị</label>
           <input id="scName" maxlength="50" placeholder="Ví dụ: Minh N3, Lan nhóm 2…" autocomplete="off">
           <div class="notice" style="margin:14px 0;font-size:14px">
-            <strong>Đề bài:</strong> Viết một prompt yêu cầu AI giúp giải quyết một vấn đề thực tế của sinh viên. Áp dụng công thức 5 thành phần: <em>Bối cảnh, Đối tượng, Nhiệm vụ, Giới hạn, Định dạng</em>.
+            <strong>Đề bài:</strong> Bạn có <strong>10 triệu đồng</strong> và <strong>2 tháng hè</strong>. Viết prompt yêu cầu AI giúp bạn lên kế hoạch kinh doanh phù hợp với sinh viên. Áp dụng 5 thành phần: <em>Bối cảnh, Đối tượng, Nhiệm vụ, Giới hạn, Định dạng</em>.
           </div>
           <label for="scPrompt">Prompt của bạn</label>
-          <textarea id="scPrompt" maxlength="2000" placeholder="Viết prompt hoàn chỉnh ở đây. Càng rõ ràng, cụ thể, đầy đủ 5 thành phần → điểm càng cao." style="min-height:140px"></textarea>
+          <textarea id="scPrompt" maxlength="2000" placeholder="Viết prompt hoàn chỉnh. Càng rõ bối cảnh thị trường, khách hàng, nguồn lực, mục tiêu cụ thể → điểm càng cao." style="min-height:140px"></textarea>
           <div id="scPromptC" class="char-count">0 / 2 000</div>
           <button id="btnScore" class="primary" onclick="submitScore()">Nộp bài chấm điểm</button>
         </div>
@@ -373,6 +390,118 @@
           <button class="secondary" onclick="loadLeaderboard()">Làm mới</button>
         </div>
         <div id="lbList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- ===== KỊCH BẢN ===== -->
+    <section id="script" class="panel">
+      <div class="card" style="max-width:800px;margin:0 auto">
+        <h1>Kịch bản điều phối</h1>
+        <p class="muted">Timeline chi tiết 8:00 – 10:30. Mở link, làm theo từng bước.</p>
+
+        <div class="tl-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2>Vòng 1: Phá băng</h2>
+            <span class="tl-time">8:00 – 8:20</span>
+          </div>
+          <div class="steps">
+            <div><strong>8:00</strong> — Mở tab <em>Hướng dẫn</em>, chiếu slide 1 lên projector.</div>
+            <div>Nói: <em>"Hôm nay không phải buổi học về AI. Hôm nay bật tư duy kinh doanh — AI chỉ là công cụ giúp bạn nghĩ nhanh hơn."</em></div>
+            <div><strong>8:05</strong> — Chuyển slide 2 (Mini-game "Ai là ông chủ?").</div>
+            <div>Đọc từng cặp prompt. Cho SV giơ tay chọn A hoặc B. Bấm <em>"Xem đáp án"</em>. Giải thích vì sao B tốt hơn.</div>
+            <div>Thông điệp: <em>"Prompt A = người xin việc. Prompt B = ông chủ. Hôm nay học cách hỏi kiểu ông chủ."</em></div>
+            <div><strong>8:15</strong> — Chia 5 nhóm (6 người/nhóm). Mỗi nhóm ngồi chung bàn, chọn 1 nhóm trưởng cầm điện thoại.</div>
+          </div>
+        </div>
+
+        <div class="tl-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2>Vòng 2: Học nhanh</h2>
+            <span class="tl-time">8:20 – 8:40</span>
+          </div>
+          <div class="steps">
+            <div><strong>8:20</strong> — Chiếu slide 3: "5 thành phần = 5 năng lực kinh doanh".</div>
+            <div>Giải thích từng thành phần, hỏi SV ví dụ. <em>"Bối cảnh = hiểu thị trường. Nếu mở quán trà sữa mà không biết khu vực có bao nhiêu quán rồi, thì hỏi AI cũng vô nghĩa."</em></div>
+            <div><strong>8:30</strong> — Chiếu slide 4: Đánh giá kết quả AI.</div>
+            <div>Nhấn mạnh: <em>"AI không chịu trách nhiệm thay bạn. Bạn là người ra quyết định."</em></div>
+            <div><strong>8:35</strong> — Chiếu slide 5-6: Luồng 5 vòng + Mẹo.</div>
+            <div>Giải thích nhanh cấu trúc buổi. Slide 6 cho SV đọc nhanh.</div>
+          </div>
+        </div>
+
+        <div class="tl-block" style="border-left-color:var(--green)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2 style="color:var(--green)">Vòng 3: Thử thách nhóm</h2>
+            <span class="tl-time" style="color:var(--green)">8:40 – 9:25</span>
+          </div>
+          <div class="steps">
+            <div><strong>8:40</strong> — Mở tab <em>Giảng viên</em>. Nhập PIN, bấm "Tạo phòng mới".</div>
+            <div>Chiếu mã phòng lên projector. Nói: <em>"Mở link trên điện thoại, nhập mã phòng, chọn nhóm."</em></div>
+            <div><strong>8:42</strong> — Mở tab <em>Màn hình chung</em> trên projector (nhập mã phòng).</div>
+            <div>Bật timer 15 phút cho lượt 1.</div>
+            <div><strong>Lượt 1 (8:42-8:57)</strong> — Các nhóm chọn bài toán kinh doanh, mô tả, viết prompt, gửi AI.</div>
+            <div>Đi quanh phòng, gợi ý nhóm nào bí. Nhắc áp dụng 5 thành phần.</div>
+            <div><strong>8:57</strong> — Hết lượt 1. Chiếu kết quả trên Màn hình chung. Bình luận nhanh 1-2 prompt hay.</div>
+            <div><strong>Lượt 2 (9:00-9:12)</strong> — Nhóm CẢI THIỆN prompt. <em>"Lượt trước thiếu gì? Thêm vào!"</em></div>
+            <div><strong>Lượt 3 (9:12-9:22)</strong> — Lượt cuối. <em>"Đây là cơ hội cuối, viết prompt hoàn hảo nhất!"</em></div>
+            <div><strong>9:22</strong> — Hết 3 lượt. So sánh lượt 1 vs lượt 3 trên projector. Nhận xét sự tiến bộ.</div>
+          </div>
+        </div>
+
+        <div class="tl-block" style="border-left-color:#e68a00">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2 style="color:#b47300">Nghỉ giải lao</h2>
+            <span class="tl-time" style="color:#b47300">9:25 – 9:35</span>
+          </div>
+          <div class="steps">
+            <div>Cho SV nghỉ 10 phút. Uống nước, đi lại.</div>
+            <div>Facilitator chuẩn bị: kiểm tra tab <em>Chấm Prompt</em> sẵn sàng.</div>
+          </div>
+        </div>
+
+        <div class="tl-block" style="border-left-color:#d97706">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2 style="color:#d97706">Vòng 4: Prompt Battle</h2>
+            <span class="tl-time" style="color:#d97706">9:35 – 10:10</span>
+          </div>
+          <div class="steps">
+            <div><strong>9:35</strong> — Nói: <em>"Giờ là thử thách CÁ NHÂN. Mỗi người viết 1 prompt hay nhất. AI sẽ chấm điểm /50. Top 3 có thưởng!"</em></div>
+            <div>Chiếu đề bài: <em>"Bạn có 10 triệu đồng và 2 tháng hè. Viết prompt yêu cầu AI giúp lên kế hoạch kinh doanh phù hợp SV."</em></div>
+            <div>SV mở tab <em>Chấm Prompt</em>, nhập mã phòng + tên hiển thị.</div>
+            <div>Bật timer 20 phút.</div>
+            <div><strong>9:55</strong> — Nhắc: <em>"Còn 5 phút! Kiểm tra lại 5 thành phần trước khi nộp."</em></div>
+            <div><strong>10:00</strong> — Hết giờ. Chiếu bảng xếp hạng (bấm "Xem bảng xếp hạng" trong tab Chấm Prompt).</div>
+            <div><strong>10:00-10:10</strong> — Đọc top 5. Cho top 1 đọc prompt của mình. Phân tích vì sao điểm cao.</div>
+          </div>
+        </div>
+
+        <div class="tl-block" style="border-left-color:var(--red)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+            <h2 style="color:var(--red)">Vòng 5: Trao giải & Đóng</h2>
+            <span class="tl-time" style="color:var(--red)">10:10 – 10:30</span>
+          </div>
+          <div class="steps">
+            <div><strong>10:10</strong> — Công bố giải thưởng:</div>
+            <div style="padding-left:16px">- Top 3 cá nhân (Prompt Battle)</div>
+            <div style="padding-left:16px">- Nhóm có prompt tiến bộ nhất (so lượt 1 vs lượt 3)</div>
+            <div><strong>10:15</strong> — Chiếu slide 7. Đúc kết 3 bài học:</div>
+            <div style="padding-left:16px">1. <strong>Tư duy trước, công cụ sau</strong> — AI không thay bạn nghĩ</div>
+            <div style="padding-left:16px">2. <strong>Hỏi đúng = hiểu đúng vấn đề</strong> — kỹ năng #1 người kinh doanh</div>
+            <div style="padding-left:16px">3. <strong>Lặp lại và cải thiện</strong> — lượt 3 tốt hơn lượt 1, kinh doanh cũng vậy</div>
+            <div><strong>10:20</strong> — Q&A. Cho SV hỏi. Gợi ý: <em>"Bạn nào đã có ý tưởng kinh doanh muốn thử?"</em></div>
+            <div><strong>10:25</strong> — Chụp hình chung. Chia sẻ QR code link app để SV dùng lại.</div>
+            <div><strong>10:30</strong> — Kết thúc. Bấm "Đóng phòng" trong tab Giảng viên. Tải bản tổng hợp (.txt).</div>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:16px">
+          <strong>Checklist trước buổi:</strong><br>
+          ✅ Mở link app trên laptop + projector<br>
+          ✅ Test tạo phòng + gửi 1 bài thử<br>
+          ✅ Chuẩn bị quà cho top 3 (phần thưởng nhỏ)<br>
+          ✅ Đảm bảo Wi-Fi đủ mạnh cho 30 người<br>
+          ✅ Đặt giới hạn chi tiêu API tại platform.openai.com
+        </div>
       </div>
     </section>
 
@@ -438,30 +567,30 @@ function wizGo(n){
 
 function updateStep2(){
   const learn=W.activity==="learn";
-  $("s2title").textContent=learn?"Bước 2: Nội dung muốn học":"Bước 2: Vấn đề";
-  $("s2desc").textContent=learn?"Nhóm muốn tìm hiểu chủ đề gì?":"Chọn một vấn đề gần gũi hoặc nhập vấn đề riêng.";
+  $("s2title").textContent=learn?"Bước 2: Nội dung muốn học":"Bước 2: Bài toán kinh doanh";
+  $("s2desc").textContent=learn?"Nhóm muốn tìm hiểu chủ đề gì?":"Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.";
   $("presets").classList.toggle("hidden",learn);
-  $("s2lA").textContent=learn?"Chủ đề hoặc khái niệm":"Mô tả vấn đề";
-  $("wProblem").placeholder=learn?"Ví dụ: Phân tích SWOT, kỹ năng thuyết trình, marketing mix 4P…":"Mô tả chi tiết vấn đề nhóm muốn giải quyết…";
-  $("s2lB").textContent=learn?"Nhóm đã biết gì về chủ đề này?":"Ai gặp vấn đề này? Nhu cầu của họ?";
-  $("wUserDesc").placeholder=learn?"Đã nghe qua trong bài giảng nhưng chưa biết áp dụng thực tế…":"Sinh viên năm 2, cần hoàn thành 5 bài tập lớn trong 3 tuần…";
+  $("s2lA").textContent=learn?"Chủ đề hoặc khái niệm":"Mô tả bài toán";
+  $("wProblem").placeholder=learn?"Ví dụ: Phân tích SWOT, kỹ năng thuyết trình, marketing mix 4P…":"Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…";
+  $("s2lB").textContent=learn?"Nhóm đã biết gì về chủ đề này?":"Khách hàng mục tiêu là ai? Nhu cầu của họ?";
+  $("wUserDesc").placeholder=learn?"Đã nghe qua trong bài giảng nhưng chưa biết áp dụng thực tế…":"Sinh viên năm 1-2, thu nhập 2-3 triệu/tháng, cần bữa ăn nhanh, rẻ, gần trường…";
 }
 
 function updateStep3(){
-  const label=W.activity==="learn"?"Chủ đề":"Vấn đề";
+  const label=W.activity==="learn"?"Chủ đề":"Bài toán";
   const prob=$("wProblem").value.trim();
   const desc=$("wUserDesc").value.trim();
-  $("s3summary").innerHTML=`<strong>${label}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${W.activity==="learn"?"Đã biết":"Đối tượng"}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
+  $("s3summary").innerHTML=`<strong>${label}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${W.activity==="learn"?"Đã biết":"Khách hàng"}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
   $("s3tip").textContent=W.activity==="learn"
     ?"Gợi ý: Yêu cầu AI giải thích bằng ví dụ gần gũi, tạo câu hỏi luyện tập, và gợi ý cách tự kiểm tra."
-    :"Gợi ý: Yêu cầu AI đưa 3 giải pháp có thể thử trong một tuần, cách thực hiện và điều cần kiểm chứng.";
+    :"Gợi ý: Yêu cầu AI đưa 3 phương án kinh doanh, mỗi phương án nêu chi phí, cách thực hiện trong 1 tuần, và điều cần kiểm chứng.";
 }
 
 function updateStep4(){
   $("s4answer").textContent=W.answer;
   $("s4choiceLabel").textContent=W.activity==="learn"
     ?"Nhóm học được gì? Thử trả lời câu hỏi luyện tập:"
-    :"Nhóm chọn phát triển giải pháp nào? Vì sao?";
+    :"Nhóm chọn phát triển phương án nào? Vì sao?";
 }
 
 function wizNext(){
@@ -471,7 +600,7 @@ function wizNext(){
     if(!room){msg("studentMsg","Nhập mã phòng do giảng viên cung cấp.","error");return;}
     wizGo(2);
   }else if(n===2){
-    if($("wProblem").value.trim().length<8){msg("studentMsg","Mô tả vấn đề ít nhất 8 ký tự.","error");return;}
+    if($("wProblem").value.trim().length<8){msg("studentMsg","Mô tả bài toán ít nhất 8 ký tự.","error");return;}
     wizGo(3);
   }else if(n===4){
     wizGo(5);
@@ -602,10 +731,10 @@ $("exportBtn").addEventListener("click",async()=>{
     const lines=[`AI ON! – Tổng hợp bài làm`,`Phòng: ${teacherRoom}`,`Thời gian: ${new Date().toLocaleString("vi-VN")}`,``];
     if(!d.items.length){lines.push("Chưa có bài gửi.");}
     for(const it of d.items){
-      const act=it.activity_type==="learn"?"Học với AI":"Giải quyết vấn đề";
+      const act=it.activity_type==="learn"?"Học với AI":"Giải bài toán kinh doanh";
       lines.push(`--- Nhóm ${it.team_no} · ${act} ---`);
-      lines.push(`Vấn đề: ${it.problem}`);
-      if(it.user_description) lines.push(`Mô tả: ${it.user_description}`);
+      lines.push(`Bài toán: ${it.problem}`);
+      if(it.user_description) lines.push(`Khách hàng: ${it.user_description}`);
       lines.push(`Yêu cầu: ${it.prompt}`);
       lines.push(`AI gợi ý:\n${it.answer}`);
       if(it.chosen_solution) lines.push(`Nhóm chọn: ${it.chosen_solution}`);
@@ -646,11 +775,11 @@ async function loadSubmissions(){
     // Submissions
     const root=$("submissions");
     root.innerHTML=d.items.length?d.items.map(it=>{
-      const act=it.activity_type==="learn"?"Học với AI":"Giải quyết vấn đề";
+      const act=it.activity_type==="learn"?"Học với AI":"Giải bài toán KD";
       let evalHtml="";
       if(it.chosen_solution) evalHtml+=`<h3>Nhóm chọn</h3><p>${esc(it.chosen_solution)}</p>`;
       if(it.evaluation&&it.evaluation.next_steps) evalHtml+=`<h3>Bước tiếp theo</h3><p>${esc(it.evaluation.next_steps)}</p>`;
-      return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${it.activity_type==="learn"?"Chủ đề":"Vấn đề"}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
+      return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${it.activity_type==="learn"?"Chủ đề":"Bài toán"}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
     }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
   }catch(e){/* silent on screen refresh */}
 }
