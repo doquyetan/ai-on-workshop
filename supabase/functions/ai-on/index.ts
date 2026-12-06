@@ -58,6 +58,30 @@ Deno.serve(async (req) => {
       return json({ code });
     }
 
+    if (body.action === "load-script") {
+      const { data } = await db
+        .from("scripts")
+        .select("blocks,updated_at")
+        .eq("id", "default")
+        .maybeSingle();
+      return json({ blocks: data?.blocks ?? null, updated_at: data?.updated_at ?? null });
+    }
+
+    if (body.action === "save-script") {
+      const pin = clean(body.pin, 100);
+      const expected = Deno.env.get("FACILITATOR_PIN");
+      if (!expected || pin !== expected)
+        return json({ error: "Mã điều phối không đúng." }, 401);
+      const blocks = body.blocks;
+      if (!Array.isArray(blocks) || blocks.length > 20)
+        return json({ error: "Dữ liệu không hợp lệ." }, 400);
+      const { error } = await db
+        .from("scripts")
+        .upsert({ id: "default", blocks, updated_at: new Date().toISOString() });
+      if (error) throw error;
+      return json({ ok: true });
+    }
+
     const code = clean(body.code, 8).toUpperCase();
     if (!/^[A-Z0-9]{6,8}$/.test(code))
       return json({ error: "Mã phòng cần 6–8 ký tự." }, 400);

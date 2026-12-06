@@ -408,112 +408,28 @@
     <!-- ===== KỊCH BẢN ===== -->
     <section id="script" class="panel">
       <div class="card" style="max-width:800px;margin:0 auto">
-        <h1>Kịch bản điều phối</h1>
-        <p class="muted">Timeline chi tiết 8:00 – 10:30. Mở link, làm theo từng bước.</p>
-
-        <div class="tl-block">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2>Vòng 1: Phá băng</h2>
-            <span class="tl-time">8:00 – 8:20</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <h1>Kịch bản điều phối</h1>
+            <p class="muted" id="scriptStatus">Đang tải…</p>
           </div>
-          <div class="steps">
-            <div><strong>8:00</strong> — Mở tab <em>Hướng dẫn</em>, chiếu slide 1 lên projector.</div>
-            <div>Nói: <em>"Hôm nay không phải buổi học về AI. Hôm nay bật tư duy kinh doanh — AI chỉ là công cụ giúp bạn nghĩ nhanh hơn."</em></div>
-            <div><strong>8:05</strong> — Chuyển slide 2 (Mini-game "Ai là ông chủ?").</div>
-            <div>Đọc từng cặp prompt. Cho SV giơ tay chọn A hoặc B. Bấm <em>"Xem đáp án"</em>. Giải thích vì sao B tốt hơn.</div>
-            <div>Thông điệp: <em>"Prompt A = người xin việc. Prompt B = ông chủ. Hôm nay học cách hỏi kiểu ông chủ."</em></div>
-            <div><strong>8:15</strong> — Chia 5 nhóm (6 người/nhóm). Mỗi nhóm ngồi chung bàn, chọn 1 nhóm trưởng cầm điện thoại.</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="secondary" id="btnScriptEdit" onclick="toggleScriptEdit()">Chỉnh sửa</button>
           </div>
         </div>
 
-        <div class="tl-block">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2>Vòng 2: Học nhanh</h2>
-            <span class="tl-time">8:20 – 8:40</span>
+        <div id="scriptEditBar" class="hidden" style="margin:12px 0;padding:12px;background:var(--paper);border-radius:10px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <label for="scriptPin" style="margin:0;white-space:nowrap">PIN:</label>
+            <input id="scriptPin" type="password" placeholder="Nhập PIN để lưu" style="width:140px" autocomplete="off">
+            <button class="primary" style="margin:0" onclick="saveScript()">Lưu kịch bản</button>
+            <button class="secondary" onclick="addScriptBlock()">+ Thêm mục</button>
+            <button class="secondary" onclick="toggleScriptEdit()">Hủy</button>
           </div>
-          <div class="steps">
-            <div><strong>8:20</strong> — Chiếu slide 3: "5 thành phần = 5 năng lực kinh doanh".</div>
-            <div>Giải thích từng thành phần, hỏi SV ví dụ. <em>"Bối cảnh = hiểu thị trường. Nếu mở quán trà sữa mà không biết khu vực có bao nhiêu quán rồi, thì hỏi AI cũng vô nghĩa."</em></div>
-            <div><strong>8:30</strong> — Chiếu slide 4: Đánh giá kết quả AI.</div>
-            <div>Nhấn mạnh: <em>"AI không chịu trách nhiệm thay bạn. Bạn là người ra quyết định."</em></div>
-            <div><strong>8:35</strong> — Chiếu slide 5-6: Luồng 5 vòng + Mẹo.</div>
-            <div>Giải thích nhanh cấu trúc buổi. Slide 6 cho SV đọc nhanh.</div>
-          </div>
+          <div id="scriptSaveMsg" class="notice hidden" style="margin-top:8px"></div>
         </div>
 
-        <div class="tl-block" style="border-left-color:var(--green)">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2 style="color:var(--green)">Vòng 3: Thử thách nhóm</h2>
-            <span class="tl-time" style="color:var(--green)">8:40 – 9:25</span>
-          </div>
-          <div class="steps">
-            <div><strong>8:40</strong> — Mở tab <em>Setup</em>. Nhập PIN, bấm "Tạo phòng mới".</div>
-            <div>Chiếu mã phòng lên projector. Nói: <em>"Mở link trên điện thoại, nhập mã phòng, chọn nhóm."</em></div>
-            <div><strong>8:42</strong> — Mở tab <em>Màn hình chung</em> trên projector (nhập mã phòng).</div>
-            <div>Bật timer 15 phút cho lượt 1.</div>
-            <div><strong>Lượt 1 (8:42-8:57)</strong> — Các nhóm chọn bài toán kinh doanh, mô tả, viết prompt, gửi AI.</div>
-            <div>Đi quanh phòng, gợi ý nhóm nào bí. Nhắc áp dụng 5 thành phần.</div>
-            <div><strong>8:57</strong> — Hết lượt 1. Chiếu kết quả trên Màn hình chung. Bình luận nhanh 1-2 prompt hay.</div>
-            <div><strong>Lượt 2 (9:00-9:12)</strong> — Nhóm CẢI THIỆN prompt. <em>"Lượt trước thiếu gì? Thêm vào!"</em></div>
-            <div><strong>Lượt 3 (9:12-9:22)</strong> — Lượt cuối. <em>"Đây là cơ hội cuối, viết prompt hoàn hảo nhất!"</em></div>
-            <div><strong>9:22</strong> — Hết 3 lượt. So sánh lượt 1 vs lượt 3 trên projector. Nhận xét sự tiến bộ.</div>
-          </div>
-        </div>
-
-        <div class="tl-block" style="border-left-color:#e68a00">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2 style="color:#b47300">Nghỉ giải lao</h2>
-            <span class="tl-time" style="color:#b47300">9:25 – 9:35</span>
-          </div>
-          <div class="steps">
-            <div>Cho SV nghỉ 10 phút. Uống nước, đi lại.</div>
-            <div>Facilitator chuẩn bị: kiểm tra tab <em>Chấm Prompt</em> sẵn sàng.</div>
-          </div>
-        </div>
-
-        <div class="tl-block" style="border-left-color:#d97706">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2 style="color:#d97706">Vòng 4: Prompt Battle</h2>
-            <span class="tl-time" style="color:#d97706">9:35 – 10:10</span>
-          </div>
-          <div class="steps">
-            <div><strong>9:35</strong> — Nói: <em>"Giờ là thử thách CÁ NHÂN. Mỗi người viết 1 prompt hay nhất. AI sẽ chấm điểm /50. Top 3 có thưởng!"</em></div>
-            <div>Chiếu đề bài: <em>"Bạn có 10 triệu đồng và 2 tháng hè. Viết prompt yêu cầu AI giúp lên kế hoạch kinh doanh phù hợp SV."</em></div>
-            <div>SV mở tab <em>Chấm Prompt</em>, nhập mã phòng + tên hiển thị.</div>
-            <div>Bật timer 20 phút.</div>
-            <div><strong>9:55</strong> — Nhắc: <em>"Còn 5 phút! Kiểm tra lại 5 thành phần trước khi nộp."</em></div>
-            <div><strong>10:00</strong> — Hết giờ. Chiếu bảng xếp hạng (bấm "Xem bảng xếp hạng" trong tab Chấm Prompt).</div>
-            <div><strong>10:00-10:10</strong> — Đọc top 5. Cho top 1 đọc prompt của mình. Phân tích vì sao điểm cao.</div>
-          </div>
-        </div>
-
-        <div class="tl-block" style="border-left-color:var(--red)">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
-            <h2 style="color:var(--red)">Vòng 5: Trao giải & Đóng</h2>
-            <span class="tl-time" style="color:var(--red)">10:10 – 10:30</span>
-          </div>
-          <div class="steps">
-            <div><strong>10:10</strong> — Công bố giải thưởng:</div>
-            <div style="padding-left:16px">- Top 3 cá nhân (Prompt Battle)</div>
-            <div style="padding-left:16px">- Nhóm có prompt tiến bộ nhất (so lượt 1 vs lượt 3)</div>
-            <div><strong>10:15</strong> — Chiếu slide 7. Đúc kết 3 bài học:</div>
-            <div style="padding-left:16px">1. <strong>Tư duy trước, công cụ sau</strong> — AI không thay bạn nghĩ</div>
-            <div style="padding-left:16px">2. <strong>Hỏi đúng = hiểu đúng vấn đề</strong> — kỹ năng #1 người kinh doanh</div>
-            <div style="padding-left:16px">3. <strong>Lặp lại và cải thiện</strong> — lượt 3 tốt hơn lượt 1, kinh doanh cũng vậy</div>
-            <div><strong>10:20</strong> — Q&A. Cho SV hỏi. Gợi ý: <em>"Bạn nào đã có ý tưởng kinh doanh muốn thử?"</em></div>
-            <div><strong>10:25</strong> — Chụp hình chung. Chia sẻ QR code link app để SV dùng lại.</div>
-            <div><strong>10:30</strong> — Kết thúc. Bấm "Đóng phòng" trong tab Setup. Tải bản tổng hợp (.txt).</div>
-          </div>
-        </div>
-
-        <div class="notice" style="margin-top:16px">
-          <strong>Checklist trước buổi:</strong><br>
-          ✅ Mở link app trên laptop + projector<br>
-          ✅ Test tạo phòng + gửi 1 bài thử<br>
-          ✅ Chuẩn bị quà cho top 3 (phần thưởng nhỏ)<br>
-          ✅ Đảm bảo Wi-Fi đủ mạnh cho 30 người<br>
-          ✅ Đặt giới hạn chi tiêu API tại platform.openai.com
-        </div>
+        <div id="scriptBlocks"></div>
       </div>
     </section>
 
@@ -867,6 +783,99 @@ async function loadLeaderboard(){
     $("lbList").innerHTML=html;
   }catch(e){$("lbList").innerHTML="<p class='error'>"+esc(e.message)+"</p>";}
 }
+
+// ===== EDITABLE SCRIPT =====
+const SCRIPT_COLORS=["#2563eb","#2563eb","#087e5b","#b47300","#d97706","#b42318"];
+const DEFAULT_BLOCKS=[
+  {title:"Vòng 1: Phá băng",time:"8:00 – 8:20",color:"#2563eb",steps:"8:00 — Mở tab Hướng dẫn, chiếu slide 1 lên projector.\nNói: \"Hôm nay không phải buổi học về AI. Hôm nay bật tư duy kinh doanh — AI chỉ là công cụ giúp bạn nghĩ nhanh hơn.\"\n8:05 — Chuyển slide 2 (Mini-game \"Ai là ông chủ?\").\nĐọc từng cặp prompt. Cho SV giơ tay chọn A hoặc B. Bấm \"Xem đáp án\". Giải thích vì sao B tốt hơn.\nThông điệp: \"Prompt A = người xin việc. Prompt B = ông chủ. Hôm nay học cách hỏi kiểu ông chủ.\"\n8:15 — Chia 5 nhóm (6 người/nhóm). Mỗi nhóm ngồi chung bàn, chọn 1 nhóm trưởng cầm điện thoại."},
+  {title:"Vòng 2: Học nhanh",time:"8:20 – 8:40",color:"#2563eb",steps:"8:20 — Chiếu slide 3: \"5 thành phần = 5 năng lực kinh doanh\".\nGiải thích từng thành phần, hỏi SV ví dụ.\n8:30 — Chiếu slide 4: Đánh giá kết quả AI.\nNhấn mạnh: \"AI không chịu trách nhiệm thay bạn. Bạn là người ra quyết định.\"\n8:35 — Chiếu slide 5-6: Luồng 5 vòng + Mẹo."},
+  {title:"Vòng 3: Thử thách nhóm",time:"8:40 – 9:25",color:"#087e5b",steps:"8:40 — Mở tab Setup. Nhập PIN, bấm \"Tạo phòng mới\".\nChiếu mã phòng lên projector.\n8:42 — Mở tab Màn hình chung trên projector.\nBật timer 15 phút cho lượt 1.\nLượt 1 (8:42-8:57) — Các nhóm chọn bài toán, viết prompt, gửi AI.\n8:57 — Hết lượt 1. Chiếu kết quả. Bình luận 1-2 prompt hay.\nLượt 2 (9:00-9:12) — Nhóm CẢI THIỆN prompt.\nLượt 3 (9:12-9:22) — Lượt cuối.\n9:22 — Hết 3 lượt. So sánh lượt 1 vs lượt 3."},
+  {title:"Nghỉ giải lao",time:"9:25 – 9:35",color:"#b47300",steps:"Cho SV nghỉ 10 phút. Uống nước, đi lại.\nFacilitator chuẩn bị: kiểm tra tab Chấm Prompt sẵn sàng."},
+  {title:"Vòng 4: Prompt Battle",time:"9:35 – 10:10",color:"#d97706",steps:"9:35 — Nói: \"Giờ là thử thách CÁ NHÂN. Mỗi người viết 1 prompt hay nhất. AI chấm /50. Top 3 có thưởng!\"\nChiếu đề bài. SV mở tab Chấm Prompt.\nBật timer 20 phút.\n9:55 — Nhắc: \"Còn 5 phút!\"\n10:00 — Hết giờ. Chiếu bảng xếp hạng.\n10:00-10:10 — Đọc top 5. Phân tích vì sao điểm cao."},
+  {title:"Vòng 5: Trao giải & Đóng",time:"10:10 – 10:30",color:"#b42318",steps:"10:10 — Công bố giải thưởng: Top 3 cá nhân + Nhóm xuất sắc.\n10:15 — Chiếu slide 7. Đúc kết 3 bài học.\n10:20 — Q&A.\n10:25 — Chụp hình chung. Chia sẻ QR code.\n10:30 — Kết thúc. Bấm \"Đóng phòng\" trong tab Setup."}
+];
+let scriptBlocks=[...DEFAULT_BLOCKS];
+let scriptEditing=false;
+
+function renderScript(){
+  const root=$("scriptBlocks");
+  if(scriptEditing){
+    root.innerHTML=scriptBlocks.map((b,i)=>`
+      <div class="tl-block" style="border-left-color:${esc(b.color)}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <input value="${esc(b.title)}" placeholder="Tiêu đề" style="flex:1;min-width:150px;font-weight:800" data-i="${i}" data-f="title" onchange="scriptFieldChange(this)">
+          <input value="${esc(b.time)}" placeholder="Thời gian" style="width:130px;font:700 13px/1 ui-monospace" data-i="${i}" data-f="time" onchange="scriptFieldChange(this)">
+          <select data-i="${i}" data-f="color" onchange="scriptFieldChange(this)" style="width:50px;padding:6px">
+            ${["#2563eb","#087e5b","#b47300","#d97706","#b42318","#7c3aed"].map(c=>`<option value="${c}" style="background:${c};color:white" ${b.color===c?"selected":""}>&nbsp;</option>`).join("")}
+          </select>
+          <button class="secondary" style="color:var(--red);border-color:var(--red);padding:6px 10px" onclick="removeScriptBlock(${i})">Xóa</button>
+          ${i>0?`<button class="secondary" style="padding:6px 10px" onclick="moveScriptBlock(${i},-1)">↑</button>`:""}
+          ${i<scriptBlocks.length-1?`<button class="secondary" style="padding:6px 10px" onclick="moveScriptBlock(${i},1)">↓</button>`:""}
+        </div>
+        <textarea style="min-height:120px;font-size:13px;line-height:1.7" data-i="${i}" data-f="steps" onchange="scriptFieldChange(this)">${esc(b.steps)}</textarea>
+      </div>`).join("");
+  }else{
+    root.innerHTML=scriptBlocks.map(b=>{
+      const lines=b.steps.split("\n").map(l=>`<div>${esc(l)}</div>`).join("");
+      return `<div class="tl-block" style="border-left-color:${esc(b.color)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <h2 style="color:${esc(b.color)}">${esc(b.title)}</h2>
+          <span class="tl-time" style="color:${esc(b.color)}">${esc(b.time)}</span>
+        </div>
+        <div class="steps">${lines}</div>
+      </div>`;
+    }).join("");
+  }
+}
+
+function scriptFieldChange(el){
+  const i=+el.dataset.i, f=el.dataset.f;
+  scriptBlocks[i][f]=el.value;
+}
+function removeScriptBlock(i){scriptBlocks.splice(i,1);renderScript();}
+function moveScriptBlock(i,dir){
+  const t=scriptBlocks[i];scriptBlocks[i]=scriptBlocks[i+dir];scriptBlocks[i+dir]=t;renderScript();
+}
+function addScriptBlock(){
+  scriptBlocks.push({title:"Mục mới",time:"",color:"#2563eb",steps:""});
+  renderScript();
+  $("scriptBlocks").lastElementChild?.scrollIntoView({behavior:"smooth"});
+}
+
+function toggleScriptEdit(){
+  scriptEditing=!scriptEditing;
+  $("scriptEditBar").classList.toggle("hidden",!scriptEditing);
+  $("btnScriptEdit").textContent=scriptEditing?"Đang sửa…":"Chỉnh sửa";
+  renderScript();
+}
+
+async function saveScript(){
+  const pin=$("scriptPin").value;
+  if(!pin){msg("scriptSaveMsg","Nhập PIN.","error");$("scriptSaveMsg").classList.remove("hidden");return;}
+  try{
+    await callApi("save-script",{pin,blocks:scriptBlocks});
+    msg("scriptSaveMsg","Đã lưu kịch bản!","success");$("scriptSaveMsg").classList.remove("hidden");
+    scriptEditing=false;$("scriptEditBar").classList.add("hidden");$("btnScriptEdit").textContent="Chỉnh sửa";
+    renderScript();
+    $("scriptStatus").textContent="Đã lưu lúc "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){msg("scriptSaveMsg",e.message,"error");$("scriptSaveMsg").classList.remove("hidden");}
+}
+
+async function loadScript(){
+  try{
+    const d=await callApi("load-script",{},10000);
+    if(d.blocks&&d.blocks.length){
+      scriptBlocks=d.blocks;
+      $("scriptStatus").textContent="Cập nhật lúc "+new Date(d.updated_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
+    }else{
+      $("scriptStatus").textContent="Kịch bản mặc định. Bấm \"Chỉnh sửa\" để tùy chỉnh.";
+    }
+  }catch{
+    $("scriptStatus").textContent="Kịch bản mặc định (offline).";
+  }
+  renderScript();
+}
+loadScript();
 
 // ===== SHARED SCREEN: VIEW TOGGLE =====
 let screenView="group";
