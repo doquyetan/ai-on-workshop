@@ -27,6 +27,7 @@
     .timer-box{text-align:center;margin:12px 0}.timer-num{font:800 40px/1 ui-monospace,SFMono-Regular,monospace;color:var(--navy);margin:6px 0;display:inline-block}.timer-num.urgent{color:var(--red);animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:.4}}.timer-btns{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
     .team-overview{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.team-chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:700 13px/1.4 inherit;background:#fff}.team-chip.active{background:#e8f7f1;border-color:var(--green);color:var(--green)}
     hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+    .slide{display:none}.slide.active{display:block}
     @media(max-width:700px){header{align-items:flex-start;flex-direction:column}main{margin-top:16px}.card{padding:17px}h1{font-size:24px}.act-cards{grid-template-columns:1fr}}
   </style>
 </head>
@@ -34,10 +35,172 @@
   <header><div><div class="brand">AI <span>ON!</span></div><p>Bật tư duy kinh doanh, làm chủ cách học</p></div><div id="connection" class="small" style="color:#d6e5f3">Đang kết nối…</div></header>
   <main>
     <nav class="tabs" aria-label="Chọn màn hình">
+      <button class="tab" data-panel="guide">Hướng dẫn</button>
       <button class="tab active" data-panel="student">Nhóm sinh viên</button>
       <button class="tab" data-panel="teacher">Giảng viên</button>
       <button class="tab" data-panel="screen">Màn hình chung</button>
     </nav>
+
+    <!-- ===== HƯỚNG DẪN ===== -->
+    <section id="guide" class="panel">
+      <div class="card narrow">
+        <div id="slide1" class="slide active">
+          <div style="text-align:center;margin-bottom:18px">
+            <div class="brand" style="font-size:36px;color:var(--navy)">AI <span style="color:var(--cyan)">ON!</span></div>
+            <p style="font-size:18px;color:var(--muted);margin:8px 0 0">Bật tư duy kinh doanh, làm chủ cách học</p>
+          </div>
+          <h1 style="text-align:center;font-size:24px">Dùng AI hiệu quả trong 5 bước</h1>
+          <p class="muted" style="text-align:center">Buổi thực hành hôm nay giúp bạn:<br>Viết yêu cầu rõ ràng → Nhận gợi ý từ AI → Đánh giá có phản biện</p>
+          <div class="notice" style="text-align:center;font-size:15px">⏱ 2.5 giờ · 5 nhóm · Mỗi nhóm 3 lượt hỏi AI</div>
+        </div>
+
+        <div id="slide2" class="slide">
+          <h1>AI làm được gì?</h1>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+            <div style="background:#e8f7f1;border-radius:12px;padding:14px">
+              <h3 style="color:var(--green);margin:0 0 8px">AI giỏi</h3>
+              <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
+                <li>Tổng hợp thông tin nhanh</li>
+                <li>Gợi ý nhiều góc nhìn</li>
+                <li>Giải thích khái niệm bằng ví dụ</li>
+                <li>Tạo bản nháp, dàn ý</li>
+                <li>So sánh phương án</li>
+              </ul>
+            </div>
+            <div style="background:#fff0ee;border-radius:12px;padding:14px">
+              <h3 style="color:var(--red);margin:0 0 8px">AI chưa tốt</h3>
+              <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7">
+                <li>Có thể bịa thông tin (hallucination)</li>
+                <li>Không hiểu bối cảnh cá nhân</li>
+                <li>Không thay thế trải nghiệm thực</li>
+                <li>Dữ liệu có thể lỗi thời</li>
+                <li>Không chịu trách nhiệm thay bạn</li>
+              </ul>
+            </div>
+          </div>
+          <div class="notice warning" style="font-size:14px">Bài học quan trọng nhất: AI là công cụ hỗ trợ, không phải người ra quyết định.</div>
+        </div>
+
+        <div id="slide3" class="slide">
+          <h1>Viết prompt hiệu quả</h1>
+          <p class="muted">Prompt = yêu cầu bạn gửi cho AI. Prompt tốt → kết quả tốt.</p>
+          <div style="margin:14px 0">
+            <div style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
+              <div style="background:var(--red);color:white;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;flex-shrink:0">Kém</div>
+              <div style="background:#fff0ee;border-radius:10px;padding:10px 14px;font-size:14px;flex:1">"Cho tôi cách quản lý thời gian"</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;margin:10px 0">
+              <div style="background:var(--green);color:white;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;flex-shrink:0">Tốt</div>
+              <div style="background:#e8f7f1;border-radius:10px;padding:10px 14px;font-size:14px;flex:1">"Tôi là sinh viên năm 2, vừa học 18 tín chỉ vừa làm thêm 20 giờ/tuần. Hãy gợi ý 3 phương pháp quản lý thời gian mà tôi có thể thử trong 1 tuần, mỗi phương pháp nêu cách thực hiện cụ thể."</div>
+            </div>
+          </div>
+          <h2 style="margin-top:18px">Công thức 5 thành phần</h2>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:10px 0">
+            <span style="font-weight:700;color:var(--blue)">1. Bối cảnh</span><span>Bạn là ai? Tình huống thế nào?</span>
+            <span style="font-weight:700;color:var(--blue)">2. Đối tượng</span><span>Ai gặp vấn đề? Nhu cầu của họ?</span>
+            <span style="font-weight:700;color:var(--blue)">3. Nhiệm vụ</span><span>Bạn muốn AI làm gì cụ thể?</span>
+            <span style="font-weight:700;color:var(--blue)">4. Giới hạn</span><span>Bao nhiêu ý? Thời gian? Phạm vi?</span>
+            <span style="font-weight:700;color:var(--blue)">5. Định dạng</span><span>Trình bày ra sao? Danh sách? Bảng?</span>
+          </div>
+        </div>
+
+        <div id="slide4" class="slide">
+          <h1>Đánh giá kết quả AI</h1>
+          <p class="muted">Nhận được gợi ý rồi — giờ cả nhóm cùng phản biện.</p>
+          <div style="margin:14px 0">
+            <div style="border-left:3px solid var(--blue);padding:10px 14px;margin:10px 0;background:#f8fafd;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:var(--blue)">Hữu ích?</h3>
+              <p style="margin:0;font-size:14px">Gợi ý nào thực sự áp dụng được? Gợi ý nào quá chung chung?</p>
+            </div>
+            <div style="border-left:3px solid #e68a00;padding:10px 14px;margin:10px 0;background:#fffcf5;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:#b47300">Giả định?</h3>
+              <p style="margin:0;font-size:14px">AI đã coi điều gì là đúng mà chưa kiểm chứng? Có phù hợp hoàn cảnh thật không?</p>
+            </div>
+            <div style="border-left:3px solid var(--red);padding:10px 14px;margin:10px 0;background:#fffafa;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:var(--red)">Kiểm chứng?</h3>
+              <p style="margin:0;font-size:14px">Thông tin nào cần hỏi thêm người thật, tra cứu số liệu, hoặc thử nghiệm?</p>
+            </div>
+            <div style="border-left:3px solid var(--green);padding:10px 14px;margin:10px 0;background:#f5fdf9;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:var(--green)">Hành động?</h3>
+              <p style="margin:0;font-size:14px">Nhóm sẽ làm gì tiếp theo? Chọn 1 việc có thể bắt đầu ngay trong tuần.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="slide5" class="slide">
+          <h1>Luồng thực hành 5 bước</h1>
+          <div style="margin:16px 0">
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
+              <div><strong>Bắt đầu</strong> — Nhập mã phòng, chọn nhóm, chọn hoạt động</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
+              <div><strong>Mô tả vấn đề</strong> — Chọn vấn đề mẫu hoặc nhập riêng, mô tả đối tượng</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
+              <div><strong>Viết prompt</strong> — Áp dụng công thức 5 thành phần, gửi cho AI</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
+              <div><strong>Đọc kết quả</strong> — Cả nhóm đọc gợi ý AI, chọn giải pháp phát triển</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">5</div>
+              <div><strong>Đánh giá</strong> — Trả lời 4 câu hỏi phản biện, lưu kết quả</div>
+            </div>
+          </div>
+          <div class="notice success" style="font-size:14px">Mỗi nhóm có 3 lượt. Lượt sau hãy cải thiện prompt dựa trên kinh nghiệm lượt trước!</div>
+        </div>
+
+        <div id="slide6" class="slide">
+          <h1>Mẹo viết prompt hay hơn</h1>
+          <div style="margin:14px 0;font-size:14px;line-height:1.8">
+            <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
+              <strong style="color:var(--blue)">Yêu cầu định dạng cụ thể:</strong><br>
+              "Liệt kê dạng bảng gồm 3 cột: giải pháp, cách thực hiện, thời gian cần"
+            </div>
+            <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
+              <strong style="color:var(--blue)">Giới hạn phạm vi:</strong><br>
+              "Chỉ tập trung vào những cách miễn phí, có thể làm ngay không cần phần mềm"
+            </div>
+            <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
+              <strong style="color:var(--blue)">Yêu cầu kiểm chứng:</strong><br>
+              "Với mỗi gợi ý, nêu 1 câu hỏi mà nhóm nên hỏi người thật để xác nhận"
+            </div>
+            <div style="margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:10px">
+              <strong style="color:var(--blue)">Lượt 2 — cải thiện:</strong><br>
+              "Lần trước AI gợi ý X nhưng chưa phù hợp vì Y. Hãy gợi ý khác phù hợp hơn với Z."
+            </div>
+          </div>
+        </div>
+
+        <div id="slide7" class="slide">
+          <h1 style="text-align:center">Sẵn sàng!</h1>
+          <div style="text-align:center;margin:20px 0">
+            <div style="font-size:48px;margin-bottom:12px">🚀</div>
+            <p style="font-size:18px;margin:0 0 8px">Chuyển sang tab <strong>Nhóm sinh viên</strong> để bắt đầu</p>
+            <p class="muted">Nhập mã phòng do giảng viên cung cấp</p>
+          </div>
+          <div style="background:var(--paper);border-radius:12px;padding:16px;margin:16px 0">
+            <h3 style="margin:0 0 10px">Nhớ 3 điều</h3>
+            <div style="font-size:14px;line-height:1.8">
+              <div>1. <strong>Prompt càng rõ → kết quả càng tốt.</strong> Nêu bối cảnh, đối tượng, giới hạn.</div>
+              <div>2. <strong>AI gợi ý, bạn quyết định.</strong> Luôn kiểm chứng trước khi áp dụng.</div>
+              <div>3. <strong>Lượt sau tốt hơn lượt trước.</strong> Dùng kinh nghiệm cải thiện prompt.</div>
+            </div>
+          </div>
+          <div style="text-align:center"><button class="primary" onclick="showTab('student')">Bắt đầu thực hành</button></div>
+        </div>
+
+        <div class="nav-btns" style="margin-top:18px">
+          <button class="secondary" id="slidePrev" onclick="slideNav(-1)">← Trước</button>
+          <span id="slideCount" class="small" style="align-self:center">1 / 7</span>
+          <button class="secondary" id="slideNext" onclick="slideNav(1)">Tiếp →</button>
+        </div>
+      </div>
+    </section>
 
     <!-- ===== SINH VIÊN ===== -->
     <section id="student" class="panel active">
@@ -448,6 +611,15 @@ async function loadSubmissions(){
 }
 function startScreen(){stopScreen();loadSubmissions();screenTimer=setInterval(loadSubmissions,3500);}
 function stopScreen(){if(screenTimer){clearInterval(screenTimer);screenTimer=null;}}
+
+// ===== SLIDE NAV =====
+let curSlide=1;const totalSlides=7;
+function slideNav(dir){
+  curSlide=Math.max(1,Math.min(totalSlides,curSlide+dir));
+  for(let i=1;i<=totalSlides;i++){const el=$("slide"+i);if(el) el.classList.toggle("active",i===curSlide);}
+  $("slideCount").textContent=curSlide+" / "+totalSlides;
+  $("slidePrev").disabled=curSlide===1;$("slideNext").disabled=curSlide===totalSlides;
+}
 </script>
 </body>
 </html>

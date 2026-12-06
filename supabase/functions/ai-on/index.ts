@@ -154,7 +154,7 @@ Deno.serve(async (req) => {
       if ((roomCount ?? 0) >= 25)
         return json({ error: "Phòng đã đạt giới hạn 25 lượt gửi." }, 429);
 
-      const apiKey = Deno.env.get("OPENAI_API_KEY");
+      const apiKey = (Deno.env.get("OPENAI_API_KEY") ?? "").trim();
       if (!apiKey)
         return json({ error: "Máy chủ chưa cấu hình khóa AI." }, 500);
 
