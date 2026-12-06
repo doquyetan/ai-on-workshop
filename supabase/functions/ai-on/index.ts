@@ -205,7 +205,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({
           model: Deno.env.get("OPENAI_MODEL") || "gpt-4o-mini",
           instructions: SCORE_INSTRUCTIONS,
-          input: `Prompt cần chấm điểm:\n\n${promptText}`,
+          input: `Chấm điểm prompt sau và trả kết quả dạng json.\n\nPrompt cần chấm điểm:\n\n${promptText}`,
           max_output_tokens: 600,
           text: { format: { type: "json_object" } },
         }),
