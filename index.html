@@ -765,7 +765,14 @@ async function loadSubmissions(){
     }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
   }catch(e){/* silent on screen refresh */}
 }
-function startScreen(){stopScreen();loadScreenData();screenTimer=setInterval(loadScreenData,3500);}
+function startScreen(){
+  stopScreen();
+  if(!$("screenRoom").value.trim()){
+    const saved=teacherRoom||localStorage.getItem("aion_room")||"";
+    if(saved) $("screenRoom").value=saved;
+  }
+  loadScreenData();screenTimer=setInterval(loadScreenData,3500);
+}
 function loadScreenData(){if(screenView==="battle") loadBattleBoard(); else loadSubmissions();}
 function stopScreen(){if(screenTimer){clearInterval(screenTimer);screenTimer=null;}}
 
@@ -774,6 +781,7 @@ $("scRoom").addEventListener("input",()=>{$("scRoom").value=$("scRoom").value.to
 charCounter("scPrompt","scPromptC",2000);
 
 async function submitScore(){
+  if(!$("scRoom").value.trim()){const s=teacherRoom||localStorage.getItem("aion_room")||"";if(s)$("scRoom").value=s;}
   const room=$("scRoom").value.trim().toUpperCase();
   const name=$("scName").value.trim();
   const major=$("scMajor").value.trim();
