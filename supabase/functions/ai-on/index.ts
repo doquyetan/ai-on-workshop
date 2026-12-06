@@ -19,6 +19,21 @@ const SOLVE_INSTRUCTIONS =
 const LEARN_INSTRUCTIONS =
   "Bạn là người hướng dẫn sinh viên năm nhất học tập chủ động. Trả lời bằng tiếng Việt, rõ ràng. Không bịa thông tin. Hãy: (1) Giải thích khái niệm bằng ví dụ gần gũi với sinh viên Việt Nam, (2) Đưa ra 3 câu hỏi luyện tập từ dễ đến khó để nhóm tự trả lời, (3) Gợi ý cách tự kiểm tra hiểu biết. Không yêu cầu thông tin cá nhân.";
 
+const SCORE_INSTRUCTIONS = `Bạn là giám khảo chấm điểm chất lượng prompt (yêu cầu gửi cho AI). Chấm prompt theo 5 tiêu chí, mỗi tiêu chí 1-10 điểm. Trả lời bằng tiếng Việt.
+
+Tiêu chí:
+1. boi_canh (Bối cảnh): Prompt có nêu tình huống, vai trò, hoàn cảnh không?
+2. doi_tuong (Đối tượng): Có xác định ai liên quan, nhu cầu của họ không?
+3. nhiem_vu (Nhiệm vụ): Yêu cầu AI làm gì có rõ ràng, cụ thể không?
+4. gioi_han (Giới hạn): Có đặt phạm vi, số lượng, thời gian, điều kiện không?
+5. dinh_dang (Định dạng): Có yêu cầu trình bày kết quả theo dạng cụ thể không?
+
+Chấm nghiêm túc, công bằng. Prompt ngắn, chung chung thì điểm thấp. Prompt chi tiết, đầy đủ 5 thành phần thì điểm cao.
+
+Trả về đúng JSON (không thêm text ngoài JSON):
+{"boi_canh":{"score":0,"comment":""},"doi_tuong":{"score":0,"comment":""},"nhiem_vu":{"score":0,"comment":""},"gioi_han":{"score":0,"comment":""},"dinh_dang":{"score":0,"comment":""},"total":0,"feedback":"nhận xét tổng quát 2-3 câu và gợi ý cải thiện"}
+`;
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "Chỉ hỗ trợ POST." }, 405);
@@ -62,6 +77,18 @@ Deno.serve(async (req) => {
         return json({ error: "Mã điều phối không đúng." }, 401);
       await db.from("sessions").update({ status: "closed" }).eq("id", session.id);
       return json({ ok: true });
+    }
+
+    // --- List prompt scores (any status) ---
+    if (body.action === "list-scores") {
+      const { data, error } = await db
+        .from("prompt_scores")
+        .select("id,student_name,prompt_text,scores,feedback,total_score,created_at")
+        .eq("session_id", session.id)
+        .order("total_score", { ascending: false })
+        .limit(60);
+      if (error) throw error;
+      return json({ items: data ?? [], session_status: session.status });
     }
 
     // --- List submissions (any status – teacher can still view after closing) ---
@@ -114,6 +141,99 @@ Deno.serve(async (req) => {
         .eq("id", subId);
       if (error) throw error;
       return json({ ok: true });
+    }
+
+    // --- Score a prompt ---
+    if (body.action === "score-prompt") {
+      const studentName = clean(body.student_name, 50);
+      const promptText = clean(body.prompt_text, 2000);
+      if (!studentName || studentName.length < 2)
+        return json({ error: "Nhập tên hoặc biệt danh (ít nhất 2 ký tự)." }, 400);
+      if (promptText.length < 12)
+        return json({ error: "Prompt cần ít nhất 12 ký tự." }, 400);
+
+      const { count: nameCount } = await db
+        .from("prompt_scores")
+        .select("id", { count: "exact", head: true })
+        .eq("session_id", session.id)
+        .eq("student_name", studentName);
+      if ((nameCount ?? 0) >= 1)
+        return json({ error: "Tên này đã nộp bài rồi. Chọn tên khác nếu muốn thử lại." }, 409);
+
+      const { count: roomCount } = await db
+        .from("prompt_scores")
+        .select("id", { count: "exact", head: true })
+        .eq("session_id", session.id);
+      if ((roomCount ?? 0) >= 60)
+        return json({ error: "Phòng đã đạt giới hạn 60 bài." }, 429);
+
+      const apiKey = (Deno.env.get("OPENAI_API_KEY") ?? "").trim();
+      if (!apiKey)
+        return json({ error: "Máy chủ chưa cấu hình khóa AI." }, 500);
+
+      const response = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: Deno.env.get("OPENAI_MODEL") || "gpt-4o-mini",
+          instructions: SCORE_INSTRUCTIONS,
+          input: `Prompt cần chấm điểm:\n\n${promptText}`,
+          max_output_tokens: 600,
+          text: { format: { type: "json_object" } },
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        return json(
+          { error: result.error?.message || "AI chưa phản hồi." },
+          response.status === 429 ? 429 : 502
+        );
+      }
+
+      const rawText = (result.output ?? [])
+        .flatMap((x: any) => x.content ?? [])
+        .filter((x: any) => x.type === "output_text")
+        .map((x: any) => x.text)
+        .join("");
+
+      let parsed: any;
+      try { parsed = JSON.parse(rawText); } catch {
+        return json({ error: "AI trả về không đúng định dạng. Thử lại." }, 502);
+      }
+
+      const scores = {
+        boi_canh: parsed.boi_canh ?? { score: 0, comment: "" },
+        doi_tuong: parsed.doi_tuong ?? { score: 0, comment: "" },
+        nhiem_vu: parsed.nhiem_vu ?? { score: 0, comment: "" },
+        gioi_han: parsed.gioi_han ?? { score: 0, comment: "" },
+        dinh_dang: parsed.dinh_dang ?? { score: 0, comment: "" },
+      };
+      const total =
+        (scores.boi_canh.score || 0) +
+        (scores.doi_tuong.score || 0) +
+        (scores.nhiem_vu.score || 0) +
+        (scores.gioi_han.score || 0) +
+        (scores.dinh_dang.score || 0);
+      const feedback = parsed.feedback || "";
+
+      const { data: row, error: iErr } = await db
+        .from("prompt_scores")
+        .insert({
+          session_id: session.id,
+          student_name: studentName,
+          prompt_text: promptText,
+          scores,
+          feedback,
+          total_score: total,
+        })
+        .select("id")
+        .single();
+      if (iErr) throw iErr;
+
+      return json({ ok: true, id: row.id, scores, total, feedback });
     }
 
     // --- Ask AI ---
