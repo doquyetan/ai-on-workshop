@@ -314,11 +314,21 @@
         <button id="createRoom" class="primary">Tạo phòng mới</button>
         <div id="teacherMsg" class="notice hidden" role="status"></div>
         <div id="newRoom" class="hidden" style="margin-top:14px"><p class="small">Mã phòng cho sinh viên</p><div id="newRoomCode" class="code"></div><p class="small">Chiếu mã này hoặc đọc cho sinh viên.</p></div>
-        <div id="qrSection" class="hidden" style="margin-top:14px;text-align:center">
-          <h3>QR Code — Prompt Battle</h3>
-          <p class="small">Sinh viên quét mã để vào trang Chấm Prompt với mã phòng tự điền.</p>
-          <img id="qrImg" alt="QR Code Prompt Battle" style="border:1px solid var(--line);border-radius:12px;max-width:250px;margin:8px auto">
-          <p id="qrLink" class="small" style="word-break:break-all"></p>
+        <div id="qrSection" class="hidden" style="margin-top:14px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center">
+            <div>
+              <h3 style="color:var(--blue)">QR — Nhóm sinh viên</h3>
+              <p class="small">Quét để vào bài nhóm (mã phòng tự điền).</p>
+              <img id="qrImgGroup" alt="QR Code Nhóm" style="border:1px solid var(--line);border-radius:12px;max-width:200px;margin:8px auto">
+              <p id="qrLinkGroup" class="small" style="word-break:break-all"></p>
+            </div>
+            <div>
+              <h3 style="color:var(--navy)">QR — Prompt Battle</h3>
+              <p class="small">Quét để vào chấm prompt cá nhân.</p>
+              <img id="qrImg" alt="QR Code Prompt Battle" style="border:1px solid var(--line);border-radius:12px;max-width:200px;margin:8px auto">
+              <p id="qrLink" class="small" style="word-break:break-all"></p>
+            </div>
+          </div>
         </div>
       </div>
       <div id="teacherTools" class="card narrow hidden">
@@ -615,8 +625,13 @@ $("createRoom").addEventListener("click",async()=>{
     $("teacherTools").classList.remove("hidden");
     msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
     $("screenRoom").value=d.code;
-    const qrUrl=location.origin+location.pathname+"?tab=scoring&room="+d.code;
-    $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(qrUrl);
+    const base=location.origin+location.pathname;
+    const qrApi="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=";
+    const groupUrl=base+"?tab=wizard&room="+d.code;
+    $("qrImgGroup").src=qrApi+encodeURIComponent(groupUrl);
+    $("qrLinkGroup").textContent=groupUrl;
+    const qrUrl=base+"?tab=scoring&room="+d.code;
+    $("qrImg").src=qrApi+encodeURIComponent(qrUrl);
     $("qrLink").textContent=qrUrl;
     $("qrSection").classList.remove("hidden");
   }catch(e){msg("teacherMsg",e.message,"error");}finally{btn.disabled=false;}
