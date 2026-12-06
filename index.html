@@ -739,7 +739,11 @@ let screenTimer=null;
 $("screenRoom").addEventListener("input",()=>{$("screenRoom").value=$("screenRoom").value.toUpperCase();});
 
 async function loadSubmissions(){
-  const code=$("screenRoom").value.trim().toUpperCase();if(!code)return;
+  const code=$("screenRoom").value.trim().toUpperCase();
+  if(!code){
+    $("submissions").innerHTML=`<div class="card muted">Nhập mã phòng để xem kết quả.</div>`;
+    return;
+  }
   try{
     const d=await callApi("list-submissions",{code},10000);
     // Team overview
@@ -753,7 +757,10 @@ async function loadSubmissions(){
     if(d.items.length||closed){
       $("screenMsg").textContent=(closed?"Phòng đã đóng. ":"")+d.items.length+" bài đã gửi";
       $("screenMsg").className="notice"+(closed?" warning":"");
-    }else{$("screenMsg").className="notice hidden";}
+    }else{
+      $("screenMsg").textContent="Phòng "+code+" đang mở. Chờ nhóm gửi bài…";
+      $("screenMsg").className="notice";
+    }
     // Submissions
     const root=$("submissions");
     root.innerHTML=d.items.length?d.items.map(it=>{
@@ -763,7 +770,9 @@ async function loadSubmissions(){
       if(it.evaluation&&it.evaluation.next_steps) evalHtml+=`<h3>Bước tiếp theo</h3><p>${esc(it.evaluation.next_steps)}</p>`;
       return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${it.activity_type==="learn"?"Chủ đề":"Bài toán"}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
     }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
-  }catch(e){/* silent on screen refresh */}
+  }catch(e){
+    $("submissions").innerHTML=`<div class="card error">Lỗi tải dữ liệu: ${esc(e.message)}</div>`;
+  }
 }
 function startScreen(){
   stopScreen();
@@ -949,7 +958,8 @@ function switchScreenView(v){
 }
 
 async function loadBattleBoard(){
-  const code=$("screenRoom").value.trim().toUpperCase();if(!code)return;
+  const code=$("screenRoom").value.trim().toUpperCase();
+  if(!code){$("battleBoard").innerHTML="<div class='card muted'>Nhập mã phòng để xem kết quả.</div>";return;}
   try{
     const d=await callApi("list-scores",{code},10000);
     if(!d.items.length){$("battleBoard").innerHTML="<div class='card muted'>Chưa có bài nộp Prompt Battle.</div>";return;}
