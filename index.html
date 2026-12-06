@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102943">
+  <title>AI ON! | Xưởng thực hành</title>
+  <style>
+    :root{--navy:#102943;--blue:#2563eb;--cyan:#22d3ee;--ink:#172b43;--muted:#65758b;--paper:#f4f7fb;--line:#dce5ef;--white:#fff;--green:#087e5b;--red:#b42318}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    header{background:linear-gradient(120deg,#102943,#164b6d);color:white;padding:24px max(20px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .brand{font-weight:850;font-size:22px;letter-spacing:.04em}.brand span{color:var(--cyan)}header p{margin:2px 0 0;color:#d6e5f3;font-size:14px}
+    main{max-width:1120px;margin:26px auto;padding:0 18px 48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+    .panel{display:none}.panel.active{display:block}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #1029430a;margin-bottom:16px}.narrow{max-width:680px;margin-left:auto;margin-right:auto}
+    h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}label{display:block;font-size:14px;font-weight:750;margin:13px 0 6px}input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid #cbd7e4;border-radius:10px;padding:11px 12px;background:#fff}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
+    button.primary{border:0;border-radius:10px;background:var(--blue);color:white;font:inherit;font-weight:750;padding:11px 17px;cursor:pointer;margin-top:14px}button.primary:hover{background:#1d4ed8}button.secondary{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-weight:700;padding:9px 13px;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}.notice{padding:12px 14px;border-radius:10px;background:#eaf3ff;color:#164b75;margin:12px 0}.warning{background:#fff7e7;color:#8a4b08}.success{background:#e8f7f1;color:#056044}.error{background:#fff0ee;color:var(--red)}.hidden{display:none!important}.code{font:800 30px/1.1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.18em;color:var(--blue)}
+    .char-count{text-align:right;font-size:12px;color:var(--muted);margin-top:2px}.char-count.near{color:#b45309}.char-count.full{color:var(--red)}
+    .submissions{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:13px}.submission{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.submission .team{color:var(--blue);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.submission p{white-space:pre-wrap;margin:7px 0}.answer{background:#f3f7fc;border-radius:9px;padding:10px;white-space:pre-wrap;max-height:260px;overflow:auto;font-size:14px}.status{font-size:13px;color:var(--muted);margin-top:8px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+    .wiz{display:none}.wiz.active{display:block}
+    .progress{display:flex;align-items:center;margin:0 0 18px}.progress .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 12px/1 inherit;color:var(--muted);flex-shrink:0;transition:all .15s}.progress .dot.active{border-color:var(--blue);color:var(--blue);background:#eef4ff}.progress .dot.done{border-color:var(--green);color:#fff;background:var(--green)}.progress .bar{flex:1;height:2px;background:var(--line)}.progress .bar.done{background:var(--green)}
+    .act-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.act-card{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;text-align:left}.act-card.sel{border-color:var(--blue);background:#eef4ff}.act-card h3{margin:0 0 4px;font-size:15px}.act-card p{margin:0;font-size:13px;color:var(--muted)}
+    .presets{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.preset-btn{border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;background:#fff;font:600 13px/1.3 inherit;color:var(--ink)}.preset-btn.sel{border-color:var(--blue);background:#eef4ff;color:var(--blue)}
+    .nav-btns{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
+    .summary-box{background:var(--paper);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+    .eval-q{margin:12px 0}.eval-q label{font-size:13px;font-weight:700;display:block;margin:0 0 4px}.eval-q textarea{min-height:48px;font-size:14px}
+    .timer-box{text-align:center;margin:12px 0}.timer-num{font:800 40px/1 ui-monospace,SFMono-Regular,monospace;color:var(--navy);margin:6px 0;display:inline-block}.timer-num.urgent{color:var(--red);animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:.4}}.timer-btns{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+    .team-overview{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.team-chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:700 13px/1.4 inherit;background:#fff}.team-chip.active{background:#e8f7f1;border-color:var(--green);color:var(--green)}
+    hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+    @media(max-width:700px){header{align-items:flex-start;flex-direction:column}main{margin-top:16px}.card{padding:17px}h1{font-size:24px}.act-cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div><div class="brand">AI <span>ON!</span></div><p>Bật tư duy kinh doanh, làm chủ cách học</p></div><div id="connection" class="small" style="color:#d6e5f3">Đang kết nối…</div></header>
+  <main>
+    <nav class="tabs" aria-label="Chọn màn hình">
+      <button class="tab active" data-panel="student">Nhóm sinh viên</button>
+      <button class="tab" data-panel="teacher">Giảng viên</button>
+      <button class="tab" data-panel="screen">Màn hình chung</button>
+    </nav>
+
+    <!-- ===== SINH VIÊN ===== -->
+    <section id="student" class="panel active">
+      <div class="card narrow">
+        <div class="notice warning small">Không nhập thông tin cá nhân (họ tên đầy đủ, SĐT, tài khoản).</div>
+        <div id="progress" class="progress">
+          <div class="dot active" data-s="1"><span>1</span></div><div class="bar"></div>
+          <div class="dot" data-s="2"><span>2</span></div><div class="bar"></div>
+          <div class="dot" data-s="3"><span>3</span></div><div class="bar"></div>
+          <div class="dot" data-s="4"><span>4</span></div><div class="bar"></div>
+          <div class="dot" data-s="5"><span>5</span></div>
+        </div>
+
+        <!-- Bước 1: Bắt đầu -->
+        <div id="s1" class="wiz active">
+          <h2>Bước 1: Bắt đầu</h2>
+          <label for="wRoom">Mã phòng</label><input id="wRoom" maxlength="8" placeholder="Ví dụ: A7K2Q9" autocomplete="off">
+          <label for="wTeam">Nhóm</label>
+          <select id="wTeam"><option value="1">Nhóm 1</option><option value="2">Nhóm 2</option><option value="3">Nhóm 3</option><option value="4">Nhóm 4</option><option value="5">Nhóm 5</option></select>
+          <label>Chọn hoạt động</label>
+          <div class="act-cards">
+            <div class="act-card sel" data-act="solve"><h3>Tìm giải pháp</h3><p>Giải quyết một vấn đề thật của sinh viên</p></div>
+            <div class="act-card" data-act="learn"><h3>Học với AI</h3><p>Tìm hiểu khái niệm bằng ví dụ và luyện tập</p></div>
+          </div>
+          <button class="primary" onclick="wizNext()">Tiếp tục</button>
+        </div>
+
+        <!-- Bước 2: Vấn đề / Nội dung -->
+        <div id="s2" class="wiz">
+          <h2 id="s2title">Bước 2: Vấn đề</h2>
+          <p id="s2desc" class="muted">Chọn một vấn đề gần gũi hoặc nhập vấn đề riêng.</p>
+          <div id="presets" class="presets">
+            <button class="preset-btn" data-v="Sinh viên khó quản lý thời gian giữa học tập, ngoại khóa và làm thêm">Quản lý thời gian</button>
+            <button class="preset-btn" data-v="Sinh viên khó tìm phương pháp học hiệu quả cho các môn khó hoặc nhiều lý thuyết">Phương pháp học</button>
+            <button class="preset-btn" data-v="Làm việc nhóm không hiệu quả: một vài người làm hết, các thành viên khác ít đóng góp">Làm việc nhóm</button>
+            <button class="preset-btn" data-v="Sinh viên khó tìm cơ hội thực tập hoặc việc làm phù hợp ngành học">Tìm thực tập</button>
+            <button class="preset-btn" data-v="">Vấn đề khác…</button>
+          </div>
+          <label id="s2lA" for="wProblem">Mô tả vấn đề</label>
+          <textarea id="wProblem" maxlength="700" placeholder="Mô tả chi tiết vấn đề nhóm muốn giải quyết…"></textarea>
+          <div id="wProblemC" class="char-count">0 / 700</div>
+          <label id="s2lB" for="wUserDesc">Ai gặp vấn đề này? Nhu cầu của họ?</label>
+          <textarea id="wUserDesc" maxlength="500" placeholder="Ví dụ: Sinh viên năm 2, cần hoàn thành 5 bài tập lớn trong 3 tuần…" style="min-height:70px"></textarea>
+          <div id="wUserDescC" class="char-count">0 / 500</div>
+          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button class="primary" onclick="wizNext()">Tiếp tục</button></div>
+        </div>
+
+        <!-- Bước 3: Viết prompt -->
+        <div id="s3" class="wiz">
+          <h2>Bước 3: Viết yêu cầu cho AI</h2>
+          <div id="s3summary" class="summary-box"></div>
+          <label for="wPrompt">Yêu cầu gửi cho AI</label>
+          <textarea id="wPrompt" maxlength="1800" placeholder="Nêu bối cảnh, đối tượng, nhiệm vụ, giới hạn và kết quả mong muốn."></textarea>
+          <div id="wPromptC" class="char-count">0 / 1 800</div>
+          <p id="s3tip" class="small">Gợi ý: yêu cầu AI đưa ra 3 giải pháp có thể thử trong một tuần; nêu cách thực hiện và điều cần kiểm chứng.</p>
+          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnSend" class="primary" onclick="wizSend()">Gửi yêu cầu cho AI</button></div>
+        </div>
+
+        <!-- Bước 4: Kết quả AI -->
+        <div id="s4" class="wiz">
+          <h2>Bước 4: Kết quả từ AI</h2>
+          <p class="muted">Đọc kỹ gợi ý. AI có thể sai hoặc giả định – cả nhóm cùng đánh giá.</p>
+          <div id="s4answer" class="answer" style="max-height:400px"></div>
+          <label id="s4choiceLabel" for="wChosen">Nhóm chọn phát triển giải pháp nào? Vì sao?</label>
+          <textarea id="wChosen" maxlength="500" placeholder="Ví dụ: Chọn giải pháp 2 vì khả thi nhất với thời gian một tuần…" style="min-height:70px"></textarea>
+          <div class="nav-btns"><button class="primary" onclick="wizNext()">Tiếp tục đánh giá</button></div>
+        </div>
+
+        <!-- Bước 5: Đánh giá -->
+        <div id="s5" class="wiz">
+          <h2>Bước 5: Đánh giá & Kết luận</h2>
+          <p class="muted">Cả nhóm thảo luận và trả lời ngắn gọn.</p>
+          <div class="eval-q"><label for="evUseful">1. Gợi ý nào của AI hữu ích nhất?</label><textarea id="evUseful" maxlength="300" placeholder="Liệt kê gợi ý nhóm thấy có giá trị…"></textarea></div>
+          <div class="eval-q"><label for="evAssumptions">2. AI đã giả định điều gì?</label><textarea id="evAssumptions" maxlength="300" placeholder="Những điều AI coi là đúng nhưng chưa kiểm chứng…"></textarea></div>
+          <div class="eval-q"><label for="evVerify">3. Thông tin nào cần kiểm chứng thêm?</label><textarea id="evVerify" maxlength="300" placeholder="Dữ liệu, con số hoặc ý kiến cần hỏi thêm người thật…"></textarea></div>
+          <div class="eval-q"><label for="evNextSteps">4. Nhóm sẽ làm gì tiếp theo? Vì sao?</label><textarea id="evNextSteps" maxlength="300" placeholder="Hành động cụ thể trong 1 tuần tới…"></textarea></div>
+          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnEval" class="primary" onclick="wizSave()">Lưu đánh giá</button></div>
+          <div id="afterEval" class="hidden" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="secondary" onclick="wizNewAttempt()">Gửi lượt tiếp theo</button>
+            <button class="secondary" onclick="showTab('screen')">Xem kết quả các nhóm</button>
+          </div>
+        </div>
+
+        <div id="studentMsg" class="notice hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== GIẢNG VIÊN ===== -->
+    <section id="teacher" class="panel">
+      <div class="card narrow">
+        <h1>Điều phối</h1><p class="muted">Tạo phòng, quản lý thời gian và theo dõi hoạt động.</p>
+        <label for="pin">Mã điều phối</label><input id="pin" type="password" autocomplete="current-password" placeholder="Mã do quản trị viên cấu hình">
+        <button id="createRoom" class="primary">Tạo phòng mới</button>
+        <div id="teacherMsg" class="notice hidden" role="status"></div>
+        <div id="newRoom" class="hidden" style="margin-top:14px"><p class="small">Mã phòng cho sinh viên</p><div id="newRoomCode" class="code"></div><p class="small">Chiếu mã này hoặc đọc cho sinh viên.</p></div>
+      </div>
+      <div id="teacherTools" class="card narrow hidden">
+        <h2>Bộ đếm thời gian</h2>
+        <div class="timer-box">
+          <div id="timerNum" class="timer-num">15:00</div>
+          <div class="timer-btns">
+            <input id="timerMin" type="number" value="15" min="1" max="90" style="width:55px;padding:6px" aria-label="Phút">
+            <span class="small">phút</span>
+            <button class="secondary" id="btnTimerStart">Bắt đầu</button>
+            <button class="secondary" id="btnTimerReset">Đặt lại</button>
+          </div>
+        </div>
+        <hr class="sep">
+        <h2>Quản lý phòng</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="secondary" id="closeRoomBtn">Đóng phòng</button>
+          <button class="secondary" id="exportBtn">Tải bản tổng hợp (.txt)</button>
+        </div>
+        <div id="toolsMsg" class="notice hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===== MÀN HÌNH CHUNG ===== -->
+    <section id="screen" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div><h1>Màn hình các nhóm</h1><p class="muted">Kết quả xuất hiện tự động sau khi nhóm gửi.</p></div>
+          <div><label for="screenRoom">Mã phòng</label><input id="screenRoom" maxlength="8" placeholder="Nhập mã phòng" style="min-width:150px"></div>
+        </div>
+        <div id="teamOverview" class="team-overview hidden"></div>
+        <div id="screenMsg" class="notice hidden"></div>
+      </div>
+      <div id="submissions" class="submissions"></div>
+    </section>
+
+    <p class="footer">AI đưa ra gợi ý; sinh viên chịu trách nhiệm kiểm tra tính phù hợp và quyết định bước tiếp theo.</p>
+  </main>
+
+<script>
+const FUNCTION_URL = "https://qqagprguagjwrnuzozco.supabase.co/functions/v1/ai-on";
+const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxYWdwcmd1YWdqd3JudXpvemNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjI2NTAsImV4cCI6MjExMjA5ODY1MH0.45xJM1vEA2_zlRhSv8SlD72VTbuWsRWw8epk10qO6P8";
+const $ = id => document.getElementById(id);
+const endpointReady = !FUNCTION_URL.includes("YOUR_PROJECT_REF") && !PUBLIC_ANON_KEY.includes("YOUR_SUPABASE");
+const headers = () => ({"Content-Type":"application/json","apikey":PUBLIC_ANON_KEY,"Authorization":`Bearer ${PUBLIC_ANON_KEY}`});
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function msg(id,text,type="notice"){const el=$(id);el.textContent=text;el.className=`notice ${type}`;}
+
+async function callApi(action,payload={},timeoutMs=30000){
+  if(!endpointReady) throw new Error("Chưa cấu hình. Xem README để thiết lập Supabase URL và khóa.");
+  if(!navigator.onLine) throw new Error("Không có kết nối mạng. Kiểm tra Wi-Fi rồi thử lại.");
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const r=await fetch(FUNCTION_URL,{method:"POST",headers:headers(),body:JSON.stringify({action,...payload}),signal:ctrl.signal});
+    const d=await r.json().catch(()=>({error:"Phản hồi máy chủ không hợp lệ."}));
+    if(!r.ok) throw new Error(d.error||"Máy chủ gặp lỗi ("+r.status+").");
+    return d;
+  }catch(e){if(e.name==="AbortError") throw new Error("Quá lâu không phản hồi. Kiểm tra mạng và thử lại."); throw e;}
+  finally{clearTimeout(t);}
+}
+
+function charCounter(inputId,countId,max){
+  const inp=$(inputId),cnt=$(countId);
+  function up(){const l=inp.value.length;cnt.textContent=l.toLocaleString("vi-VN")+" / "+max.toLocaleString("vi-VN");cnt.className="char-count"+(l>=max?" full":l>=max*.85?" near":"");}
+  inp.addEventListener("input",up);up();
+}
+charCounter("wProblem","wProblemC",700);
+charCounter("wUserDesc","wUserDescC",500);
+charCounter("wPrompt","wPromptC",1800);
+$("wRoom").addEventListener("input",()=>{$("wRoom").value=$("wRoom").value.toUpperCase();});
+
+// ===== TAB SWITCHING =====
+function showTab(panel){
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel===panel));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===panel));
+  if(panel==="screen") startScreen(); else stopScreen();
+}
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
+if(endpointReady){$("connection").textContent="Sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
+
+// ===== WIZARD =====
+const W={step:1,activity:"solve",subId:"",answer:""};
+
+function wizGo(n){
+  W.step=n;
+  for(let i=1;i<=5;i++) $("s"+i).classList.toggle("active",i===n);
+  document.querySelectorAll("#progress .dot").forEach(d=>{const s=+d.dataset.s;d.classList.toggle("done",s<n);d.classList.toggle("active",s===n);});
+  document.querySelectorAll("#progress .bar").forEach((b,i)=>b.classList.toggle("done",i+1<n));
+  if(n===2) updateStep2();
+  if(n===3) updateStep3();
+  if(n===4) updateStep4();
+  $("studentMsg").className="notice hidden";
+  $("student").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function updateStep2(){
+  const learn=W.activity==="learn";
+  $("s2title").textContent=learn?"Bước 2: Nội dung muốn học":"Bước 2: Vấn đề";
+  $("s2desc").textContent=learn?"Nhóm muốn tìm hiểu chủ đề gì?":"Chọn một vấn đề gần gũi hoặc nhập vấn đề riêng.";
+  $("presets").classList.toggle("hidden",learn);
+  $("s2lA").textContent=learn?"Chủ đề hoặc khái niệm":"Mô tả vấn đề";
+  $("wProblem").placeholder=learn?"Ví dụ: Phân tích SWOT, kỹ năng thuyết trình, marketing mix 4P…":"Mô tả chi tiết vấn đề nhóm muốn giải quyết…";
+  $("s2lB").textContent=learn?"Nhóm đã biết gì về chủ đề này?":"Ai gặp vấn đề này? Nhu cầu của họ?";
+  $("wUserDesc").placeholder=learn?"Đã nghe qua trong bài giảng nhưng chưa biết áp dụng thực tế…":"Sinh viên năm 2, cần hoàn thành 5 bài tập lớn trong 3 tuần…";
+}
+
+function updateStep3(){
+  const label=W.activity==="learn"?"Chủ đề":"Vấn đề";
+  const prob=$("wProblem").value.trim();
+  const desc=$("wUserDesc").value.trim();
+  $("s3summary").innerHTML=`<strong>${label}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${W.activity==="learn"?"Đã biết":"Đối tượng"}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
+  $("s3tip").textContent=W.activity==="learn"
+    ?"Gợi ý: Yêu cầu AI giải thích bằng ví dụ gần gũi, tạo câu hỏi luyện tập, và gợi ý cách tự kiểm tra."
+    :"Gợi ý: Yêu cầu AI đưa 3 giải pháp có thể thử trong một tuần, cách thực hiện và điều cần kiểm chứng.";
+}
+
+function updateStep4(){
+  $("s4answer").textContent=W.answer;
+  $("s4choiceLabel").textContent=W.activity==="learn"
+    ?"Nhóm học được gì? Thử trả lời câu hỏi luyện tập:"
+    :"Nhóm chọn phát triển giải pháp nào? Vì sao?";
+}
+
+function wizNext(){
+  const n=W.step;
+  if(n===1){
+    const room=$("wRoom").value.trim().toUpperCase();
+    if(!room){msg("studentMsg","Nhập mã phòng do giảng viên cung cấp.","error");return;}
+    wizGo(2);
+  }else if(n===2){
+    if($("wProblem").value.trim().length<8){msg("studentMsg","Mô tả vấn đề ít nhất 8 ký tự.","error");return;}
+    wizGo(3);
+  }else if(n===4){
+    wizGo(5);
+  }
+}
+function wizBack(){
+  if(W.step===2) wizGo(1);
+  else if(W.step===3) wizGo(2);
+  else if(W.step===5) wizGo(4);
+}
+
+async function wizSend(){
+  const prompt=$("wPrompt").value.trim();
+  if(prompt.length<12){msg("studentMsg","Yêu cầu cần ít nhất 12 ký tự.","error");return;}
+  const btn=$("btnSend");btn.disabled=true;btn.textContent="Đang gửi…";
+  msg("studentMsg","AI đang xử lý. Cả nhóm cùng đọc và chuẩn bị đánh giá…");
+  try{
+    const d=await callApi("ask-ai",{
+      code:$("wRoom").value.trim().toUpperCase(),
+      team:Number($("wTeam").value),
+      activity_type:W.activity,
+      problem:$("wProblem").value.trim(),
+      user_description:$("wUserDesc").value.trim(),
+      prompt:prompt
+    },60000);
+    W.subId=d.submission_id;W.answer=d.answer;
+    wizGo(4);
+  }catch(e){msg("studentMsg",e.message,"error");}
+  finally{btn.disabled=false;btn.textContent="Gửi yêu cầu cho AI";}
+}
+
+async function wizSave(){
+  const btn=$("btnEval");btn.disabled=true;
+  try{
+    await callApi("save-evaluation",{
+      code:$("wRoom").value.trim().toUpperCase(),
+      submission_id:W.subId,
+      chosen_solution:$("wChosen").value.trim(),
+      evaluation:{
+        useful:$("evUseful").value.trim(),
+        assumptions:$("evAssumptions").value.trim(),
+        verify:$("evVerify").value.trim(),
+        next_steps:$("evNextSteps").value.trim()
+      }
+    });
+    msg("studentMsg","Đã lưu đánh giá! Nhóm có thể gửi lượt tiếp theo hoặc xem kết quả.","success");
+    $("afterEval").classList.remove("hidden");$("afterEval").style.display="flex";
+  }catch(e){msg("studentMsg",e.message,"error");}
+  finally{btn.disabled=false;}
+}
+
+function wizNewAttempt(){
+  $("wProblem").value="";$("wUserDesc").value="";$("wPrompt").value="";$("wChosen").value="";
+  $("evUseful").value="";$("evAssumptions").value="";$("evVerify").value="";$("evNextSteps").value="";
+  $("afterEval").classList.add("hidden");W.subId="";W.answer="";
+  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("sel"));
+  [$("wProblemC"),$("wUserDescC"),$("wPromptC")].forEach(c=>{if(c)c.textContent="0 / "+c.textContent.split("/")[1].trim();});
+  wizGo(2);
+}
+
+// Activity choice
+document.querySelectorAll(".act-card").forEach(card=>card.addEventListener("click",()=>{
+  document.querySelectorAll(".act-card").forEach(c=>c.classList.remove("sel"));
+  card.classList.add("sel");W.activity=card.dataset.act;
+}));
+// Preset buttons
+document.querySelectorAll(".preset-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("sel"));
+  btn.classList.add("sel");$("wProblem").value=btn.dataset.v;
+  $("wProblem").dispatchEvent(new Event("input"));
+  if(!btn.dataset.v) $("wProblem").focus();
+}));
+
+// ===== GIẢNG VIÊN =====
+let teacherRoom="",teacherPin="";
+
+$("createRoom").addEventListener("click",async()=>{
+  const btn=$("createRoom");btn.disabled=true;
+  try{
+    const d=await callApi("create-session",{pin:$("pin").value});
+    teacherRoom=d.code;teacherPin=$("pin").value;
+    $("newRoomCode").textContent=d.code;$("newRoom").classList.remove("hidden");
+    $("teacherTools").classList.remove("hidden");
+    msg("teacherMsg","Đã tạo phòng. Chiếu mã cho sinh viên.","success");
+    $("screenRoom").value=d.code;
+  }catch(e){msg("teacherMsg",e.message,"error");}finally{btn.disabled=false;}
+});
+
+// Timer
+let timerSec=900,timerID=null,timerRunning=false;
+function timerTick(){
+  if(timerSec<=0){clearInterval(timerID);timerID=null;timerRunning=false;$("btnTimerStart").textContent="Bắt đầu";}
+  const m=Math.floor(timerSec/60),s=timerSec%60;
+  $("timerNum").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("timerNum").classList.toggle("urgent",timerSec<=60&&timerSec>0);
+  if(timerSec>0) timerSec--;
+}
+$("btnTimerStart").addEventListener("click",()=>{
+  if(timerRunning){clearInterval(timerID);timerRunning=false;$("btnTimerStart").textContent="Tiếp tục";}
+  else{if(!timerRunning&&timerSec<=0) timerSec=Number($("timerMin").value)*60;
+    timerID=setInterval(timerTick,1000);timerRunning=true;$("btnTimerStart").textContent="Tạm dừng";timerTick();}
+});
+$("btnTimerReset").addEventListener("click",()=>{
+  clearInterval(timerID);timerID=null;timerRunning=false;
+  timerSec=Number($("timerMin").value)*60;
+  const m=Math.floor(timerSec/60),s=timerSec%60;
+  $("timerNum").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("timerNum").classList.remove("urgent");$("btnTimerStart").textContent="Bắt đầu";
+});
+
+// Close room
+$("closeRoomBtn").addEventListener("click",async()=>{
+  if(!teacherRoom){msg("toolsMsg","Chưa tạo phòng.","error");return;}
+  const btn=$("closeRoomBtn");btn.disabled=true;
+  try{
+    await callApi("close-session",{code:teacherRoom,pin:teacherPin});
+    msg("toolsMsg","Phòng đã đóng. Sinh viên không thể gửi bài mới.","success");
+    btn.textContent="Đã đóng";
+  }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
+});
+
+// Export
+$("exportBtn").addEventListener("click",async()=>{
+  if(!teacherRoom){msg("toolsMsg","Chưa tạo phòng.","error");return;}
+  const btn=$("exportBtn");btn.disabled=true;
+  try{
+    const d=await callApi("list-submissions",{code:teacherRoom},15000);
+    const lines=[`AI ON! – Tổng hợp bài làm`,`Phòng: ${teacherRoom}`,`Thời gian: ${new Date().toLocaleString("vi-VN")}`,``];
+    if(!d.items.length){lines.push("Chưa có bài gửi.");}
+    for(const it of d.items){
+      const act=it.activity_type==="learn"?"Học với AI":"Giải quyết vấn đề";
+      lines.push(`--- Nhóm ${it.team_no} · ${act} ---`);
+      lines.push(`Vấn đề: ${it.problem}`);
+      if(it.user_description) lines.push(`Mô tả: ${it.user_description}`);
+      lines.push(`Yêu cầu: ${it.prompt}`);
+      lines.push(`AI gợi ý:\n${it.answer}`);
+      if(it.chosen_solution) lines.push(`Nhóm chọn: ${it.chosen_solution}`);
+      if(it.evaluation){
+        if(it.evaluation.useful) lines.push(`Hữu ích: ${it.evaluation.useful}`);
+        if(it.evaluation.assumptions) lines.push(`Giả định AI: ${it.evaluation.assumptions}`);
+        if(it.evaluation.verify) lines.push(`Cần kiểm chứng: ${it.evaluation.verify}`);
+        if(it.evaluation.next_steps) lines.push(`Bước tiếp: ${it.evaluation.next_steps}`);
+      }
+      lines.push(``);
+    }
+    const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`ai-on-${teacherRoom}.txt`;a.click();URL.revokeObjectURL(a.href);
+    msg("toolsMsg","Đã tải file tổng hợp.","success");
+  }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
+});
+
+// ===== MÀN HÌNH CHUNG =====
+let screenTimer=null;
+$("screenRoom").addEventListener("input",()=>{$("screenRoom").value=$("screenRoom").value.toUpperCase();});
+
+async function loadSubmissions(){
+  const code=$("screenRoom").value.trim().toUpperCase();if(!code)return;
+  try{
+    const d=await callApi("list-submissions",{code},10000);
+    // Team overview
+    if(d.teams){
+      const chips=[];
+      for(let t=1;t<=5;t++){const c=d.teams[t]||0;chips.push(`<span class="team-chip${c>0?" active":""}">Nhóm ${t}: ${c}/3</span>`);}
+      $("teamOverview").innerHTML=chips.join("");$("teamOverview").classList.remove("hidden");
+    }
+    // Status message
+    const closed=d.session_status==="closed";
+    if(d.items.length||closed){
+      $("screenMsg").textContent=(closed?"Phòng đã đóng. ":"")+d.items.length+" bài đã gửi";
+      $("screenMsg").className="notice"+(closed?" warning":"");
+    }else{$("screenMsg").className="notice hidden";}
+    // Submissions
+    const root=$("submissions");
+    root.innerHTML=d.items.length?d.items.map(it=>{
+      const act=it.activity_type==="learn"?"Học với AI":"Giải quyết vấn đề";
+      let evalHtml="";
+      if(it.chosen_solution) evalHtml+=`<h3>Nhóm chọn</h3><p>${esc(it.chosen_solution)}</p>`;
+      if(it.evaluation&&it.evaluation.next_steps) evalHtml+=`<h3>Bước tiếp theo</h3><p>${esc(it.evaluation.next_steps)}</p>`;
+      return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${it.activity_type==="learn"?"Chủ đề":"Vấn đề"}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
+    }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
+  }catch(e){/* silent on screen refresh */}
+}
+function startScreen(){stopScreen();loadSubmissions();screenTimer=setInterval(loadSubmissions,3500);}
+function stopScreen(){if(screenTimer){clearInterval(screenTimer);screenTimer=null;}}
+</script>
+</body>
+</html>
