@@ -43,6 +43,7 @@
       <button class="tab active" data-panel="student">Nhóm sinh viên</button>
       <button class="tab" data-panel="screen">Màn hình chung</button>
       <button class="tab" data-panel="scoring">Chấm Prompt</button>
+      <button class="tab" data-panel="marketing">Marketing AI</button>
       <button class="tab" data-panel="script">Kịch bản</button>
       <button class="tab" data-panel="teacher" style="opacity:.6;font-size:13px">Setup</button>
     </nav>
@@ -195,6 +196,27 @@
         </div>
 
         <div id="slide7" class="slide">
+          <h1>Bonus: Marketing AI với Figma Weave</h1>
+          <p class="muted">Sau khi có ý tưởng kinh doanh, dùng AI để tạo nội dung marketing chuyên nghiệp.</p>
+          <div style="margin:14px 0">
+            <div style="border-left:3px solid var(--blue);padding:10px 14px;margin:10px 0;background:#f8fafd;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:var(--blue)">Figma Weave là gì?</h3>
+              <p style="margin:0;font-size:14px">Công cụ AI trong Figma — viết prompt, nhận thiết kế marketing ngay. Miễn phí, không cần biết thiết kế.</p>
+            </div>
+            <div style="border-left:3px solid #059669;padding:10px 14px;margin:10px 0;background:#f5fdf9;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:#059669">Làm được gì?</h3>
+              <p style="margin:0;font-size:14px">Instagram post, Facebook cover, flyer sự kiện, bảng giá, story quảng cáo — tất cả bằng prompt.</p>
+            </div>
+            <div style="border-left:3px solid #d97706;padding:10px 14px;margin:10px 0;background:#fffcf5;border-radius:0 10px 10px 0">
+              <h3 style="margin:0 0 4px;color:#d97706">Workflow</h3>
+              <p style="margin:0;font-size:14px">Figma Weave tạo nội dung + media → Xuất file → Đăng lên mạng xã hội. Không cần kết nối AI khác.</p>
+            </div>
+          </div>
+          <div class="notice" style="font-size:14px;text-align:center">Chuyển sang tab <strong>Marketing AI</strong> để bắt đầu thực hành!</div>
+          <div style="text-align:center;margin-top:10px"><button class="primary" onclick="showTab('marketing')">Mở Marketing AI</button></div>
+        </div>
+
+        <div id="slide8" class="slide">
           <h1 style="text-align:center">Sẵn sàng!</h1>
           <div style="text-align:center;margin:20px 0">
             <div style="font-size:48px;margin-bottom:12px">🚀</div>
@@ -214,7 +236,7 @@
 
         <div class="nav-btns" style="margin-top:18px">
           <button class="secondary" id="slidePrev" onclick="slideNav(-1)">← Trước</button>
-          <span id="slideCount" class="small" style="align-self:center">1 / 7</span>
+          <span id="slideCount" class="small" style="align-self:center">1 / 8</span>
           <button class="secondary" id="slideNext" onclick="slideNav(1)">Tiếp →</button>
         </div>
       </div>
@@ -418,6 +440,93 @@
           <button class="secondary" onclick="loadLeaderboard()">Làm mới</button>
         </div>
         <div id="lbList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- ===== MARKETING AI ===== -->
+    <section id="marketing" class="panel">
+      <div class="card narrow">
+        <h1>Marketing AI với Figma Weave</h1>
+        <p class="muted">Tạo bộ nội dung marketing cho ý tưởng kinh doanh của nhóm bạn — chỉ bằng prompt.</p>
+
+        <div class="notice" style="font-size:14px">
+          <strong>Figma Weave</strong> là công cụ AI trong Figma giúp tạo nội dung, hình ảnh và thiết kế marketing chuyên nghiệp — không cần biết thiết kế.
+        </div>
+
+        <h2 style="margin-top:20px">Bài thực hành: Tạo chiến dịch marketing</h2>
+        <p class="muted">Dùng ý tưởng kinh doanh từ Vòng 3, tạo bộ nội dung marketing hoàn chỉnh.</p>
+
+        <div style="margin:16px 0">
+          <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;background:#f8fafd;border-radius:10px">
+            <div style="background:var(--blue);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">1</div>
+            <div>
+              <strong>Mở Figma</strong><br>
+              <span class="small">Vào <a href="https://figma.com" target="_blank" rel="noopener">figma.com</a> → Đăng nhập (miễn phí) → Tạo file mới (Design file)</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;background:#f8fafd;border-radius:10px">
+            <div style="background:var(--blue);color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">2</div>
+            <div>
+              <strong>Bật Figma AI</strong><br>
+              <span class="small">Nhấn phím tắt <kbd style="background:#e5e7eb;padding:2px 6px;border-radius:4px;font-size:12px">I</kbd> hoặc vào menu Actions → chọn AI tools</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;background:#f8fafd;border-radius:10px">
+            <div style="background:#059669;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">3</div>
+            <div>
+              <strong>Viết prompt tạo nội dung</strong><br>
+              <span class="small">Áp dụng 5 thành phần đã học để viết prompt cho Figma Weave</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:14px;background:#f8fafd;border-radius:10px">
+            <div style="background:#d97706;color:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0">4</div>
+            <div>
+              <strong>Chỉnh sửa & hoàn thiện</strong><br>
+              <span class="small">Điều chỉnh nội dung, thêm logo/màu sắc thương hiệu, xuất file</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>Prompt mẫu cho Figma Weave</h2>
+        <p class="small">Bấm vào prompt mẫu để copy. Thay thông tin trong [ngoặc vuông] bằng ý tưởng của nhóm.</p>
+
+        <div style="margin:14px 0;display:grid;gap:10px">
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff" onclick="copyMktPrompt(this)" data-prompt="Design an Instagram post promoting [tên sản phẩm/dịch vụ] for university students in Vietnam. Use vibrant colors, include price [giá], a catchy Vietnamese tagline, and a call-to-action button. Style: modern, youthful, minimalist.">
+            <div style="font-weight:800;font-size:13px;color:var(--blue);margin-bottom:4px">Instagram Post</div>
+            <p style="font-size:13px;margin:0;line-height:1.6">Design an Instagram post promoting <em>[tên sản phẩm]</em> for university students in Vietnam. Use vibrant colors, include price, a catchy Vietnamese tagline, and a call-to-action button.</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff" onclick="copyMktPrompt(this)" data-prompt="Create a Facebook cover photo for a small business selling [sản phẩm] near [tên trường]. Show the product, store hours, delivery info, and contact (Zalo). Style: clean, trustworthy, warm tones.">
+            <div style="font-weight:800;font-size:13px;color:#059669;margin-bottom:4px">Facebook Cover</div>
+            <p style="font-size:13px;margin:0;line-height:1.6">Create a Facebook cover photo for a small business selling <em>[sản phẩm]</em> near <em>[tên trường]</em>. Show the product, store hours, delivery info, and contact (Zalo).</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff" onclick="copyMktPrompt(this)" data-prompt="Design a promotional flyer for a [loại sự kiện] event targeting [đối tượng]. Include: event name, date [ngày], venue [địa điểm], 3 key benefits, QR code placeholder, and registration link. Style: energetic, bold typography.">
+            <div style="font-weight:800;font-size:13px;color:#d97706;margin-bottom:4px">Event Flyer</div>
+            <p style="font-size:13px;margin:0;line-height:1.6">Design a promotional flyer for a <em>[loại sự kiện]</em> event targeting <em>[đối tượng]</em>. Include: event name, date, venue, 3 key benefits, QR code placeholder.</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff" onclick="copyMktPrompt(this)" data-prompt="Create a set of 3 Instagram Stories for a week-long promotion of [sản phẩm/dịch vụ]. Story 1: teaser with countdown. Story 2: product showcase with price. Story 3: last chance with urgency. Use consistent brand colors [màu chủ đạo].">
+            <div style="font-weight:800;font-size:13px;color:#7c3aed;margin-bottom:4px">Instagram Stories (3 slides)</div>
+            <p style="font-size:13px;margin:0;line-height:1.6">Create 3 Instagram Stories for a week-long promotion of <em>[sản phẩm]</em>. Teaser → Showcase → Last chance. Consistent brand colors.</p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;background:#fff" onclick="copyMktPrompt(this)" data-prompt="Design a simple menu/price list for [loại hình kinh doanh] with 5-8 items. Include item names in Vietnamese, prices in VND, and small icons for each category. Style: clean, easy to read on mobile, [màu chủ đạo] color scheme.">
+            <div style="font-weight:800;font-size:13px;color:#dc2626;margin-bottom:4px">Menu / Bảng giá</div>
+            <p style="font-size:13px;margin:0;line-height:1.6">Design a menu/price list for <em>[loại hình kinh doanh]</em> with 5-8 items, prices in VND, small icons. Clean, mobile-friendly.</p>
+          </div>
+        </div>
+        <div id="mktCopyMsg" class="notice success hidden" style="text-align:center;font-size:13px"></div>
+
+        <hr class="sep">
+        <h2>Checklist bài nộp</h2>
+        <div style="font-size:14px;line-height:2">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400;cursor:pointer"><input type="checkbox" style="width:18px;height:18px"> Tạo ít nhất 1 bài đăng mạng xã hội (Instagram/Facebook)</label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400;cursor:pointer"><input type="checkbox" style="width:18px;height:18px"> Có tagline/slogan bằng tiếng Việt</label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400;cursor:pointer"><input type="checkbox" style="width:18px;height:18px"> Có thông tin giá hoặc khuyến mãi</label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400;cursor:pointer"><input type="checkbox" style="width:18px;height:18px"> Có call-to-action rõ ràng (Đặt ngay, Inbox, Quét QR...)</label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:400;cursor:pointer"><input type="checkbox" style="width:18px;height:18px"> Phù hợp đối tượng sinh viên</label>
+        </div>
+
+        <div class="notice warning" style="margin-top:14px;font-size:14px">
+          <strong>Lưu ý:</strong> Figma Weave tạo nội dung nhanh, nhưng bạn phải kiểm tra: thông tin có chính xác không? Hình ảnh có phù hợp thương hiệu không? Đừng copy-paste mù quáng!
+        </div>
       </div>
     </section>
 
@@ -858,7 +967,8 @@ const DEFAULT_BLOCKS=[
   {title:"Vòng 3: Thử thách nhóm",time:"8:40 – 9:25",color:"#087e5b",steps:"8:40 — Mở tab Setup. Nhập PIN, bấm \"Tạo phòng mới\".\nChiếu mã phòng lên projector.\n8:42 — Mở tab Màn hình chung trên projector.\nBật timer 15 phút cho lượt 1.\nLượt 1 (8:42-8:57) — Các nhóm chọn bài toán, viết prompt, gửi AI.\n8:57 — Hết lượt 1. Chiếu kết quả. Bình luận 1-2 prompt hay.\nLượt 2 (9:00-9:12) — Nhóm CẢI THIỆN prompt.\nLượt 3 (9:12-9:22) — Lượt cuối.\n9:22 — Hết 3 lượt. So sánh lượt 1 vs lượt 3."},
   {title:"Nghỉ giải lao",time:"9:25 – 9:35",color:"#b47300",steps:"Cho SV nghỉ 10 phút. Uống nước, đi lại.\nFacilitator chuẩn bị: kiểm tra tab Chấm Prompt sẵn sàng."},
   {title:"Vòng 4: Prompt Battle",time:"9:35 – 10:10",color:"#d97706",steps:"9:35 — Nói: \"Giờ là thử thách CÁ NHÂN. Mỗi người viết 1 prompt hay nhất. AI chấm /50. Top 3 có thưởng!\"\nChiếu đề bài. SV mở tab Chấm Prompt.\nBật timer 20 phút.\n9:55 — Nhắc: \"Còn 5 phút!\"\n10:00 — Hết giờ. Chiếu bảng xếp hạng.\n10:00-10:10 — Đọc top 5. Phân tích vì sao điểm cao."},
-  {title:"Vòng 5: Trao giải & Đóng",time:"10:10 – 10:30",color:"#b42318",steps:"10:10 — Công bố giải thưởng: Top 3 cá nhân + Nhóm xuất sắc.\n10:15 — Chiếu slide 7. Đúc kết 3 bài học.\n10:20 — Q&A.\n10:25 — Chụp hình chung. Chia sẻ QR code.\n10:30 — Kết thúc. Bấm \"Đóng phòng\" trong tab Setup."}
+  {title:"Bonus: Marketing AI",time:"(tùy thời gian)",color:"#7c3aed",steps:"Nếu còn thời gian hoặc tách buổi riêng.\nChiếu slide 7: Giới thiệu Figma Weave.\nSV mở tab Marketing AI — chọn prompt mẫu hoặc tự viết.\nMở figma.com → tạo file mới → dán prompt vào Figma AI.\nMỗi nhóm tạo 1 bài đăng Instagram hoặc Facebook cho ý tưởng kinh doanh của nhóm.\nSo sánh kết quả giữa các nhóm. Bình chọn thiết kế đẹp nhất."},
+  {title:"Vòng 5: Trao giải & Đóng",time:"10:10 – 10:30",color:"#b42318",steps:"10:10 — Công bố giải thưởng: Top 3 cá nhân + Nhóm xuất sắc.\n10:15 — Chiếu slide 8. Đúc kết 3 bài học.\n10:20 — Q&A.\n10:25 — Chụp hình chung. Chia sẻ QR code.\n10:30 — Kết thúc. Bấm \"Đóng phòng\" trong tab Setup."}
 ];
 let scriptBlocks=[...DEFAULT_BLOCKS];
 let scriptEditing=false;
@@ -943,6 +1053,20 @@ async function loadScript(){
 }
 loadScript();
 
+// ===== MARKETING AI =====
+function copyMktPrompt(el){
+  const t=el.dataset.prompt;if(!t)return;
+  navigator.clipboard.writeText(t).then(()=>{
+    msg("mktCopyMsg","Đã copy prompt! Dán vào Figma Weave.","success");
+    $("mktCopyMsg").classList.remove("hidden");
+    setTimeout(()=>$("mktCopyMsg").classList.add("hidden"),3000);
+  }).catch(()=>{
+    const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+    msg("mktCopyMsg","Đã copy prompt!","success");$("mktCopyMsg").classList.remove("hidden");
+    setTimeout(()=>$("mktCopyMsg").classList.add("hidden"),3000);
+  });
+}
+
 // ===== SHARED SCREEN: VIEW TOGGLE =====
 let screenView="group";
 function switchScreenView(v){
@@ -988,7 +1112,7 @@ async function loadBattleBoard(){
 // ===== URL PARAMS =====
 (function(){
   const p=new URLSearchParams(location.search);
-  const tabAlias={wizard:"student",group:"student",scoring:"scoring",screen:"screen",guide:"guide",script:"script",setup:"teacher",teacher:"teacher",student:"student"};
+  const tabAlias={wizard:"student",group:"student",scoring:"scoring",screen:"screen",guide:"guide",script:"script",setup:"teacher",teacher:"teacher",student:"student",marketing:"marketing"};
   const tab=p.get("tab");
   const room=p.get("room");
   if(tab) showTab(tabAlias[tab]||tab);
@@ -1001,7 +1125,7 @@ async function loadBattleBoard(){
 })();
 
 // ===== SLIDE NAV =====
-let curSlide=1;const totalSlides=7;
+let curSlide=1;const totalSlides=8;
 function slideNav(dir){
   curSlide=Math.max(1,Math.min(totalSlides,curSlide+dir));
   for(let i=1;i<=totalSlides;i++){const el=$("slide"+i);if(el) el.classList.toggle("active",i===curSlide);}
