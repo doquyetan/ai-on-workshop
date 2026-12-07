@@ -199,7 +199,7 @@
           <div style="text-align:center;margin:20px 0">
             <div style="font-size:48px;margin-bottom:12px">🚀</div>
             <p style="font-size:18px;margin:0 0 8px">Chuyển sang tab <strong>Nhóm sinh viên</strong> để bắt đầu</p>
-            <p class="muted">Nhập mã phòng do giảng viên cung cấp</p>
+            <p class="muted">Nhập mã phòng được chiếu trên màn hình</p>
           </div>
           <div style="background:var(--paper);border-radius:12px;padding:16px;margin:16px 0">
             <h3 style="margin:0 0 10px">Nhớ 3 điều</h3>
@@ -380,7 +380,7 @@
           <label for="scMajor">Chuyên ngành</label>
           <input id="scMajor" maxlength="100" placeholder="Ví dụ: Quản trị kinh doanh, CNTT, Marketing…" autocomplete="off">
           <div class="notice" style="margin:14px 0;font-size:14px">
-            <strong>Đề bài:</strong> Bạn có <strong>10 triệu đồng</strong> và <strong>2 tháng hè</strong>. Viết prompt yêu cầu AI giúp bạn lên kế hoạch kinh doanh phù hợp với sinh viên. Áp dụng 5 thành phần dưới đây.
+            <strong>Đề bài:</strong> Bạn có <strong>10 triệu đồng</strong> và <strong>2 tháng</strong>. Viết prompt yêu cầu AI giúp bạn lên kế hoạch kinh doanh phù hợp với sinh viên. Áp dụng 5 thành phần dưới đây.
           </div>
           <div style="margin:0 0 14px;font-size:13px;line-height:1.7;background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:12px 14px">
             <strong style="font-size:14px">5 tiêu chí chấm điểm</strong> <span class="muted">(mỗi tiêu chí 1–10 điểm, tổng /50)</span>
@@ -544,7 +544,7 @@ function wizNext(){
   const n=W.step;
   if(n===1){
     const room=$("wRoom").value.trim().toUpperCase();
-    if(!room){msg("studentMsg","Nhập mã phòng do giảng viên cung cấp.","error");return;}
+    if(!room){msg("studentMsg","Nhập mã phòng được chiếu trên màn hình.","error");return;}
     wizGo(2);
   }else if(n===2){
     if($("wProblem").value.trim().length<8){msg("studentMsg","Mô tả bài toán ít nhất 8 ký tự.","error");return;}
