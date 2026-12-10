@@ -32,7 +32,25 @@
     .tl-block h2{margin:0;color:var(--blue)}.tl-time{font:700 14px/1 ui-monospace;color:var(--blue)}
     .tl-block .steps{margin-top:10px;font-size:14px;line-height:1.8}
     .tl-block .steps div{margin:2px 0}
-    @media(max-width:700px){header{align-items:flex-start;flex-direction:column}main{margin-top:16px}.card{padding:17px}h1{font-size:24px}.act-cards{grid-template-columns:1fr}}
+    @media(max-width:700px){
+      header{align-items:flex-start;flex-direction:column;padding:16px 16px 14px}
+      main{margin:14px auto;padding:0 12px 36px}
+      .card{padding:16px;border-radius:14px}
+      h1{font-size:22px}h2{font-size:19px}
+      .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -12px 14px;padding:0 12px 4px;scrollbar-width:none}
+      .tabs::-webkit-scrollbar{display:none}
+      .tab{flex-shrink:0;padding:9px 14px;font-size:14px}
+      input,textarea,select{font-size:16px;padding:12px}
+      button.primary,button.secondary,.preset-btn{min-height:44px}
+      .nav-btns{flex-wrap:wrap}.nav-btns button{flex:1 1 auto}
+      .act-cards{grid-template-columns:1fr}
+      .submissions{grid-template-columns:1fr}
+      .timer-num{font-size:34px}
+      .code{font-size:26px}
+      .progress .dot{width:24px;height:24px}
+      .progress .dot span{font-size:11px}
+      .notice{font-size:14px}
+    }
   </style>
 </head>
 <body>
@@ -436,7 +454,7 @@
           <h2 style="margin:0">Bảng xếp hạng</h2>
           <button class="secondary" onclick="loadLeaderboard()">Làm mới</button>
         </div>
-        <div id="lbList" style="margin-top:14px"></div>
+        <div id="lbList" style="margin-top:14px;overflow-x:auto"></div>
       </div>
     </section>
 
