@@ -113,6 +113,19 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    // --- Clear all submissions and prompt scores in room (PIN required) ---
+    if (body.action === "clear-entries") {
+      const pin = clean(body.pin, 100);
+      const expected = Deno.env.get("FACILITATOR_PIN");
+      if (!expected || pin !== expected)
+        return json({ error: "Mã điều phối không đúng." }, 401);
+      const { error: e1 } = await db.from("submissions").delete().eq("session_id", session.id);
+      if (e1) throw e1;
+      const { error: e2 } = await db.from("prompt_scores").delete().eq("session_id", session.id);
+      if (e2) throw e2;
+      return json({ ok: true });
+    }
+
     // --- List prompt scores (any status) ---
     if (body.action === "list-scores") {
       const { data, error } = await db

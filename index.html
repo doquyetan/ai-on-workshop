@@ -365,6 +365,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="secondary" id="closeRoomBtn">Đóng phòng</button>
           <button class="secondary" id="exportBtn">Tải bản tổng hợp (.txt)</button>
+          <button class="secondary" id="clearDataBtn" style="color:var(--red);border-color:var(--red)">Xóa bài đã test</button>
         </div>
         <div id="toolsMsg" class="notice hidden"></div>
       </div>
@@ -825,6 +826,18 @@ $("closeRoomBtn").addEventListener("click",async()=>{
       msg("toolsMsg","Phòng đã đóng. Sinh viên không thể gửi bài mới.","success");
       setRoomClosedUI(true);
     }
+  }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
+});
+
+// Clear test entries
+$("clearDataBtn").addEventListener("click",async()=>{
+  if(!teacherRoom){msg("toolsMsg","Chưa tạo phòng.","error");return;}
+  if(!confirm("Xóa TOÀN BỘ bài nộp và điểm prompt của phòng "+teacherRoom+"? Không thể hoàn tác.")) return;
+  const btn=$("clearDataBtn");btn.disabled=true;
+  try{
+    await callApi("clear-entries",{code:teacherRoom,pin:teacherPin});
+    msg("toolsMsg","Đã xóa bài test của phòng "+teacherRoom+".","success");
+    loadScreenData();
   }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
 });
 
