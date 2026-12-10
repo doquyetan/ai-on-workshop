@@ -19,6 +19,12 @@ const SOLVE_INSTRUCTIONS =
 const LEARN_INSTRUCTIONS =
   "Bạn là người hướng dẫn sinh viên năm nhất học tập chủ động. Trả lời bằng tiếng Việt, rõ ràng. Không bịa thông tin. Hãy: (1) Giải thích khái niệm bằng ví dụ gần gũi với sinh viên Việt Nam, (2) Đưa ra 3 câu hỏi luyện tập từ dễ đến khó để nhóm tự trả lời, (3) Gợi ý cách tự kiểm tra hiểu biết. Không yêu cầu thông tin cá nhân.";
 
+const MARKET_INSTRUCTIONS =
+  "Bạn là chuyên gia marketing cho sinh viên Việt Nam khởi nghiệp với ngân sách nhỏ. Trả lời bằng tiếng Việt, cụ thể, không bịa số liệu thị trường. Đề xuất: (1) Insight khách hàng, (2) 3 ý tưởng nội dung (định dạng, thông điệp chính, tagline ngắn), (3) 2 kênh phân phối và chi phí ước tính, (4) 1 chỉ số đo lường (KPI) và mục tiêu trong 2 tuần, (5) Brief ngắn để nhóm tạo bài đăng bằng Figma Weave. Nêu rõ điều nào là giả định cần kiểm chứng. Không yêu cầu thông tin cá nhân.";
+
+const VALIDATE_INSTRUCTIONS =
+  "Bạn là người phản biện ý tưởng kinh doanh, giúp sinh viên kiểm chứng trước khi đầu tư. Trả lời bằng tiếng Việt, thẳng thắn, không bịa thông tin. Hãy: (1) Liệt kê 3 giả định quan trọng nhất của ý tưởng, (2) Với mỗi giả định, đề xuất 1 thử nghiệm rẻ làm trong 1 tuần (phỏng vấn, khảo sát, pre-order, landing page...), kèm tiêu chí 'đạt' hoặc 'không đạt', (3) Nêu 1 rủi ro lớn nhất nếu giả định sai và cách giảm rủi ro. Không yêu cầu thông tin cá nhân.";
+
 const SCORE_INSTRUCTIONS = `Bạn là giám khảo chấm điểm chất lượng prompt (yêu cầu gửi cho AI). Chấm prompt theo 5 tiêu chí, mỗi tiêu chí 1-10 điểm. Trả lời bằng tiếng Việt.
 
 Tiêu chí:
@@ -295,7 +301,7 @@ Deno.serve(async (req) => {
 
       if (!Number.isInteger(team) || team < 1 || team > 5)
         return json({ error: "Chọn nhóm từ 1 đến 5." }, 400);
-      if (!["solve", "learn"].includes(activityType))
+      if (!["solve", "learn", "market", "validate"].includes(activityType))
         return json({ error: "Loại hoạt động không hợp lệ." }, 400);
       if (problem.length < 8 || prompt.length < 12)
         return json(
@@ -327,12 +333,18 @@ Deno.serve(async (req) => {
       if (!apiKey)
         return json({ error: "Máy chủ chưa cấu hình khóa AI." }, 500);
 
-      const instructions =
-        activityType === "learn" ? LEARN_INSTRUCTIONS : SOLVE_INSTRUCTIONS;
+      const instructions = (
+        {
+          solve: SOLVE_INSTRUCTIONS,
+          learn: LEARN_INSTRUCTIONS,
+          market: MARKET_INSTRUCTIONS,
+          validate: VALIDATE_INSTRUCTIONS,
+        } as Record<string, string>
+      )[activityType];
       const input =
         activityType === "learn"
           ? `Nội dung muốn học: ${problem}\nKiến thức hiện có: ${userDescription}\n\nYêu cầu của nhóm: ${prompt}`
-          : `Vấn đề: ${problem}\nĐối tượng gặp vấn đề: ${userDescription}\n\nYêu cầu của nhóm: ${prompt}`;
+          : `Vấn đề: ${problem}\nĐối tượng / bối cảnh: ${userDescription}\n\nYêu cầu của nhóm: ${prompt}`;
 
       const { data: row, error: iErr } = await db
         .from("submissions")

@@ -264,6 +264,8 @@
           <div class="act-cards">
             <div class="act-card sel" data-act="solve"><h3>Giải bài toán kinh doanh</h3><p>Đặt câu hỏi cho AI như một người kinh doanh thực thụ</p></div>
             <div class="act-card" data-act="learn"><h3>Học khái niệm kinh doanh</h3><p>Tìm hiểu khái niệm bằng ví dụ và luyện tập</p></div>
+            <div class="act-card" data-act="market"><h3>Thiết kế chiến dịch marketing</h3><p>Tạo insight, ý tưởng nội dung và brief cho Figma Weave</p></div>
+            <div class="act-card" data-act="validate"><h3>Kiểm chứng ý tưởng</h3><p>Tìm giả định yếu và thiết kế thử nghiệm rẻ trong 1 tuần</p></div>
           </div>
           <button class="primary" onclick="wizNext()">Tiếp tục</button>
         </div>
@@ -272,13 +274,7 @@
         <div id="s2" class="wiz">
           <h2 id="s2title">Bước 2: Bài toán kinh doanh</h2>
           <p id="s2desc" class="muted">Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.</p>
-          <div id="presets" class="presets">
-            <button class="preset-btn" data-v="Mở quán cà phê nhỏ gần cổng trường đại học, vốn 20 triệu, cạnh tranh với 3 quán hiện có">Mở quán cà phê</button>
-            <button class="preset-btn" data-v="Bán khóa học kỹ năng mềm online cho sinh viên, chưa có thương hiệu, ngân sách marketing 500k/tháng">Bán khóa học online</button>
-            <button class="preset-btn" data-v="Tổ chức sự kiện workshop cho CLB, mục tiêu 200 sinh viên đăng ký trong 2 tuần, ngân sách 1 triệu">Tổ chức sự kiện CLB</button>
-            <button class="preset-btn" data-v="Kinh doanh đồ ăn vặt healthy trên TikTok Shop, vốn 10 triệu, nhắm đến sinh viên nữ 18-22 tuổi">Bán đồ ăn TikTok</button>
-            <button class="preset-btn" data-v="">Ý tưởng khác…</button>
-          </div>
+          <div id="presets" class="presets"></div>
           <label id="s2lA" for="wProblem">Mô tả bài toán</label>
           <textarea id="wProblem" maxlength="700" placeholder="Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…"></textarea>
           <div id="wProblemC" class="char-count">0 / 700</div>
@@ -622,32 +618,78 @@ function wizGo(n){
   $("student").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
+const ACT={
+  solve:{
+    title:"Bước 2: Bài toán kinh doanh", desc:"Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.",
+    lA:"Mô tả bài toán", phA:"Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…",
+    lB:"Khách hàng mục tiêu là ai? Nhu cầu của họ?", phB:"Ví dụ: Sinh viên năm 1-2, thu nhập 2-3 triệu/tháng, cần bữa ăn nhanh, rẻ, gần trường…",
+    summaryLabel:"Bài toán", summaryB:"Khách hàng", tip:"Gợi ý: Yêu cầu AI đưa 3 phương án kinh doanh, mỗi phương án nêu chi phí, cách thực hiện trong 1 tuần, và điều cần kiểm chứng.",
+    choice:"Nhóm chọn phát triển phương án nào? Vì sao?", display:"Giải bài toán KD",
+    presets:[
+      ["Mở quán cà phê nhỏ gần cổng trường đại học, vốn 20 triệu, cạnh tranh với 3 quán hiện có","Mở quán cà phê"],
+      ["Bán khóa học kỹ năng mềm online cho sinh viên, chưa có thương hiệu, ngân sách marketing 500k/tháng","Bán khóa học online"],
+      ["Tổ chức sự kiện workshop cho CLB, mục tiêu 200 sinh viên đăng ký trong 2 tuần, ngân sách 1 triệu","Tổ chức sự kiện CLB"],
+      ["Kinh doanh đồ ăn vặt healthy trên TikTok Shop, vốn 10 triệu, nhắm đến sinh viên nữ 18-22 tuổi","Bán đồ ăn TikTok"]
+    ]
+  },
+  learn:{
+    title:"Bước 2: Nội dung muốn học", desc:"Nhóm muốn tìm hiểu chủ đề gì?",
+    lA:"Chủ đề hoặc khái niệm", phA:"Ví dụ: Phân tích SWOT, kỹ năng thuyết trình, marketing mix 4P…",
+    lB:"Nhóm đã biết gì về chủ đề này?", phB:"Đã nghe qua trong bài giảng nhưng chưa biết áp dụng thực tế…",
+    summaryLabel:"Chủ đề", summaryB:"Đã biết", tip:"Gợi ý: Yêu cầu AI giải thích bằng ví dụ gần gũi, tạo câu hỏi luyện tập, và gợi ý cách tự kiểm tra.",
+    choice:"Nhóm học được gì? Thử trả lời câu hỏi luyện tập:", display:"Học với AI",
+    presets:null
+  },
+  market:{
+    title:"Bước 2: Sản phẩm / dịch vụ cần quảng bá", desc:"Chọn một ví dụ mẫu hoặc nhập sản phẩm của nhóm.",
+    lA:"Sản phẩm / dịch vụ và mục tiêu chiến dịch", phA:"Mô tả sản phẩm, giá, và mục tiêu cụ thể (ví dụ: 100 đơn trong 2 tuần)…",
+    lB:"Khách hàng mục tiêu và kênh đang dùng?", phB:"Ví dụ: SV năm 1-2 ở ký túc xá, hay dùng TikTok và Zalo, ngân sách 500k…",
+    summaryLabel:"Sản phẩm", summaryB:"Khách hàng", tip:"Gợi ý: Yêu cầu AI đưa insight khách hàng, 3 ý tưởng nội dung kèm tagline, 2 kênh và chi phí, cùng 1 KPI đo lường. Sau đó dùng brief để tạo bài đăng bằng Figma Weave.",
+    choice:"Nhóm chọn ý tưởng nội dung nào để làm bằng Figma Weave? Vì sao?", display:"Thiết kế chiến dịch",
+    presets:[
+      ["Quán trà sữa gần cổng trường, vốn 30 triệu, muốn thu hút SV năm 1-2 đặt đơn qua Zalo trong 2 tuần","Quán trà sữa"],
+      ["Khóa học kỹ năng mềm online, giá 299k, ngân sách quảng cáo 1 triệu/tháng, mục tiêu 50 học viên","Khóa học online"],
+      ["CLB tổ chức workshop, cần 200 SV đăng ký trong 2 tuần, ngân sách 500k","Sự kiện CLB"],
+      ["Đồ ăn vặt healthy trên TikTok Shop, vốn 10 triệu, nhắm đến SV nữ 18-22 tuổi","Đồ ăn TikTok"]
+    ]
+  },
+  validate:{
+    title:"Bước 2: Ý tưởng cần kiểm chứng", desc:"Mô tả ý tưởng và các con số nhóm đang giả định.",
+    lA:"Ý tưởng và các giả định (con số)", phA:"Ví dụ: Giao cơm trưa cho sinh viên, giả định 200 khách/ngày, giá 35k…",
+    lB:"Ai là khách hàng và họ đang làm gì hôm nay?", phB:"Ví dụ: SV ở ký túc xá không có thời gian xuống căng-tin giờ trưa…",
+    summaryLabel:"Ý tưởng", summaryB:"Khách hàng", tip:"Gợi ý: Yêu cầu AI liệt kê 3 giả định quan trọng nhất, đề xuất thử nghiệm rẻ trong 1 tuần cho mỗi giả định, kèm tiêu chí đạt / không đạt.",
+    choice:"Nhóm chọn thử nghiệm nào làm trước trong tuần này? Vì sao?", display:"Kiểm chứng ý tưởng",
+    presets:[
+      ["Giao cơm văn phòng trưa cho sinh viên, giả định 200 khách/ngày với giá 35k, lợi nhuận 5k/suất","Giao cơm trưa"],
+      ["Thuê máy photo tự phục vụ cho SV, giả định 50 lượt/ngày, giá 500đ/trang","Máy photo tự phục vụ"],
+      ["App ghép nhóm học tập, giả định 500 SV tải trong 1 tháng, 20% dùng hằng tuần","App ghép nhóm"]
+    ]
+  }
+};
+
 function updateStep2(){
-  const learn=W.activity==="learn";
-  $("s2title").textContent=learn?"Bước 2: Nội dung muốn học":"Bước 2: Bài toán kinh doanh";
-  $("s2desc").textContent=learn?"Nhóm muốn tìm hiểu chủ đề gì?":"Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.";
-  $("presets").classList.toggle("hidden",learn);
-  $("s2lA").textContent=learn?"Chủ đề hoặc khái niệm":"Mô tả bài toán";
-  $("wProblem").placeholder=learn?"Ví dụ: Phân tích SWOT, kỹ năng thuyết trình, marketing mix 4P…":"Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…";
-  $("s2lB").textContent=learn?"Nhóm đã biết gì về chủ đề này?":"Khách hàng mục tiêu là ai? Nhu cầu của họ?";
-  $("wUserDesc").placeholder=learn?"Đã nghe qua trong bài giảng nhưng chưa biết áp dụng thực tế…":"Sinh viên năm 1-2, thu nhập 2-3 triệu/tháng, cần bữa ăn nhanh, rẻ, gần trường…";
+  const c=ACT[W.activity];
+  $("s2title").textContent=c.title;
+  $("s2desc").textContent=c.desc;
+  $("s2lA").textContent=c.lA;
+  $("wProblem").placeholder=c.phA;
+  $("s2lB").textContent=c.lB;
+  $("wUserDesc").placeholder=c.phB;
+  $("presets").classList.toggle("hidden",!c.presets);
+  $("presets").innerHTML=c.presets?c.presets.map(([v,l])=>`<button class="preset-btn" data-v="${esc(v)}">${esc(l)}</button>`).join("")+`<button class="preset-btn" data-v="">Ý tưởng khác…</button>`:"";
 }
 
 function updateStep3(){
-  const label=W.activity==="learn"?"Chủ đề":"Bài toán";
+  const c=ACT[W.activity];
   const prob=$("wProblem").value.trim();
   const desc=$("wUserDesc").value.trim();
-  $("s3summary").innerHTML=`<strong>${label}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${W.activity==="learn"?"Đã biết":"Khách hàng"}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
-  $("s3tip").textContent=W.activity==="learn"
-    ?"Gợi ý: Yêu cầu AI giải thích bằng ví dụ gần gũi, tạo câu hỏi luyện tập, và gợi ý cách tự kiểm tra."
-    :"Gợi ý: Yêu cầu AI đưa 3 phương án kinh doanh, mỗi phương án nêu chi phí, cách thực hiện trong 1 tuần, và điều cần kiểm chứng.";
+  $("s3summary").innerHTML=`<strong>${c.summaryLabel}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${c.summaryB}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
+  $("s3tip").textContent=c.tip;
 }
 
 function updateStep4(){
   $("s4answer").textContent=W.answer;
-  $("s4choiceLabel").textContent=W.activity==="learn"
-    ?"Nhóm học được gì? Thử trả lời câu hỏi luyện tập:"
-    :"Nhóm chọn phát triển phương án nào? Vì sao?";
+  $("s4choiceLabel").textContent=ACT[W.activity].choice;
 }
 
 function wizNext(){
@@ -724,12 +766,13 @@ document.querySelectorAll(".act-card").forEach(card=>card.addEventListener("clic
   card.classList.add("sel");W.activity=card.dataset.act;
 }));
 // Preset buttons
-document.querySelectorAll(".preset-btn").forEach(btn=>btn.addEventListener("click",()=>{
+$("presets").addEventListener("click",e=>{
+  const btn=e.target.closest(".preset-btn");if(!btn) return;
   document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("sel"));
   btn.classList.add("sel");$("wProblem").value=btn.dataset.v;
   $("wProblem").dispatchEvent(new Event("input"));
   if(!btn.dataset.v) $("wProblem").focus();
-}));
+});
 
 // ===== GIẢNG VIÊN =====
 let teacherRoom=localStorage.getItem("aion_room")||"";
@@ -851,7 +894,7 @@ $("exportBtn").addEventListener("click",async()=>{
     const lines=[`AI ON! – Tổng hợp bài làm`,`Phòng: ${teacherRoom}`,`Thời gian: ${new Date().toLocaleString("vi-VN")}`,``];
     if(!d.items.length){lines.push("Chưa có bài gửi.");}
     for(const it of d.items){
-      const act=it.activity_type==="learn"?"Học với AI":"Giải bài toán kinh doanh";
+      const act=(ACT[it.activity_type]||ACT.solve).display;
       lines.push(`--- Nhóm ${it.team_no} · ${act} ---`);
       lines.push(`Bài toán: ${it.problem}`);
       if(it.user_description) lines.push(`Khách hàng: ${it.user_description}`);
@@ -902,11 +945,11 @@ async function loadSubmissions(){
     // Submissions
     const root=$("submissions");
     root.innerHTML=d.items.length?d.items.map(it=>{
-      const act=it.activity_type==="learn"?"Học với AI":"Giải bài toán KD";
+      const act=(ACT[it.activity_type]||ACT.solve).display;
       let evalHtml="";
       if(it.chosen_solution) evalHtml+=`<h3>Nhóm chọn</h3><p>${esc(it.chosen_solution)}</p>`;
       if(it.evaluation&&it.evaluation.next_steps) evalHtml+=`<h3>Bước tiếp theo</h3><p>${esc(it.evaluation.next_steps)}</p>`;
-      return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${it.activity_type==="learn"?"Chủ đề":"Bài toán"}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
+      return `<article class="submission"><div class="team">Nhóm ${it.team_no} · ${act}</div><h3>${esc((ACT[it.activity_type]||ACT.solve).summaryLabel)}</h3><p>${esc(it.problem)}</p><h3>Yêu cầu</h3><p>${esc(it.prompt)}</p><h3>AI gợi ý</h3><div class="answer">${esc(it.answer||"Đang xử lý…")}</div>${evalHtml}<div class="status">${new Date(it.created_at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</div></article>`;
     }).join(""):`<div class="card muted">Chưa có nhóm gửi bài. Kết quả sẽ hiện khi nhóm gửi.</div>`;
   }catch(e){
     $("submissions").innerHTML=`<div class="card error">Lỗi tải dữ liệu: ${esc(e.message)}</div>`;
