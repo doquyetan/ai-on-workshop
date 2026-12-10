@@ -819,6 +819,7 @@ $("closeRoomBtn").addEventListener("click",async()=>{
       await callApi("reopen-session",{code:teacherRoom,pin:teacherPin});
       msg("toolsMsg","Phòng đã mở lại. Sinh viên có thể gửi bài.","success");
       setRoomClosedUI(false);
+      $("btnTimerReset").click();
     }else{
       await callApi("close-session",{code:teacherRoom,pin:teacherPin});
       clearInterval(timerID);timerID=null;timerRunning=false;
