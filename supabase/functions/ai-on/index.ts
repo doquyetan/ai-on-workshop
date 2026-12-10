@@ -103,6 +103,16 @@ Deno.serve(async (req) => {
       return json({ ok: true });
     }
 
+    // --- Reopen session (PIN required) ---
+    if (body.action === "reopen-session") {
+      const pin = clean(body.pin, 100);
+      const expected = Deno.env.get("FACILITATOR_PIN");
+      if (!expected || pin !== expected)
+        return json({ error: "Mã điều phối không đúng." }, 401);
+      await db.from("sessions").update({ status: "open" }).eq("id", session.id);
+      return json({ ok: true });
+    }
+
     // --- List prompt scores (any status) ---
     if (body.action === "list-scores") {
       const { data, error } = await db

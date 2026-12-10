@@ -801,15 +801,30 @@ $("btnTimerReset").addEventListener("click",()=>{
   $("timerNum").classList.remove("urgent");$("btnTimerStart").textContent="Bắt đầu";
 });
 
-// Close room
+// Close / reopen room
+function setRoomClosedUI(closed){
+  $("closeRoomBtn").dataset.closed=closed?"1":"";
+  $("closeRoomBtn").textContent=closed?"Mở lại phòng":"Đóng phòng";
+}
+if(teacherRoom){
+  callApi("list-submissions",{code:teacherRoom}).then(d=>setRoomClosedUI(d.session_status==="closed")).catch(()=>{});
+}
 $("closeRoomBtn").addEventListener("click",async()=>{
   if(!teacherRoom){msg("toolsMsg","Chưa tạo phòng.","error");return;}
+  const closed=$("closeRoomBtn").dataset.closed==="1";
   const btn=$("closeRoomBtn");btn.disabled=true;
   try{
-    await callApi("close-session",{code:teacherRoom,pin:teacherPin});
-    msg("toolsMsg","Phòng đã đóng. Sinh viên không thể gửi bài mới.","success");
-    btn.textContent="Đã đóng";
-    localStorage.removeItem("aion_room");localStorage.removeItem("aion_pin");
+    if(closed){
+      await callApi("reopen-session",{code:teacherRoom,pin:teacherPin});
+      msg("toolsMsg","Phòng đã mở lại. Sinh viên có thể gửi bài.","success");
+      setRoomClosedUI(false);
+    }else{
+      await callApi("close-session",{code:teacherRoom,pin:teacherPin});
+      clearInterval(timerID);timerID=null;timerRunning=false;
+      $("btnTimerStart").textContent="Bắt đầu";
+      msg("toolsMsg","Phòng đã đóng. Sinh viên không thể gửi bài mới.","success");
+      setRoomClosedUI(true);
+    }
   }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
 });
 
