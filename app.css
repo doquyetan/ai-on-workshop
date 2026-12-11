@@ -24,4 +24,4 @@ label{display:block;font-size:13px;font-weight:650;margin:22px 0 8px;line-height
 
 /* Nhập môn: ba mục tiêu, ít ô nhập, hướng dẫn ngay tại chỗ. */
 .criteria-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#learningOptions{gap:8px}#learningOptions button{min-height:44px;font-size:13px}#roundBrief p{margin-bottom:0}#s5>.role-box{background:#faf9fe}#s5>.nav-btns{justify-content:flex-end}#s1 .primary{margin-top:24px}#draftStatus{margin-top:20px}#afterEval .notice{margin-bottom:0}@media(max-width:580px){.criteria-grid{grid-template-columns:1fr}#roundTabs button{min-height:82px}#roundBrief{padding:13px}#roundBrief h2{font-size:14px}#roundBrief p{font-size:12px}#learningOptions{display:flex;flex-direction:column}#learningOptions button{text-align:left;font-size:13px}#s3 .nav-btns{align-items:stretch}#s3 .nav-btns button{flex:1 1 140px}.presets{margin:14px 0}}
-`n@media(max-width:580px){#wPrompt{min-height:240px}}
+@media(max-width:580px){#wPrompt{min-height:240px}}
