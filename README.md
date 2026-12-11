@@ -12,6 +12,14 @@ Dùng phòng chính mới, một thiết bị mỗi nhóm, 3 lượt AI cho cả
 
 Phát hành: `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html`, `AI-On-Bat-Nghi-Hoc.pdf` và deploy Edge Function. Kiểm tra: `node --test tests/workshop.test.cjs`.
 
+## Tổng kết AI tự động
+
+Khi nhóm bấm Lưu, Edge Function lưu bài trước, đưa việc tổng kết vào hàng đợi rồi tạo nhận xét nền. Không cần mở Sân khấu để kích hoạt. Mỗi nhóm có ba ô BẬT, NGHĨ, HỌC theo tiêu chí hiện hành, trạng thái, căn cứ trích nguyên văn và câu hỏi dẫn tiếp; chặng chưa nộp luôn Chưa đủ dữ liệu. Không chấm điểm hay xếp hạng.
+
+Sân khấu đọc bảng đã lưu mỗi 3,5 giây. Cùng bài và tiêu chí không gọi lại AI; bài sửa sinh bản nhận xét mới, phản hồi AI cũ không ghi đè bản mới. Lỗi tạm thời thử lại tối đa 3 lần; hiển thị rõ nếu chưa tạo được nhận xét. Nút Tải nhận xét xuất .txt. Xóa bài test trong phòng cũng xóa tổng kết tương ứng.
+
+Cần chạy migration `007_team_summaries.sql` và deploy cả `index.ts`, `summary.ts`. Frontend cần thêm `assessment-ui.js`. Dùng API key/model OpenAI đã cấu hình; tổng kết có phát sinh lượt API riêng với lượt hỏi của sinh viên. Thử nghiệm: `node --test tests/workshop.test.cjs tests/summary.test.cjs`.
+
 ## Demo 3 nhóm
 
 Mở `?tab=screen&demo=1` để xem 9 lượt mẫu của 3 nhóm. Dữ liệu và phản hồi AI là giả lập soạn sẵn, chỉ đọc, không cần PIN, không gọi AI và không ghi vào phòng thật. File `demo-data.js` cần đi cùng bản triển khai. Chế độ này không thay thế kiểm thử API AI trực tiếp.

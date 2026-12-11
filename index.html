@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102943">
   <title>AI On. Bật tư duy kinh doanh, làm chủ cách học</title>
-  <link rel="stylesheet" href="app.css?v=20261211-scroll-fix">
+  <link rel="stylesheet" href="app.css?v=20261211-summary">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Đến nội dung chính</a>
@@ -96,6 +96,7 @@
         <div id="teamOverview" class="team-overview hidden"></div>
         <div id="screenMsg" class="notice hidden"></div>
       </div>
+      <div class="card assessment-card"><div class="section-heading"><div><p class="eyebrow">TỰ ĐỘNG KHI NHÓM LƯU BÀI</p><h2>Bảng tổng kết theo tiêu chí</h2></div><button class="secondary" id="downloadAssessment" onclick="downloadTeamSummary()" disabled>Tải nhận xét</button></div><p id="assessmentStatus" class="small" role="status">Chờ nhóm lưu bài…</p><div id="assessmentTable" class="assessment-scroll" role="region" aria-label="Bảng tổng kết BẬT NGHĨ HỌC, có thể cuộn ngang" tabindex="0"></div></div>
       <div id="submissions" class="submissions"></div>
 
     </section>
@@ -135,6 +136,7 @@
 
 <script src="workshop-content.js?v=journey-v1"></script>
 <script src="demo-data.js?v=demo-v1"></script>
+<script src="assessment-ui.js?v=summary-v1"></script>
 <script>
 const FUNCTION_URL = "https://qqagprguagjwrnuzozco.supabase.co/functions/v1/ai-on";
 const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxYWdwcmd1YWdqd3JudXpvemNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjI2NTAsImV4cCI6MjExMjA5ODY1MH0.45xJM1vEA2_zlRhSv8SlD72VTbuWsRWw8epk10qO6P8";
@@ -396,6 +398,7 @@ async function loadSubmissions(){
   const code=$("screenRoom").value.trim().toUpperCase();
   if(!code){
     screenRenderCache=null;
+    $("assessmentTable").innerHTML="";$("assessmentStatus").textContent="Nhập mã phòng để xem tổng kết.";$("downloadAssessment").disabled=true;
     $("submissions").innerHTML=`<div class="card muted">Nhập mã phòng để xem kết quả.</div>`;
     return;
   }
@@ -404,6 +407,7 @@ async function loadSubmissions(){
     const d=isDemo?getWorkshopDemo():await callApi("list-submissions",{code},10000);
     if(request!==screenRequest||code!==$("screenRoom").value.trim().toUpperCase())return;
     $("demoNotice").classList.toggle("hidden",!isDemo);
+    void loadTeamSummary(code,isDemo);
     // Team overview
     if(d.teams){
       const chips=[];
@@ -557,6 +561,6 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js?v=20261211-scroll-fix"></script>
+<script src="workshop-ui.js?v=20261211-summary"></script>
 </body>
 </html>

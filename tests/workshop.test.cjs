@@ -45,12 +45,14 @@ function app(storage=new Map(),options={}){
       }
       if(body.action==='save-evaluation')Object.assign(items.find(x=>x.id===body.submission_id),{chosen_solution:body.chosen_solution,evaluation:body.evaluation});
       if(body.action==='list-submissions')data={items,teams:{1:items.length},session_status:'open'};
+      if(body.action==='list-team-summaries')data={items:options.summaryRows||[]};
       return{ok:true,json:async()=>data};
     }});
   context.window=context;context.addEventListener=()=>{};
   const run=code=>vm.runInContext(code,context);
   run(fs.readFileSync(path.join(root,'workshop-content.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'demo-data.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'assessment-ui.js'),'utf8'));
   for(const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g))run(script[1]);
   run(fs.readFileSync(path.join(root,'workshop-ui.js'),'utf8'));
   const fill=(id,value)=>{nodes.get(id).value=value;nodes.get(id).dispatchEvent(new Event('input'));};
@@ -145,4 +147,16 @@ test('temporary refresh error keeps the open content instead of replacing it',as
  const options={};const a=app(new Map(),options);start(a);await finish(a);a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
  const before=a.nodes.get('submissions').innerHTML;options.failList=true;await a.run('loadSubmissions()');
  assert.equal(a.nodes.get('submissions').innerHTML,before);assert.match(a.nodes.get('screenMsg').textContent,/Giữ nguyên nội dung/);
+});
+test('demo includes a clearly marked feedback table for all three groups and their criteria',async()=>{
+ const a=app(new Map(),{search:'?tab=screen&demo=1'});await a.run("loadTeamSummary('DEMO03',true)");
+ assert.match(a.nodes.get('assessmentTable').innerHTML,/BẬT/);assert.match(a.nodes.get('assessmentTable').innerHTML,/NGHĨ/);assert.match(a.nodes.get('assessmentTable').innerHTML,/HỌC/);
+ assert.match(a.nodes.get('assessmentTable').innerHTML,/Căn cứ từ bài nhóm/);assert.match(a.nodes.get('assessmentStatus').textContent,/minh họa soạn sẵn/);
+ assert.equal((a.nodes.get('assessmentTable').innerHTML.match(/<th scope="row">/g)||[]).length,3);
+});
+test('server feedback renders pending and missing stages without inventing results and escapes evidence',async()=>{
+ const options={summaryRows:[{team_no:1,source_count:1,status:'generating',summary:null}]};const a=app(new Map(),options);a.fill('screenRoom','TEST01');
+ await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentStatus').textContent,/đang cập nhật/);assert.match(a.nodes.get('assessmentTable').innerHTML,/1\/3 chặng/);
+ options.summaryRows[0]={team_no:1,source_count:1,status:'ready',summary:{bat:{status:'clear',comment:'Đã hỏi trải nghiệm.',evidence:[{quote:'<script>bad()</script>'}],question:'Vì sao?'},nghi:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''},hoc:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''}}};
+ await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentTable').innerHTML,/Chưa đủ dữ liệu/);assert.match(a.nodes.get('assessmentTable').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('assessmentTable').innerHTML,/<script>bad/);
 });

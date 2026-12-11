@@ -1,4 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { queueTeamSummary } from "./summary.ts";
+declare const EdgeRuntime: { waitUntil(task: Promise<unknown>): void };
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -99,6 +101,23 @@ Deno.serve(async (req) => {
     if (sErr) throw sErr;
     if (!session) return json({ error: "Phòng không tồn tại." }, 404);
 
+    // A save queues feedback on the server, even when the facilitator's screen is closed.
+    // Reads also backfill older saved work and retry transient errors, bounded by the queue.
+    async function syncTeamSummaries(team?: number) {
+      const [work, cache] = await Promise.all([
+        db.from("submissions").select("id,team_no,activity_type,problem,chosen_solution,evaluation,created_at").eq("session_id",session.id).order("created_at"),
+        db.from("team_summaries").select("*").eq("session_id",session.id),
+      ]);
+      if(work.error)throw work.error;if(cache.error)throw cache.error;
+      const teams=team?[team]:[...new Set((work.data||[]).filter(x=>x.chosen_solution?.trim()).map(x=>x.team_no))];
+      await Promise.all(teams.map(t=>queueTeamSummary(db,session.id,t,work.data||[],(cache.data||[]).find(x=>x.team_no===t),task=>EdgeRuntime.waitUntil(task),(Deno.env.get("OPENAI_API_KEY")||"").trim(),Deno.env.get("OPENAI_MODEL"))));
+      const {data,error}=await db.from("team_summaries").select("team_no,rubric_version,source_count,status,summary,error,attempts,updated_at").eq("session_id",session.id).order("team_no");
+      if(error)throw error;return data||[];
+    }
+    if(body.action==="list-team-summaries"){
+      return json({items:await syncTeamSummaries(),rubric_version:"journey-v1"});
+    }
+
     // --- Close session (PIN required, any status) ---
     if (body.action === "close-session") {
       const pin = clean(body.pin, 100);
@@ -129,6 +148,8 @@ Deno.serve(async (req) => {
       if (e1) throw e1;
       const { error: e2 } = await db.from("prompt_scores").delete().eq("session_id", session.id);
       if (e2) throw e2;
+      const { error: e3 } = await db.from("team_summaries").delete().eq("session_id", session.id);
+      if (e3) throw e3;
       return json({ ok: true });
     }
 
@@ -182,7 +203,7 @@ Deno.serve(async (req) => {
           : null;
       const { data: sub } = await db
         .from("submissions")
-        .select("id")
+        .select("id,team_no")
         .eq("id", subId)
         .eq("session_id", session.id)
         .maybeSingle();
@@ -193,7 +214,8 @@ Deno.serve(async (req) => {
         .update({ chosen_solution: chosenSolution, evaluation: ev })
         .eq("id", subId);
       if (error) throw error;
-      return json({ ok: true });
+      try{await syncTeamSummaries(sub.team_no);return json({ ok: true, summary_status: "queued" });}
+      catch{console.error("Could not enqueue team feedback");return json({ok:true,summary_status:"unavailable"});}
     }
 
     // --- Score a prompt ---
