@@ -35,6 +35,7 @@ function app(storage=new Map(),options={}){
       createElement(){return element();}},
     fetch:async(url,request)=>{
       const body=JSON.parse(request.body);calls.push(body);
+      if(options.failList&&body.action==='list-submissions')throw Error('Lỗi làm mới thử nghiệm');
       if(options.failAsk&&body.action==='ask-ai')throw Error('Mất kết nối thử nghiệm');
       let data={ok:true};
       if(body.action==='load-script')data={blocks:[{title:'Marketing cũ',steps:'cũ',color:'#fff',time:''}]};
@@ -128,4 +129,20 @@ test('demo displays three complete groups and nine clearly fictional records wit
 test('real screen continues to use live data unless demo is explicitly selected',async()=>{
  const a=app();a.fill('screenRoom','REAL01');await a.run('loadSubmissions()');
  assert.equal(a.calls.filter(x=>x.action==='list-submissions').length,1);assert.equal(a.nodes.get('demoNotice').classList.contains('hidden'),true);
+});
+test('unchanged refresh leaves rendered DOM intact; changed data preserves nested open disclosures',async()=>{
+ const a=app();start(a);await finish(a);a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
+ const root=a.nodes.get('submissions');let html=root.innerHTML,writes=0;
+ Object.defineProperty(root,'innerHTML',{get:()=>html,set:value=>{writes++;html=value;},configurable:true});
+ root.querySelectorAll=()=>[{open:true,dataset:{disclosure:'team-1'}},{open:true,dataset:{disclosure:'submission-submission-0'}}];
+ await a.run('loadSubmissions()');assert.equal(writes,0,'polling must not rebuild unchanged content');
+ a.items[0].chosen_solution='Nội dung mới của nhóm';await a.run('loadSubmissions()');assert.equal(writes,1);
+ assert.match(html,/data-disclosure="team-1" open/);assert.match(html,/data-disclosure="submission-submission-0" open/);
+ root.querySelectorAll=()=>[{open:false,dataset:{disclosure:'team-1'}},{open:false,dataset:{disclosure:'submission-submission-0'}}];
+ a.items[0].chosen_solution='Cập nhật tiếp theo';await a.run('loadSubmissions()');assert.doesNotMatch(html,/data-disclosure="team-1" open/);
+});
+test('temporary refresh error keeps the open content instead of replacing it',async()=>{
+ const options={};const a=app(new Map(),options);start(a);await finish(a);a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
+ const before=a.nodes.get('submissions').innerHTML;options.failList=true;await a.run('loadSubmissions()');
+ assert.equal(a.nodes.get('submissions').innerHTML,before);assert.match(a.nodes.get('screenMsg').textContent,/Giữ nguyên nội dung/);
 });

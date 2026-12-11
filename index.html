@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102943">
   <title>AI On. Bật tư duy kinh doanh, làm chủ cách học</title>
-  <link rel="stylesheet" href="app.css?v=20261211-journey">
+  <link rel="stylesheet" href="app.css?v=20261211-scroll-fix">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Đến nội dung chính</a>
@@ -388,17 +388,21 @@ $("exportBtn").addEventListener("click",async()=>{
 
 // ===== MÀN HÌNH CHUNG =====
 let screenTimer=null;
+let screenRenderCache=null,screenRequest=0;
 $("screenRoom").addEventListener("input",()=>{$("screenRoom").value=$("screenRoom").value.toUpperCase();});
 
 async function loadSubmissions(){
+  const request=++screenRequest;
   const code=$("screenRoom").value.trim().toUpperCase();
   if(!code){
+    screenRenderCache=null;
     $("submissions").innerHTML=`<div class="card muted">Nhập mã phòng để xem kết quả.</div>`;
     return;
   }
   try{
     const isDemo=new URLSearchParams(location.search).get("demo")==="1"&&code==="DEMO03";
     const d=isDemo?getWorkshopDemo():await callApi("list-submissions",{code},10000);
+    if(request!==screenRequest||code!==$("screenRoom").value.trim().toUpperCase())return;
     $("demoNotice").classList.toggle("hidden",!isDemo);
     // Team overview
     if(d.teams){
@@ -417,6 +421,15 @@ async function loadSubmissions(){
     }
     // Submissions
     const root=$("submissions");
+    const signature=JSON.stringify(d.items);
+    if(screenRenderCache?.code===code&&screenRenderCache.signature===signature)return;
+    const openKeys=new Set();
+    if(screenRenderCache?.code===code){
+      for(const disclosure of root.querySelectorAll('details[data-disclosure]')){
+        if(disclosure.open)openKeys.add(disclosure.dataset.disclosure);
+      }
+    }
+    const disclosure=(key)=>`data-disclosure="${esc(key)}"${openKeys.has(key)?" open":""}`;
     const latest=new Map();
     for(const it of d.items){const old=latest.get(it.team_no);if(!old||new Date(it.created_at)>new Date(old.created_at))latest.set(it.team_no,it);}
     root.innerHTML=latest.size?[...latest.values()].sort((a,b)=>a.team_no-b.team_no).map(it=>{
@@ -424,10 +437,13 @@ async function loadSubmissions(){
       const business=history.filter(x=>x.activity_type!=="learn").at(-1);
       const first=history.find(x=>x.activity_type==="solve");
       const learning=history.filter(x=>x.activity_type==="learn").at(-1);
-      return `<article class="submission decision-card"><div class="team">Nhóm ${it.team_no} · ${history.length}/3 lượt</div><h2>Bật tư duy kinh doanh</h2><h3>Lúc đầu nhóm nghĩ</h3><p>${esc(first?.evaluation?.assumptions||"Chưa lưu ý ban đầu.")}</p><h3>Bây giờ nhóm chọn / muốn tìm hiểu</h3><p>${esc(business?.chosen_solution||"Nhóm đang thảo luận.")}</p><h2>Làm chủ cách học</h2><h3>Chỗ lúc đầu chưa rõ</h3><p>${esc(learning?.evaluation?.assumptions||"Chưa đến chặng HỌC.")}</p><h3>Nhóm tự giải thích / muốn học tiếp</h3><p>${esc(learning?.chosen_solution||"Chưa lưu.")}</p><details><summary>Xem lại hành trình của nhóm</summary>${history.map(x=>`<div class="history-item"><h3>${esc((ACT[x.activity_type]||ACT.solve).display)}</h3><p><strong>Lúc đầu:</strong> ${esc(x.evaluation?.assumptions||"Chưa lưu.")}</p><p><strong>Bây giờ:</strong> ${esc(x.chosen_solution||"Đang đọc, chưa lưu.")}</p><p><strong>Hỏi thêm:</strong> ${esc(x.evaluation?.verify||"Chưa có.")}</p><details><summary>Câu hỏi và gợi ý AI</summary><p>${esc(x.prompt)}</p><div class="answer">${esc(x.answer||"Đang chờ AI…")}</div></details></div>`).join("")}</details></article>`;
+      return `<article class="submission decision-card"><div class="team">Nhóm ${it.team_no} · ${history.length}/3 lượt</div><h2>Bật tư duy kinh doanh</h2><h3>Lúc đầu nhóm nghĩ</h3><p>${esc(first?.evaluation?.assumptions||"Chưa lưu ý ban đầu.")}</p><h3>Bây giờ nhóm chọn / muốn tìm hiểu</h3><p>${esc(business?.chosen_solution||"Nhóm đang thảo luận.")}</p><h2>Làm chủ cách học</h2><h3>Chỗ lúc đầu chưa rõ</h3><p>${esc(learning?.evaluation?.assumptions||"Chưa đến chặng HỌC.")}</p><h3>Nhóm tự giải thích / muốn học tiếp</h3><p>${esc(learning?.chosen_solution||"Chưa lưu.")}</p><details ${disclosure("team-"+it.team_no)}><summary>Xem lại hành trình của nhóm</summary>${history.map(x=>`<div class="history-item"><h3>${esc((ACT[x.activity_type]||ACT.solve).display)}</h3><p><strong>Lúc đầu:</strong> ${esc(x.evaluation?.assumptions||"Chưa lưu.")}</p><p><strong>Bây giờ:</strong> ${esc(x.chosen_solution||"Đang đọc, chưa lưu.")}</p><p><strong>Hỏi thêm:</strong> ${esc(x.evaluation?.verify||"Chưa có.")}</p><details ${disclosure("submission-"+x.id)}><summary>Câu hỏi và gợi ý AI</summary><p>${esc(x.prompt)}</p><div class="answer">${esc(x.answer||"Đang chờ AI…")}</div></details></div>`).join("")}</details></article>`;
     }).join(""):`<div class="card muted">Chưa có bài nhóm. Người điều phối làm mẫu trước, sau đó mỗi nhóm thử cùng một câu hỏi.</div>`;
+    screenRenderCache={code,signature};
   }catch(e){
-    $("submissions").innerHTML=`<div class="card error">Lỗi tải dữ liệu: ${esc(e.message)}</div>`;
+    if(request!==screenRequest||code!==$("screenRoom").value.trim().toUpperCase())return;
+    if(screenRenderCache?.code===code){msg("screenMsg","Chưa làm mới được. Giữ nguyên nội dung bạn đang đọc; sẽ thử lại tự động.","warning");}
+    else{$("submissions").innerHTML=`<div class="card error">Lỗi tải dữ liệu: ${esc(e.message)}</div>`;screenRenderCache=null;}
   }
 }
 function startScreen(){
@@ -541,6 +557,6 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js?v=20261211-journey"></script>
+<script src="workshop-ui.js?v=20261211-scroll-fix"></script>
 </body>
 </html>
