@@ -12,6 +12,10 @@ Dùng phòng chính mới, một thiết bị mỗi nhóm, 3 lượt AI cho cả
 
 Phát hành: `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html`, `AI-On-Bat-Nghi-Hoc.pdf` và deploy Edge Function. Kiểm tra: `node --test tests/workshop.test.cjs`.
 
+## Demo 3 nhóm
+
+Mở `?tab=screen&demo=1` để xem 9 lượt mẫu của 3 nhóm. Dữ liệu và phản hồi AI là giả lập soạn sẵn, chỉ đọc, không cần PIN, không gọi AI và không ghi vào phòng thật. File `demo-data.js` cần đi cùng bản triển khai. Chế độ này không thay thế kiểm thử API AI trực tiếp.
+
 ## Bước 1 – Tạo project trên Supabase
 
 1. Đăng ký / đăng nhập tại [supabase.com](https://supabase.com/).

@@ -49,6 +49,7 @@ function app(storage=new Map(),options={}){
   context.window=context;context.addEventListener=()=>{};
   const run=code=>vm.runInContext(code,context);
   run(fs.readFileSync(path.join(root,'workshop-content.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'demo-data.js'),'utf8'));
   for(const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g))run(script[1]);
   run(fs.readFileSync(path.join(root,'workshop-ui.js'),'utf8'));
   const fill=(id,value)=>{nodes.get(id).value=value;nodes.get(id).dispatchEvent(new Event('input'));};
@@ -115,4 +116,16 @@ test('shared screen escapes answers and optional questions, private exit form st
  const a=app();start(a);await finish(a,'Nhóm chọn hỏi về ăn sáng.');a.fill('evVerify','<script>bad()</script>');await a.run('wizSave()');a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
  assert.match(a.nodes.get('submissions').innerHTML,/Bật tư duy kinh doanh/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
  const before=a.calls.length;a.fill('exitChange','Tôi biết nhờ AI cho ví dụ.');assert.equal(a.calls.length,before);assert.match(app(a.storage).nodes.get('exitChange').value,/cho ví dụ/);
+});
+test('demo displays three complete groups and nine clearly fictional records without live room calls',async()=>{
+ const a=app(new Map(),{search:'?tab=screen&demo=1'});await a.run('loadSubmissions()');
+ assert.equal(a.nodes.get('screenRoom').value,'DEMO03');assert.equal(a.nodes.get('screenRoom').readOnly,true);
+ assert.equal(a.run('getWorkshopDemo().items.length'),9);assert.equal((a.nodes.get('submissions').innerHTML.match(/<article /g)||[]).length,3);
+ assert.equal(a.nodes.get('demoNotice').classList.contains('hidden'),false);assert.match(a.nodes.get('screenMsg').textContent,/9 lượt mẫu/);
+ assert.match(a.nodes.get('submissions').innerHTML,/Mục tiêu SMART/);assert.match(a.nodes.get('submissions').innerHTML,/Cách ghi chú/);
+ assert.equal(a.calls.filter(x=>['ask-ai','save-evaluation','list-submissions','create-session'].includes(x.action)).length,0);
+});
+test('real screen continues to use live data unless demo is explicitly selected',async()=>{
+ const a=app();a.fill('screenRoom','REAL01');await a.run('loadSubmissions()');
+ assert.equal(a.calls.filter(x=>x.action==='list-submissions').length,1);assert.equal(a.nodes.get('demoNotice').classList.contains('hidden'),true);
 });

@@ -89,9 +89,10 @@
     <section id="screen" class="panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-          <div><h1>Sân khấu chia sẻ</h1><p class="muted">Mỗi nhóm chia sẻ một phút: Lúc đầu nhóm nghĩ… Bây giờ nhóm chọn… vì… Khi học, nhóm tự giải thích được… Mỗi nhóm chia sẻ một phút.</p></div>
+          <div><h1>Sân khấu chia sẻ</h1><a class="link-button" href="?tab=screen&amp;demo=1" target="_blank" rel="noopener">Xem demo 3 nhóm</a><p class="muted">Mỗi nhóm một phút: Lúc đầu nhóm nghĩ… Bây giờ nhóm chọn… vì… Khi học, nhóm tự giải thích được…</p></div>
           <div><label for="screenRoom">Mã phòng</label><input id="screenRoom" maxlength="8" placeholder="Nhập mã phòng" style="min-width:150px"></div>
         </div>
+        <div id="demoNotice" class="notice warning hidden" role="note"><strong>DEMO: 3 nhóm, mỗi nhóm đủ 3 chặng BẬT, NGHĨ, HỌC.</strong><br>Dữ liệu giả lập để xem cách hiển thị, không phải bài sinh viên thật. Phản hồi AI mẫu được soạn sẵn; không gọi AI, không lưu vào phòng thật. Mở “Xem lại hành trình” để đọc từng lượt.</div>
         <div id="teamOverview" class="team-overview hidden"></div>
         <div id="screenMsg" class="notice hidden"></div>
       </div>
@@ -133,6 +134,7 @@
   </main>
 
 <script src="workshop-content.js?v=journey-v1"></script>
+<script src="demo-data.js?v=demo-v1"></script>
 <script>
 const FUNCTION_URL = "https://qqagprguagjwrnuzozco.supabase.co/functions/v1/ai-on";
 const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxYWdwcmd1YWdqd3JudXpvemNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjI2NTAsImV4cCI6MjExMjA5ODY1MH0.45xJM1vEA2_zlRhSv8SlD72VTbuWsRWw8epk10qO6P8";
@@ -395,7 +397,9 @@ async function loadSubmissions(){
     return;
   }
   try{
-    const d=await callApi("list-submissions",{code},10000);
+    const isDemo=new URLSearchParams(location.search).get("demo")==="1"&&code==="DEMO03";
+    const d=isDemo?getWorkshopDemo():await callApi("list-submissions",{code},10000);
+    $("demoNotice").classList.toggle("hidden",!isDemo);
     // Team overview
     if(d.teams){
       const chips=[];
@@ -405,7 +409,7 @@ async function loadSubmissions(){
     // Status message
     const closed=d.session_status==="closed";
     if(d.items.length||closed){
-      $("screenMsg").textContent=(closed?"Phòng đã đóng. ":"")+d.items.length+" bài đã gửi";
+      $("screenMsg").textContent=d.is_demo?"Chế độ minh họa: 3 nhóm · 9 lượt mẫu · Chỉ xem":(closed?"Phòng đã đóng. ":"")+d.items.length+" bài đã gửi";
       $("screenMsg").className="notice"+(closed?" warning":"");
     }else{
       $("screenMsg").textContent="Phòng "+code+" đang mở. Chờ nhóm gửi bài…";
@@ -432,7 +436,9 @@ function startScreen(){
     const saved=teacherRoom||localStorage.getItem("aion_room")||"";
     if(saved) $("screenRoom").value=saved;
   }
-  loadScreenData();screenTimer=setInterval(loadScreenData,3500);
+  loadScreenData();
+  if(new URLSearchParams(location.search).get("demo")==="1")return;
+  screenTimer=setInterval(loadScreenData,3500);
 }
 function loadScreenData(){loadSubmissions();}
 function stopScreen(){if(screenTimer){clearInterval(screenTimer);screenTimer=null;}}
@@ -524,11 +530,13 @@ loadScript();
   const tabAlias={wizard:"student",group:"student",scoring:"scoring",screen:"screen",guide:"guide",script:"script",setup:"teacher",teacher:"teacher",student:"student",marketing:"marketing"};
   const tab=p.get("tab");
   const room=p.get("room");
+  const demo=p.get("demo")==="1";
+  if(demo){$("screenRoom").value="DEMO03";$("screenRoom").readOnly=true;}
   if(tab) showTab(tabAlias[tab]||tab);
   const code=room?room.toUpperCase():teacherRoom;
   if(code){
     $("wRoom").value=code;
-    $("screenRoom").value=code;
+    if(!demo) $("screenRoom").value=code;
   }
 })();
 
