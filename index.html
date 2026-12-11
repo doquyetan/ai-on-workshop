@@ -5,101 +5,51 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102943">
   <title>AI On. Bật tư duy kinh doanh, làm chủ cách học</title>
-  <style>
-    :root{--navy:#102943;--blue:#2563eb;--cyan:#22d3ee;--ink:#172b43;--muted:#65758b;--paper:#f4f7fb;--line:#dce5ef;--white:#fff;--green:#087e5b;--red:#b42318}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{background:linear-gradient(120deg,#102943,#164b6d);color:white;padding:24px max(20px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;gap:20px;align-items:center}
-    .brand{font-weight:850;font-size:22px;letter-spacing:.04em}.brand span{color:var(--cyan)}header p{margin:2px 0 0;color:#d6e5f3;font-size:14px}
-    main{max-width:1120px;margin:26px auto;padding:0 18px 48px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
-    .panel{display:none}.panel.active{display:block}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #1029430a;margin-bottom:16px}.narrow{max-width:680px;margin-left:auto;margin-right:auto}
-    h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted)}label{display:block;font-size:14px;font-weight:750;margin:13px 0 6px}input,textarea,select{font:inherit;color:var(--ink);width:100%;border:1px solid #cbd7e4;border-radius:10px;padding:11px 12px;background:#fff}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
-    button.primary{border:0;border-radius:10px;background:var(--blue);color:white;font:inherit;font-weight:750;padding:11px 17px;cursor:pointer;margin-top:14px}button.primary:hover{background:#1d4ed8}button.secondary{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-weight:700;padding:9px 13px;cursor:pointer}
-    button:disabled{opacity:.55;cursor:wait}.notice{padding:12px 14px;border-radius:10px;background:#eaf3ff;color:#164b75;margin:12px 0}.warning{background:#fff7e7;color:#8a4b08}.success{background:#e8f7f1;color:#056044}.error{background:#fff0ee;color:var(--red)}.hidden{display:none!important}.code{font:800 30px/1.1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.18em;color:var(--blue)}
-    .char-count{text-align:right;font-size:12px;color:var(--muted);margin-top:2px}.char-count.near{color:#b45309}.char-count.full{color:var(--red)}
-    .submissions{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:13px}.submission{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.submission .team{color:var(--blue);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.submission p{white-space:pre-wrap;margin:7px 0}.answer{background:#f3f7fc;border-radius:9px;padding:10px;white-space:pre-wrap;max-height:260px;overflow:auto;font-size:14px}.status{font-size:13px;color:var(--muted);margin-top:8px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
-    .wiz{display:none}.wiz.active{display:block}
-    .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}.mini-grid [style*="font-size:13px"]{font-size:16px}
-    .progress{display:flex;align-items:center;margin:0 0 18px}.progress .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 12px/1 inherit;color:var(--muted);flex-shrink:0;transition:all .15s}.progress .dot.active{border-color:var(--blue);color:var(--blue);background:#eef4ff}.progress .dot.done{border-color:var(--green);color:#fff;background:var(--green)}.progress .bar{flex:1;height:2px;background:var(--line)}.progress .bar.done{background:var(--green)}
-    .act-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.act-card{border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#fff;text-align:left}.act-card.sel{border-color:var(--blue);background:#eef4ff}.act-card h3{margin:0 0 4px;font-size:15px}.act-card p{margin:0;font-size:13px;color:var(--muted)}
-    .presets{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.preset-btn{border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer;background:#fff;font:600 13px/1.3 inherit;color:var(--ink)}.preset-btn.sel{border-color:var(--blue);background:#eef4ff;color:var(--blue)}
-    .nav-btns{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
-    .summary-box{background:var(--paper);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
-    .eval-q{margin:12px 0}.eval-q label{font-size:13px;font-weight:700;display:block;margin:0 0 4px}.eval-q textarea{min-height:48px;font-size:14px}
-    .timer-box{text-align:center;margin:12px 0}.timer-num{font:800 40px/1 ui-monospace,SFMono-Regular,monospace;color:var(--navy);margin:6px 0;display:inline-block}.timer-num.urgent{color:var(--red);animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:.4}}.timer-btns{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
-    .team-overview{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.team-chip{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:700 13px/1.4 inherit;background:#fff}.team-chip.active{background:#e8f7f1;border-color:var(--green);color:var(--green)}
-    hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
-    .slide{display:none}.slide.active{display:block}
-    .tl-block{border-left:4px solid var(--blue);padding:12px 16px;margin:14px 0;background:#f8fafd;border-radius:0 12px 12px 0}
-    .tl-block h2{margin:0;color:var(--blue)}.tl-time{font:700 14px/1 ui-monospace;color:var(--blue)}
-    .tl-block .steps{margin-top:10px;font-size:14px;line-height:1.8}
-    .tl-block .steps div{margin:2px 0}
-    @media(max-width:700px){
-      header{align-items:flex-start;flex-direction:column;padding:16px 16px 14px}
-      main{margin:14px auto;padding:0 12px 36px}
-      .card{padding:16px;border-radius:14px}
-      h1{font-size:22px}h2{font-size:19px}
-      .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -12px 14px;padding:0 12px 4px;scrollbar-width:none}
-      .tabs::-webkit-scrollbar{display:none}
-      .tab{flex-shrink:0;padding:9px 14px;font-size:14px}
-      input,textarea,select{font-size:16px;padding:12px}
-      button.primary,button.secondary,.preset-btn{min-height:44px}
-      .nav-btns{flex-wrap:wrap}.nav-btns button{flex:1 1 auto}
-      .act-cards{grid-template-columns:1fr}
-      .submissions{grid-template-columns:1fr}
-      .timer-num{font-size:34px}
-      .code{font-size:26px}
-      .progress .dot{width:24px;height:24px}
-      .progress .dot span{font-size:11px}
-      .notice{font-size:14px}
-      .mini-grid{grid-template-columns:1fr}.mini-grid [style*="font-size:13px"]{font-size:14px}
-    }
-
-    .play-hero{background:var(--navy);color:white;padding:38px}.play-hero h1{font-size:clamp(28px,4vw,46px);line-height:1.18;max-width:780px}.play-hero p{max-width:720px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em}.play-hero .eyebrow{color:#a5f3fc}.hero-meta{display:inline-block;border:1px solid #5d7d98;border-radius:10px;padding:9px 14px;margin-top:10px}
-    .stage-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.stage-nav button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:white;padding:9px 12px;font:600 14px/1.4 inherit;color:var(--ink);cursor:pointer}.stage-nav button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}.stage-nav button:disabled{cursor:not-allowed}
-    .criteria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.criterion{background:var(--paper);padding:16px;border-radius:12px}.criterion p{font-size:14px;margin-bottom:0}.round-brief{border-left:4px solid var(--blue);padding:12px 16px;background:#eef4ff;border-radius:0 12px 12px 0;margin-bottom:16px}.round-brief h2{font-size:18px}.role-box{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px}summary{cursor:pointer;font-weight:700;min-height:30px}details p{overflow-wrap:anywhere}.link-button{display:inline-block;text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:700;min-height:44px}.decision-card h2{font-size:18px;margin-top:10px}.decision-card h3{font-size:14px;color:var(--blue);margin-top:16px}.history-item{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.speech-piece{max-width:72ch;margin:24px 0}.speech-piece p{white-space:pre-wrap;line-height:1.8}.speech-piece .cue{font-size:14px;background:var(--paper);padding:12px}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice-grid article{border:1px solid var(--line);padding:18px;border-radius:12px}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #2563eb;outline-offset:3px}.submission{overflow-wrap:anywhere}
-    @media(max-width:700px){.play-hero{padding:24px}.choice-grid{grid-template-columns:1fr}.stage-nav button{flex:1 1 130px}.tabs{padding-bottom:10px}.role-box{padding:12px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-  </style>
+  <link rel="stylesheet" href="app.css?v=20261211-2">
 </head>
 <body>
-  <header><div><div class="brand">AI <span>On.</span></div><p>Bật tư duy kinh doanh, làm chủ cách học</p></div><div id="connection" class="small" style="color:#d6e5f3">Đang kết nối…</div></header>
-  <main>
-    <nav class="tabs" aria-label="Chọn màn hình">
-      <button class="tab active" data-panel="guide">Sân chơi</button>
-      <button class="tab" data-panel="student">Bàn nhóm</button>
-      <button class="tab" data-panel="screen">Sân khấu</button>
-      <button class="tab" data-panel="reflection">Phiếu ra về</button>
-      <button class="tab" data-panel="script">Điều phối & lời dẫn</button>
-      <button class="tab" data-panel="teacher" style="opacity:.6;font-size:13px">Điều phối phòng</button>
-    </nav>
+  <a class="skip-link" href="#mainContent">Đến nội dung chính</a>
+  <header><div><div class="brand"><span class="brand-mark" aria-hidden="true">↗</span>AI <span>On.</span></div><p>Bật tư duy kinh doanh,<br>làm chủ cách học</p></div><div class="sidebar-note"><strong>Tư duy trước. Công cụ sau.</strong>Một không gian để cùng hỏi,<br>cùng thử và cùng đổi ý.</div><div id="connection" role="status">Đang kết nối…</div></header>
+  <main id="mainContent">
+    <div class="app-topbar"><div><p>AI ON / KHÔNG GIAN TRAO ĐỔI</p><strong>Cùng khám phá một cách nghĩ mới</strong></div><div class="topbar-actions"><span class="topbar-tag">Sinh viên quản trị kinh doanh</span><button class="secondary" id="presentationBtn" onclick="togglePresentation()">Trình chiếu ↗</button></div></div>
+    <nav class="tabs" aria-label="Chọn màn hình"><button class="tab active" data-panel="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Sân chơi</span></button>
+<button class="tab" data-panel="student"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Bàn nhóm</span></button>
+<button class="tab" data-panel="screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v5M8 21h8"/></svg><span>Sân khấu</span></button>
+<button class="tab" data-panel="reflection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><span>Phiếu ra về</span></button>
+<button class="tab" data-panel="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H3V5a1 1 0 0 1 1-1ZM13 7a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 2"/></svg><span>Kịch bản & lời dẫn</span></button>
+<button class="tab" data-panel="teacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="3" fill="currentColor" stroke="none"/></svg><span>Quản lý phòng</span></button></nav>
 
     <section id="guide" class="panel active">
-      <div class="card play-hero"><p class="eyebrow">CÙNG TRAO ĐỔI · CÙNG THỬ · CÙNG ĐỔI Ý</p><h1>AI On.<br>Bật tư duy kinh doanh,<br>làm chủ cách học</h1><p>Bạn cầm lái. AI cùng nghĩ. Mỗi quyết định cần một lý do, mỗi giả định cần một cách thử.</p><div class="hero-meta">150 phút · 5 nhóm · 3 lượt AI / nhóm</div></div>
-      <div class="card"><div id="playStages" class="stage-nav" aria-label="Các chặng chương trình"></div><div id="playContent" aria-live="polite"></div></div>
-      <div class="card"><h2>Chúng ta nhìn vào điều gì?</h2><div id="criteriaGrid" class="criteria-grid"></div><p class="notice">Ghi nhận: Câu hỏi sắc nhất · Cú đổi ý thuyết phục nhất · Thử nghiệm đáng làm nhất. Phản hồi theo lý do và bằng chứng, không chấm năng lực cá nhân bằng điểm AI.</p></div>
+      <div class="card play-hero">
+        <div class="hero-copy"><p class="eyebrow">AI ON · BẠN CẦM LÁI, AI CÙNG NGHĨ</p><h1>Bật tư duy kinh doanh,<br><em>làm chủ cách học.</em></h1><p class="hero-description">Một vấn đề thực tế. Nhiều góc nhìn mới. Cùng AI đặt câu hỏi, phản biện và tìm ra lựa chọn của chính bạn.</p><div class="hero-actions"><button class="primary" onclick="showTab('student')">Vào bàn nhóm <span class="button-arrow" aria-hidden="true">↗</span></button><button class="secondary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth',block:'start'})">Khám phá hành trình ↓</button></div><div class="hero-meta"><span><strong>150</strong> phút trao đổi</span><span><strong>05</strong> nhóm cùng thử</span><span><strong>03</strong> lượt hỏi AI</span></div></div>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 300" fill="none"><circle cx="160" cy="150" r="120" stroke="#d7d1ec" stroke-dasharray="4 6"/><ellipse cx="160" cy="150" rx="139" ry="63" transform="rotate(-35 160 150)" stroke="#c5bce7"/><ellipse cx="160" cy="150" rx="139" ry="63" transform="rotate(35 160 150)" stroke="#c5bce7"/><path d="M67 70l94 80 93-52M161 150l-66 96M161 150l102 59" stroke="#d2cbea"/><rect x="112" y="102" width="96" height="96" rx="28" fill="#5546d7"/><path d="M139 160l18-18 11 11 19-25M174 128h13v13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="70" r="23" fill="white" stroke="#ddd7ee"/><path d="M56 70h18M65 61v18" stroke="#5546d7" stroke-width="2" stroke-linecap="round"/><circle cx="255" cy="97" r="28" fill="#c5ee8f"/><path d="M245 97l7 7 13-15" stroke="#486029" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="247" r="19" fill="#ded8f5"/><path d="M89 247h10M94 242v10" stroke="#5546d7" stroke-width="2"/><circle cx="263" cy="209" r="7" fill="#a79add"/><circle cx="37" cy="168" r="5" fill="#b8d48b"/><circle cx="196" cy="32" r="4" fill="#a79add"/><text x="111" y="287" class="art-label">THINK. TRY. LEARN.</text></svg></div>
+      </div>
+      <div class="section-heading" id="journey"><h2>Hành trình hôm nay</h2><p>9 chặng · Từ câu hỏi đến hành động</p></div>
+      <div class="card journey-card"><div class="journey-rail"><p class="eyebrow">LỘ TRÌNH TRAO ĐỔI</p><div id="playStages" class="stage-nav" aria-label="Các chặng chương trình"></div></div><div id="playContent" aria-live="polite"></div></div>
+      <div class="section-heading"><h2>Điều làm nên một quyết định tốt</h2><p>5 góc nhìn để cùng phản hồi</p></div>
+      <div class="card criteria-card"><div id="criteriaGrid" class="criteria-grid"></div><div class="award-note"><span aria-hidden="true">✧</span><div><strong>Câu hỏi sắc nhất · Cú đổi ý thuyết phục nhất · Thử nghiệm đáng làm nhất</strong>Ghi nhận lý do và bằng chứng trong bài của nhóm.</div></div></div>
     </section>
 
     <!-- ===== SINH VIÊN ===== -->
     <section id="student" class="panel">
       <div class="card narrow">
-        <div class="notice warning small">Không nhập thông tin cá nhân (họ tên đầy đủ, SĐT, tài khoản).</div>
+
         <h1>Bàn nhóm</h1><p class="muted">Một bài toán xuyên suốt. Ba lần dùng AI để nghĩ, phản biện và học.</p>
-        <div class="notice">Ngân sách thử nghiệm <strong>giả lập 1 triệu đồng</strong> · 7 ngày. Chọn vấn đề sinh viên từng gặp; không cần bỏ tiền thật.</div>
+        <div class="challenge-strip"><span>Ngân sách giả lập <strong>1 triệu đồng</strong></span><span>Thử trong <strong>7 ngày</strong></span></div>
         <div id="roundTabs" class="stage-nav" aria-label="Ba lượt AI"></div>
-        <div id="roundBrief" class="round-brief" aria-live="polite"></div>
-        <details class="role-box"><summary>Phân vai để ai cũng tham gia</summary><p id="groupRoles"></p><p class="small">Mỗi vai một người. Đổi người thao tác AI và người trình bày sau giờ nghỉ.</p></details>
+        <details class="role-box group-brief"><summary>Nhiệm vụ & phân vai của lượt này</summary><div id="roundBrief" class="round-brief" aria-live="polite"></div><h3>Ai cũng có một vai</h3><p id="groupRoles"></p><p class="small">Đổi người thao tác AI và người trình bày sau giờ nghỉ. Ngân sách chỉ là giả lập, không cần bỏ tiền thật.</p></details>
         <p id="draftStatus" class="small" role="status">Bản nháp lưu trên thiết bị này theo mã phòng và nhóm.</p>
         <div id="progress" class="progress">
-          <div class="dot active" data-s="1"><span>1</span></div><div class="bar"></div>
-          <div class="dot" data-s="2"><span>2</span></div><div class="bar"></div>
-          <div class="dot" data-s="3"><span>3</span></div><div class="bar"></div>
-          <div class="dot" data-s="4"><span>4</span></div><div class="bar"></div>
-          <div class="dot" data-s="5"><span>5</span></div>
+          <div class="dot active" data-s="1" data-label="Bắt đầu"><span>1</span></div><div class="bar"></div>
+          <div class="dot" data-s="2" data-label="Bài toán"><span>2</span></div><div class="bar"></div>
+          <div class="dot" data-s="3" data-label="Hỏi AI"><span>3</span></div><div class="bar"></div>
+          <div class="dot" data-s="4" data-label="Lựa chọn"><span>4</span></div><div class="bar"></div>
+          <div class="dot" data-s="5" data-label="Phản tư"><span>5</span></div>
         </div>
 
         <!-- Bước 1: Bắt đầu -->
         <div id="s1" class="wiz active">
-          <h2>Bước 1: Bắt đầu</h2>
+          <h2>Bắt đầu cùng nhóm của bạn</h2><p class="muted small">Nhập mã phòng trên màn chiếu, chọn nhóm và ghi hướng suy nghĩ ban đầu.</p>
           <label for="wRoom">Mã phòng</label><input id="wRoom" maxlength="8" placeholder="Ví dụ: A7K2Q9" autocomplete="off">
           <label for="wTeam">Nhóm</label>
           <select id="wTeam"><option value="1">Nhóm 1</option><option value="2">Nhóm 2</option><option value="3">Nhóm 3</option><option value="4">Nhóm 4</option><option value="5">Nhóm 5</option></select>
@@ -127,7 +77,7 @@
 
         <!-- Bước 3: Viết prompt -->
         <div id="s3" class="wiz">
-          <h2>Bước 3: Cả nhóm hỏi AI</h2>
+          <h2>Đặt câu hỏi cho AI</h2>
           <div id="s3summary" class="summary-box"></div>
           <label for="wPrompt">Yêu cầu gửi cho AI</label>
           <textarea id="wPrompt" maxlength="600" placeholder="Viết câu hỏi của nhóm hoặc dùng khung gợi ý bên dưới rồi sửa lại. Ghi chép trước AI và quyết định trước được gửi kèm tự động."></textarea>
@@ -139,7 +89,7 @@
 
         <!-- Bước 4: Kết quả AI -->
         <div id="s4" class="wiz">
-          <h2>Bước 4: Kết quả từ AI</h2>
+          <h2>Đọc, cân nhắc và lựa chọn</h2>
           <p class="muted">Đọc kỹ gợi ý. AI có thể sai hoặc giả định – cả nhóm cùng đánh giá.</p>
           <details id="answerDetails" open><summary>Gợi ý AI — đóng lại để tự giải thích ở lượt 3</summary><div id="s4answer" class="answer" style="max-height:400px"></div></details>
           <label id="s4choiceLabel" for="wChosen">Nhóm chọn phát triển giải pháp nào? Vì sao?</label>
@@ -149,7 +99,7 @@
 
         <!-- Bước 5: Đánh giá -->
         <div id="s5" class="wiz">
-          <h2>Bước 5: Đánh giá & Kết luận</h2>
+          <h2>Ghi lại cách nhóm đã nghĩ</h2>
           <p class="muted">Cả nhóm thảo luận và trả lời ngắn gọn.</p>
           <div class="eval-q"><label for="evUseful">1. Nhóm chọn, sửa hoặc bác bỏ gợi ý nào? Vì sao?</label><textarea id="evUseful" maxlength="300" placeholder="Liệt kê gợi ý nhóm thấy khả thi nhất…"></textarea></div>
           <div class="eval-q"><label for="evAssumptions">2. Giả định nào chưa chắc? Có đánh đổi hay tác động phụ nào?</label><textarea id="evAssumptions" maxlength="300" placeholder="Những điều AI coi là đúng nhưng chưa kiểm chứng…"></textarea></div>
@@ -162,7 +112,7 @@
           </div>
         </div>
 
-        <div id="studentMsg" class="notice hidden" role="status"></div>
+        <div id="studentMsg" class="notice hidden" role="status"></div><p class="privacy-note">Không nhập họ tên đầy đủ, số điện thoại hoặc thông tin tài khoản.</p>
       </div>
     </section>
 
@@ -298,9 +248,10 @@ function showTab(panel){
     if(teacherRoom&&!$("screenRoom").value) $("screenRoom").value=teacherRoom;
     startScreen();
   } else stopScreen();
+  window.scrollTo?.({top:0,behavior:"instant"});
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
-if(endpointReady){$("connection").textContent="Sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
+if(endpointReady){$("connection").textContent="Không gian đã sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
 
 // ===== WIZARD =====
 const W={step:1,activity:"solve",subId:"",answer:""};
@@ -314,11 +265,11 @@ function wizGo(n){
   if(n===3) updateStep3();
   if(n===4) updateStep4();
   $("studentMsg").className="notice hidden";
-  $("student").scrollIntoView({behavior:"smooth",block:"start"});
+  $("progress").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 const ACT=Object.fromEntries(WORKSHOP.stages.map(stage=>[stage.id,{
-  title:"Bước 2: Giữ bài toán gốc, bổ sung điều vừa biết", desc:stage.task,
+  title:"Làm rõ bài toán của nhóm", desc:stage.task,
   lA:"Vấn đề: ai gặp, khi nào, hiện đang xử lý ra sao?", phA:"Kể một tình huống cụ thể trong đời sống sinh viên…",
   lB:"Khách hàng và nguồn lực của nhóm", phB:"Ai đang gặp vấn đề? Nhóm có thời gian, kỹ năng gì? Ngân sách thử nghiệm giả lập tối đa 1 triệu đồng, 7 ngày.",
   summaryLabel:"Bài toán xuyên suốt", summaryB:"Bối cảnh", tip:stage.prompt,
@@ -720,6 +671,6 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js"></script>
+<script src="workshop-ui.js?v=20261211-2"></script>
 </body>
 </html>

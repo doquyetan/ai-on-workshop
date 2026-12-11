@@ -48,7 +48,8 @@ function advanceRound(){
 }
 function renderRound(){
   const stage=WORKSHOP.stages.find(x=>x.id===W.activity)||WORKSHOP.stages[0];
-  $('roundTabs').innerHTML=WORKSHOP.stages.map((x,i)=>`<button type="button" aria-pressed="${x.id===W.activity}" ${i>0&&!workshopDraft.rounds[WORKSHOP.stages[i-1].id]?.evaluated?'disabled':''} onclick="chooseRound('${x.id}')">${esc(x.name)}${workshopDraft.rounds[x.id]?.evaluated?' · Đã lưu':''}</button>`).join('');
+  const roundNames=['Cùng nghĩ','Phản biện & bẻ lái','Học & tự giải thích'];
+  $('roundTabs').innerHTML=WORKSHOP.stages.map((x,i)=>`<button type="button" aria-label="${esc(x.name)}" aria-pressed="${x.id===W.activity}" ${i>0&&!workshopDraft.rounds[WORKSHOP.stages[i-1].id]?.evaluated?'disabled':''} onclick="chooseRound('${x.id}')"><span class="stage-number" aria-hidden="true">${workshopDraft.rounds[x.id]?.evaluated?'✓':String(i+1).padStart(2,'0')}</span><span class="stage-text"><strong>${roundNames[i]}</strong><small>${workshopDraft.rounds[x.id]?.evaluated?'Đã lưu phản tư':i>0&&!workshopDraft.rounds[WORKSHOP.stages[i-1].id]?.evaluated?'Sau khi hoàn thành lượt trước':'Một lượt AI của nhóm'}</small></span></button>`).join('');
   $('roundBrief').innerHTML=`<h2>${esc(stage.name)}</h2><p>${esc(stage.task)}</p><span class="small">Chặng ${esc(stage.minute)} · Mỗi chặng dùng 1 trong 3 lượt của nhóm.</span>`;
   $('round2Fields').classList.toggle('hidden',W.activity!=='validate');
   $('round3Fields').classList.toggle('hidden',W.activity!=='learn');
@@ -122,12 +123,13 @@ const PLAY=[
   {name:'Mang về',time:'140–150 phút',html:'<h2>Một điều đổi ý. Một việc sẽ thử.</h2><p>3 phút viết cá nhân → 3 chia sẻ tự nguyện → giơ tay chọn chủ đề tiếp theo.</p><p>Kiểm chứng ý tưởng · Marketing với AI · Học và làm việc nhóm với AI.</p><div class="notice">Làm rõ vấn đề trước khi hỏi · Kiểm tra điều đang tin · Tự giải thích lại điều vừa học.</div><button class="primary" onclick="showTab(\'reflection\')">Viết Phiếu ra về</button>'}
 ];
 function showPlayStage(i){
+  i=Math.max(0,Math.min(PLAY.length-1,i));
   const stage=PLAY[i];
-  $('playStages').innerHTML=PLAY.map((x,n)=>`<button type="button" aria-pressed="${n===i}" onclick="showPlayStage(${n})">${n+1}. ${esc(x.name)}</button>`).join('');
-  $('playContent').innerHTML=`<p class="eyebrow">${esc(stage.time)}</p>${stage.html}`;
+  $('playStages').innerHTML=PLAY.map((x,n)=>`<button type="button" aria-pressed="${n===i}" onclick="showPlayStage(${n})"><span class="stage-number" aria-hidden="true">${String(n+1).padStart(2,'0')}</span><span class="stage-text"><strong>${esc(x.name)}</strong><small>${esc(x.time)}</small></span></button>`).join('');
+  $('playContent').innerHTML=`<div class="stage-kicker"><span>CHẶNG ${String(i+1).padStart(2,'0')} / ${String(PLAY.length).padStart(2,'0')}</span><span class="time-pill">${esc(stage.time)}</span></div>${stage.html}<div class="stage-footer"><button class="secondary" ${i===0?'disabled':''} onclick="showPlayStage(${i-1})">← Chặng trước</button><span class="stage-count">Cùng hỏi · Cùng thử · Cùng đổi ý</span><button class="secondary" ${i===PLAY.length-1?'disabled':''} onclick="showPlayStage(${i+1})">Chặng tiếp →</button></div>`;
 }
 showPlayStage(0);
-$('criteriaGrid').innerHTML=WORKSHOP.criteria.map(([name,description])=>`<article class="criterion"><h3>${esc(name)}</h3><p>${esc(description)}</p></article>`).join('');
+$('criteriaGrid').innerHTML=WORKSHOP.criteria.map(([name,description],i)=>`<article class="criterion"><span class="criterion-number">0${i+1}</span><h3>${esc(name)}</h3><p>${esc(description)}</p></article>`).join('');
 $('speechFull').innerHTML=WORKSHOP.speech.map(x=>`<article class="speech-piece"><h2>${esc(x.title)}</h2><span class="small">${esc(x.time)}</span><p class="cue">${esc(x.cue)}</p><p>${esc(x.text)}</p></article>`).join('');
 function resetWorkshopScript(){
   if(!confirm('Thay bản đang xem bằng kịch bản thảo luận mới? Bản trên máy chủ chỉ đổi khi bạn bấm Lưu kịch bản.'))return;
@@ -149,3 +151,11 @@ function downloadText(filename,text){
 }
 function downloadReflection(){downloadText('AI-On-phieu-ra-ve.txt',WORKSHOP.title+'\n\n'+EXIT_FIELDS.map((id,i)=>['Một điều khiến tôi đổi ý','Một việc tôi sẽ thử, và khi nào','Chủ đề muốn trao đổi tiếp','Điều muốn hỏi thêm'][i]+':\n'+$(id).value).join('\n\n'));}
 function clearReflection(){if(!confirm('Xóa phiếu cá nhân trên thiết bị này?'))return;for(const id of EXIT_FIELDS)$(id).value='';try{localStorage.removeItem('aion_exit_v1');}catch{}$('exitStatus').textContent='Đã xóa phiếu trên thiết bị.';}
+
+function togglePresentation(){
+  const active=document.body.classList.toggle('presenting');
+  $('presentationBtn').textContent=active?'Thoát trình chiếu · Esc':'Trình chiếu ↗';
+  $('presentationBtn').setAttribute('aria-pressed',String(active));
+  if(active)showTab('guide');
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('presenting'))togglePresentation();});

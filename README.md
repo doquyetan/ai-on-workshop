@@ -21,7 +21,7 @@ python -m http.server 8766 --bind 127.0.0.1
 node --test tests/workshop.test.cjs
 ```
 
-Mở `http://127.0.0.1:8766/`. Muốn sinh viên truy cập, cần triển khai lên địa chỉ HTTPS dùng chung. Khi phát hành, đưa cả `index.html`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html` lên hosting, đồng thời deploy lại Edge Function. Không chỉ chép riêng file HTML.
+Mở `http://127.0.0.1:8766/`. Muốn sinh viên truy cập, cần triển khai lên địa chỉ HTTPS dùng chung. Khi phát hành, đưa cả `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html` lên hosting, đồng thời deploy lại Edge Function. Không chỉ chép riêng file HTML.
 
 Kịch bản máy chủ dùng khóa `discussion-v1`, tách với bản `default` cũ. Giao diện từ chối dùng kịch bản không có phiên bản đúng, nên vẫn hiển thị kịch bản mới nếu máy chủ chưa cập nhật. Chỉnh/lưu kịch bản mới lên máy chủ cần Edge Function mới và bảng `scripts` từ migration `005`. Bản nâng cấp không cần migration mới nếu đã chạy đủ `001`–`006`.
 
@@ -123,6 +123,7 @@ Mất mạng/API lỗi: dùng giấy, tự tạo phương án rồi tiếp tục
 ## Cấu trúc và giới hạn
 
 - `index.html`: màn hình và API.
+- `app.css`: thiết kế giao diện, bố cục responsive và chế độ trình chiếu.
 - `workshop-content.js`: tình huống, tiêu chí, kịch bản và lời dẫn dùng chung.
 - `workshop-ui.js`: luồng ba lượt, bản nháp, phiếu ra về.
 - `loi-dan.html`: bản đọc đầy đủ, có mục lục và nút In / Lưu PDF.
