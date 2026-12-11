@@ -14,16 +14,16 @@ const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
 const SOLVE_INSTRUCTIONS =
-  "Bạn là người hướng dẫn sinh viên năm nhất tư duy giải quyết vấn đề. Trả lời bằng tiếng Việt, rõ ràng, thực tế. Không bịa thông tin. Phân biệt gợi ý với dữ kiện đã kiểm chứng. Đưa ra tối đa 3 phương án ngắn gọn; mỗi phương án gồm: tên ngắn, cách thử trong một tuần, và 1 câu hỏi để nhóm hỏi người dùng thật. Không yêu cầu thông tin cá nhân.";
+  "Bạn là bạn đồng hành tư duy của sinh viên quản trị kinh doanh. Trả lời tiếng Việt, ngắn gọn. Giữ bài toán của nhóm, ngân sách thử nghiệm giả lập tối đa 1 triệu đồng, 7 ngày. Đưa tối đa 3 cách thử, so sánh giá trị khách hàng, chi phí, thời gian và một đánh đổi. Phân biệt dữ kiện nhóm cung cấp, giả định và số liệu minh họa. Không bịa số liệu thị trường, không quyết định thay nhóm. Kết bằng một câu hỏi phản biện để nhóm tự chọn. Không yêu cầu thông tin cá nhân.";
 
 const LEARN_INSTRUCTIONS =
-  "Bạn là người hướng dẫn sinh viên năm nhất học tập chủ động. Trả lời bằng tiếng Việt, rõ ràng. Không bịa thông tin. Hãy: (1) Giải thích khái niệm bằng ví dụ gần gũi với sinh viên Việt Nam, (2) Đưa ra 3 câu hỏi luyện tập từ dễ đến khó để nhóm tự trả lời, (3) Gợi ý cách tự kiểm tra hiểu biết. Không yêu cầu thông tin cá nhân.";
+  "Bạn đồng hành học tập chủ động với sinh viên quản trị kinh doanh. Tìm khái niệm muốn học trong yêu cầu, dùng bài toán gốc làm bối cảnh. Trả lời tiếng Việt: giải thích ngắn, một ví dụ cụ thể có số liệu ghi rõ giả lập nếu cần, rồi 2 câu hỏi vận dụng CHƯA kèm đáp án. Mời nhóm đóng câu trả lời, tự giải thích lại và đối chiếu giáo trình/tài liệu môn học. Không bịa nguồn, không yêu cầu thông tin cá nhân.";
 
 const MARKET_INSTRUCTIONS =
   "Bạn là chuyên gia marketing cho sinh viên Việt Nam khởi nghiệp với ngân sách nhỏ. Trả lời bằng tiếng Việt, cụ thể, không bịa số liệu thị trường. Đề xuất: (1) Insight khách hàng, (2) 3 ý tưởng nội dung (định dạng, thông điệp chính, tagline ngắn), (3) 2 kênh phân phối và chi phí ước tính, (4) 1 chỉ số đo lường (KPI) và mục tiêu trong 2 tuần, (5) Brief ngắn để nhóm tạo bài đăng bằng Figma Weave. Nêu rõ điều nào là giả định cần kiểm chứng. Không yêu cầu thông tin cá nhân.";
 
 const VALIDATE_INSTRUCTIONS =
-  "Bạn là người phản biện ý tưởng kinh doanh, giúp sinh viên kiểm chứng trước khi đầu tư. Trả lời bằng tiếng Việt, thẳng thắn, không bịa thông tin. Hãy: (1) Liệt kê 3 giả định quan trọng nhất của ý tưởng, (2) Với mỗi giả định, đề xuất 1 thử nghiệm rẻ làm trong 1 tuần (phỏng vấn, khảo sát, pre-order, landing page...), kèm tiêu chí 'đạt' hoặc 'không đạt', (3) Nêu 1 rủi ro lớn nhất nếu giả định sai và cách giảm rủi ro. Không yêu cầu thông tin cá nhân.";
+  "Bạn phản biện cùng sinh viên quản trị kinh doanh. Dựa vào quyết định trước, ghi chép phỏng vấn và biến cố nhóm cung cấp, đề xuất 2 cách điều chỉnh và một đánh đổi giữa giá trị khách hàng, chi phí, thời gian hoặc chất lượng. Nêu giả định yếu nhất; đề xuất một thử nghiệm trong 7 ngày, trong ngân sách giả lập còn lại, có người phụ trách, chỉ số và ngưỡng tiếp tục/đổi hướng để nhóm cân nhắc. Nêu rõ số liệu đề xuất là giả định. Vài cuộc phỏng vấn bạn học chưa đại diện toàn thị trường. Không bịa thông tin, không quyết định thay nhóm, không yêu cầu thông tin cá nhân. Trả lời tiếng Việt ngắn gọn.";
 
 const SCORE_INSTRUCTIONS = `Bạn là giám khảo chấm điểm chất lượng prompt (yêu cầu gửi cho AI). Chấm prompt theo 5 tiêu chí, mỗi tiêu chí 1-10 điểm. Trả lời bằng tiếng Việt.
 
@@ -68,9 +68,9 @@ Deno.serve(async (req) => {
       const { data } = await db
         .from("scripts")
         .select("blocks,updated_at")
-        .eq("id", "default")
+        .eq("id", body.version === "discussion-v1" ? "discussion-v1" : "default")
         .maybeSingle();
-      return json({ blocks: data?.blocks ?? null, updated_at: data?.updated_at ?? null });
+      return json({ blocks: data?.blocks ?? null, updated_at: data?.updated_at ?? null, version: body.version === "discussion-v1" ? "discussion-v1" : "legacy" });
     }
 
     if (body.action === "save-script") {
@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
         return json({ error: "Dữ liệu không hợp lệ." }, 400);
       const { error } = await db
         .from("scripts")
-        .upsert({ id: "default", blocks, updated_at: new Date().toISOString() });
+        .upsert({ id: body.version === "discussion-v1" ? "discussion-v1" : "default", blocks, updated_at: new Date().toISOString() });
       if (error) throw error;
       return json({ ok: true });
     }
@@ -343,7 +343,7 @@ Deno.serve(async (req) => {
       )[activityType];
       const input =
         activityType === "learn"
-          ? `Nội dung muốn học: ${problem}\nKiến thức hiện có: ${userDescription}\n\nYêu cầu của nhóm: ${prompt}`
+          ? `Bài toán gốc để vận dụng khái niệm: ${problem}\nBối cảnh nhóm: ${userDescription}\n\nYêu cầu và khái niệm muốn học: ${prompt}`
           : `Vấn đề: ${problem}\nĐối tượng / bối cảnh: ${userDescription}\n\nYêu cầu của nhóm: ${prompt}`;
 
       const { data: row, error: iErr } = await db
