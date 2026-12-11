@@ -55,15 +55,15 @@ function app(storage=new Map(),options={}){
   const change=(id,value)=>{fill(id,value);nodes.get(id).dispatchEvent(new Event('change'));};
   return{run,nodes,calls,items,storage,fill,change};
 }
-function start(a){a.change('wRoom','TEST01');a.run('wizNext()');}
+function start(a){a.change('wRoom','TEST01');a.run('wizNext()');a.fill('beforeThought','Nhóm đoán do giá, cần hỏi thêm.');}
 async function finish(a,answer='Nhóm chọn hỏi về bữa sáng vì dễ kể.'){
-  await a.run('wizSend()');a.fill('wChosen',answer);await a.run('wizSave()');
+  if(!a.nodes.get('beforeThought').value)a.fill('beforeThought','Nhóm chưa biết, cần tìm hiểu thêm.');await a.run('wizSend()');a.fill('wChosen',answer);await a.run('wizSave()');
 }
 test('beginner starts with shared scenario and prefilled question, not a blank form',async()=>{
- const a=app();start(a);assert.equal(a.run('W.step'),3);assert.match(a.nodes.get('wPrompt').value,/3 câu hỏi đơn giản/);
- assert.match(a.nodes.get('wProblem').value,/Câu lạc bộ/);assert.match(a.nodes.get('sharedScenario').textContent,/bữa sáng/);
+ const a=app();start(a);assert.equal(a.run('W.step'),3);assert.match(a.nodes.get('wPrompt').value,/3 nguyên nhân/);
+ assert.match(a.nodes.get('wProblem').value,/quán ăn/);assert.match(a.nodes.get('sharedScenario').textContent,/giảm giá/);
  await Promise.resolve();await Promise.resolve();assert.doesNotMatch(a.nodes.get('scriptBlocks').innerHTML,/Marketing cũ/);
- assert.equal(a.run('WORKSHOP.version'),'beginner-v1');assert.ok(!a.nodes.has('beforeAI'));assert.ok(!a.nodes.has('twist'));
+ assert.equal(a.run('WORKSHOP.version'),'journey-v1');assert.ok(!a.nodes.has('beforeAI'));assert.ok(!a.nodes.has('twist'));
 });
 test('all three rounds complete using samples and one short answer, no extra required fields',async()=>{
  const a=app();start(a);await finish(a);assert.equal(a.run('W.step'),5);
@@ -71,10 +71,17 @@ test('all three rounds complete using samples and one short answer, no extra req
  a.fill('roundNotes','Có bạn mang bánh từ nhà.');await finish(a,'Nhóm chọn hỏi thêm ba bạn vì muốn hiểu giờ nhận.');
  a.run('advanceRound()');assert.equal(a.run('W.activity'),'learn');a.run("useLearningPrompt('question')");await finish(a,'Chưa hiểu, muốn một ví dụ dễ hơn.');
  const asks=a.calls.filter(x=>x.action==='ask-ai');assert.deepEqual(asks.map(x=>x.activity_type),['solve','validate','learn']);
- assert.match(asks[1].prompt,/mang bánh từ nhà/);assert.match(asks[2].prompt,/một câu thật dễ/);
- assert.ok(asks.every(x=>x.problem===asks[0].problem&&x.prompt.length<=1800));
+ assert.match(asks[1].prompt,/mang bánh từ nhà/);assert.match(asks[2].prompt,/một câu vận dụng đơn giản/);
+ assert.equal(asks[0].problem,asks[1].problem);assert.match(asks[2].problem,/Nội dung muốn học/);assert.ok(asks.every(x=>x.prompt.length<=1800));
  assert.equal(a.calls.filter(x=>x.action==='save-evaluation').length,3);
  assert.equal(a.calls.filter(x=>x.action==='save-evaluation')[0].evaluation.verify,'');
+});
+test('thinking precedes AI and learning can use a subject outside the business scenario',async()=>{
+ const a=app();start(a);a.fill('beforeThought','');await a.run('wizSend()');assert.equal(a.items.length,0);
+ a.fill('beforeThought','Nhóm nghĩ do chờ lâu.');await finish(a);assert.equal(a.items[0].evaluation.assumptions,'Nhóm nghĩ do chờ lâu.');
+ a.run('advanceRound()');await finish(a);a.run('advanceRound()');a.fill('learnTopic','Phương pháp ghi nhớ từ vựng');a.run("useLearningPrompt('example')");a.fill('beforeThought','Chưa rõ cách ôn để nhớ lâu.');await finish(a,'Nhóm sẽ thử ôn cách quãng bằng ví dụ 5 từ mới.');
+ const last=a.calls.filter(x=>x.action==='ask-ai').at(-1);assert.match(last.problem,/ghi nhớ từ vựng/);assert.match(last.prompt,/ghi nhớ từ vựng/);assert.doesNotMatch(last.prompt,/Nhóm đã chọn ở lượt trước/);
+ a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');assert.match(a.nodes.get('submissions').innerHTML,/Làm chủ cách học/);assert.match(a.nodes.get('submissions').innerHTML,/Chưa rõ cách ôn/);
 });
 test('learning helpers only change prompt; no hidden AI call or extra charge',async()=>{
  const a=app();start(a);await finish(a);a.run('advanceRound()');await finish(a);a.run('advanceRound()');
@@ -98,14 +105,14 @@ test('reload restores answer and current round without spending another request'
 test('new beginner drafts isolate rooms and groups from each other and old program',()=>{
  const a=app();start(a);a.fill('wPrompt','Câu hỏi riêng về bữa sáng của nhóm một.');a.change('wTeam','2');assert.doesNotMatch(a.nodes.get('wPrompt').value,/riêng/);
  a.change('wTeam','1');assert.match(a.nodes.get('wPrompt').value,/riêng/);a.change('wRoom','OTHER1');assert.doesNotMatch(a.nodes.get('wPrompt').value,/riêng/);
- assert.ok([...a.storage.keys()].some(x=>x.startsWith('aion_beginner_v1_')));
+ assert.ok([...a.storage.keys()].some(x=>x.startsWith('aion_journey_v1_')));
 });
 test('API failure keeps sample and releases form so facilitator can help',async()=>{
  const a=app(new Map(),{failAsk:true});start(a);await a.run('wizSend()');assert.equal(a.run('!!W.busy'),false);
- assert.equal(a.nodes.get('wRoom').disabled,false);assert.match(a.nodes.get('wPrompt').value,/3 câu hỏi/);assert.match(a.nodes.get('studentMsg').textContent,/Mất kết nối/);
+ assert.equal(a.nodes.get('wRoom').disabled,false);assert.match(a.nodes.get('wPrompt').value,/3 nguyên nhân/);assert.match(a.nodes.get('studentMsg').textContent,/Mất kết nối/);
 });
 test('shared screen escapes answers and optional questions, private exit form stays local',async()=>{
  const a=app();start(a);await finish(a,'Nhóm chọn hỏi về ăn sáng.');a.fill('evVerify','<script>bad()</script>');await a.run('wizSave()');a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
- assert.match(a.nodes.get('submissions').innerHTML,/Nhóm chọn \/ hiểu được/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
+ assert.match(a.nodes.get('submissions').innerHTML,/Bật tư duy kinh doanh/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
  const before=a.calls.length;a.fill('exitChange','Tôi biết nhờ AI cho ví dụ.');assert.equal(a.calls.length,before);assert.match(app(a.storage).nodes.get('exitChange').value,/cho ví dụ/);
 });

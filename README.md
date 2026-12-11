@@ -1,29 +1,16 @@
 # AI On. Bật tư duy kinh doanh, làm chủ cách học
 
-Bản nhập môn dành cho sinh viên năm nhất lần đầu dùng AI. Dự kiến 150 phút, 30 sinh viên chia 5 nhóm. Một tình huống chung: câu lạc bộ tìm hiểu bữa sáng đặt trước cho người có tiết sớm.
+Kịch bản BẬT - NGHĨ - HỌC, 150 phút, dành cho sinh viên năm nhất. Hai kết quả: hiểu vấn đề và tự chọn có lý do; biết cách tự kiểm tra điều vừa học.
 
-## Cách tổ chức
+- BẬT: quán gần trường giảm giá nhưng ít người mua. Nhóm ghi nguyên nhân đang đoán rồi chọn câu hỏi để tìm hiểu người mua.
+- NGHĨ: ghi cách muốn làm trước AI, đọc gợi ý và tự chọn một việc vừa sức với lý do. Được giữ lựa chọn cũ.
+- HỌC: chọn nội dung môn học hoặc dùng mẫu, ghi chỗ chưa rõ, nhờ AI giải thích rồi đóng gợi ý và tự kể bằng ví dụ khác.
 
-Xem người điều phối làm mẫu bằng ví dụ tĩnh, làm cùng từng thao tác rồi mới tự thử. Nếu demo AI thật, dùng phòng thử riêng. Tạo phòng chính mới để đủ ba lượt mỗi nhóm.
+Mỗi lượt có một ô nghĩ trước (được bấm mẫu hoặc ghi chưa biết), một câu hỏi sẵn, một câu sau AI và câu hỏi thêm tùy chọn. Sân khấu nối ý trước/sau theo hai vế chủ đề. Không chấm điểm, không biến cố hay vốn bắt buộc. HỌC không bị giới hạn ở kinh doanh.
 
-1. Hỏi thử: câu hỏi đã điền sẵn, được giữ nguyên hoặc sửa một chi tiết.
-2. Chọn điều phù hợp: kể điều vừa nghe (tùy chọn), chọn một việc nhỏ và một lý do.
-3. Hiểu rồi nói lại: ba nút đổi cách giải thích trước khi gửi; chỉ gửi một lượt. Đọc xong tự kể lại hoặc ghi điều chưa hiểu.
+Dùng phòng chính mới, một thiết bị mỗi nhóm, 3 lượt AI cho cả nhóm. Demo bằng ví dụ tĩnh hoặc phòng thử riêng. Bản nháp theo mã phòng/nhóm, khóa `aion_journey_v1_`; kịch bản máy chủ `journey-v1`, tách phiên bản cũ. Không có migration mới.
 
-Mỗi lượt lưu hai ô: nhóm chọn/hiểu được gì (bắt buộc, một câu ngắn) và muốn hỏi thêm gì (không bắt buộc). Không yêu cầu dự án riêng, vốn, biến cố, điểm hòa vốn, phản biện khó hay xếp hạng.
-
-Sân chơi có 10 chặng; Sân khấu cho mỗi nhóm chia sẻ khoảng 1 phút. Ghi nhận sự tham gia. Phiếu ra về chỉ lưu trên thiết bị, không tự gửi lên phòng.
-
-## Lưu và triển khai
-
-Bản nháp mới dùng khóa riêng `aion_beginner_v1_` theo mã phòng và nhóm, không đồng bộ giữa thiết bị. Kịch bản máy chủ dùng `beginner-v1`, không bị kịch bản cũ ghi đè. Dùng cùng thiết bị suốt buổi. Chỉ bấm Lưu mới chia sẻ câu trả lời lên phòng.
-
-Khi phát hành, đưa `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html`, `AI-On-Nhap-mon-Nam-1.pdf` lên hosting và deploy lại Edge Function. Không cần migration mới nếu đã chạy đủ 001-006.
-
-```powershell
-node --test tests/workshop.test.cjs
-python -m http.server 8766 --bind 127.0.0.1
-```
+Phát hành: `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html`, `AI-On-Bat-Nghi-Hoc.pdf` và deploy Edge Function. Kiểm tra: `node --test tests/workshop.test.cjs`.
 
 ## Bước 1 – Tạo project trên Supabase
 
@@ -102,9 +89,3 @@ git push -u origin main
 Tạo QR code dẫn tới link GitHub Pages để sinh viên quét.
 
 ---
-
-## Lịch 150 phút
-
-0-10 bắt sóng; 10-25 làm mẫu; 25-35 vào nhóm; 35-55 lượt 1; 55-70 hỏi bạn bên cạnh; 70-80 nghỉ; 80-100 lượt 2; 100-120 lượt 3; 120-140 chia sẻ; 140-150 kết thúc.
-
-Mất mạng: dùng ví dụ tĩnh được ghi rõ giả lập và viết giấy. Ba lượt AI cho mỗi nhóm, không phải mỗi sinh viên. Không nhập thông tin cá nhân.

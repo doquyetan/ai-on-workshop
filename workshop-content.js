@@ -1,8 +1,8 @@
-/* Phiên bản nhập môn cho sinh viên năm nhất. */
+/* AI On: nghĩ trước, tự chọn, hiểu bằng lời mình. */
 const WORKSHOP = {
-  "version": "beginner-v1",
+  "version": "journey-v1",
   "title": "AI On. Bật tư duy kinh doanh, làm chủ cách học",
-  "premise": "Câu lạc bộ muốn tìm hiểu việc chuẩn bị bữa sáng đặt trước cho sinh viên có tiết sớm. Trước khi làm, cả phòng cùng tìm hiểu các bạn thường ăn sáng thế nào và điều gì khiến các bạn bất tiện.",
+  "premise": "Một quán ăn gần trường đã giảm giá nhưng vẫn ít sinh viên mua. Chưa biết nguyên nhân thực tế. Cả phòng cùng tìm hiểu: mình đang đoán điều gì và cần hỏi người mua điều gì trước khi chọn cách làm?",
   "roles": [
     "Một bạn thao tác",
     "Một bạn đọc",
@@ -11,175 +11,175 @@ const WORKSHOP = {
   ],
   "criteria": [
     [
-      "Dám hỏi",
-      "Gửi được một câu hỏi; được dùng mẫu."
+      "BẬT tư duy kinh doanh",
+      "Tách điều mình đoán khỏi điều cần tìm hiểu ở người mua."
     ],
     [
-      "Biết chọn",
-      "Chọn một gợi ý và nói một lý do đơn giản."
+      "NGHĨ để tự quyết định",
+      "Chọn một cách làm và nói rõ lý do, dù AI gợi ý khác."
     ],
     [
-      "Tự nói lại",
-      "Kể một điều vừa hiểu bằng lời mình; chưa hiểu thì hỏi tiếp."
+      "HỌC để hiểu thật",
+      "Tự giải thích lại một nội dung bằng ví dụ của mình."
     ]
   ],
   "stages": [
     {
       "id": "solve",
-      "name": "Lượt 1 · Hỏi thử",
+      "name": "BẬT · Nhìn ra vấn đề",
       "minute": "35-55 phút",
-      "task": "Đọc câu hỏi có sẵn. Bạn có thể sửa một chi tiết rồi gửi AI. Chọn một câu muốn hỏi bạn bên cạnh.",
-      "prompt": "Chúng tôi là sinh viên năm nhất. Câu lạc bộ muốn tìm hiểu việc chuẩn bị bữa sáng đặt trước cho các bạn có tiết sớm. Hãy gợi ý 3 câu hỏi đơn giản để hỏi các bạn về thói quen ăn sáng. Mỗi câu ngắn, dễ nói, không dùng thuật ngữ.",
-      "choice": "Nhóm chọn câu hỏi nào? Vì sao?",
-      "example": "Nhóm chọn hỏi “Sáng nay bạn ăn sáng thế nào?” vì bạn dễ kể chuyện thật."
+      "task": "Trước AI: chọn một nguyên nhân bạn đang đoán. Sau AI: nêu điều cần hỏi người mua để biết rõ hơn. Chưa cần tìm đáp án đúng.",
+      "prompt": "Tôi là sinh viên năm nhất. Một quán gần trường giảm giá nhưng vẫn ít sinh viên mua. Gợi ý 3 nguyên nhân có thể xảy ra, nói rõ chỉ là giả thuyết. Với mỗi nguyên nhân, cho 1 câu hỏi dễ hỏi người mua để tìm hiểu. Không kết luận nguyên nhân thật, không tư vấn kinh doanh dài.",
+      "choice": "Bây giờ nhóm muốn hỏi người mua điều gì? Vì sao?",
+      "example": "Ban đầu nhóm đoán do giá. Bây giờ muốn hỏi lần gần nhất bạn chọn quán khác là vì điều gì, vì giảm giá có thể chưa giải quyết đúng bất tiện."
     },
     {
       "id": "validate",
-      "name": "Lượt 2 · Chọn điều phù hợp",
+      "name": "NGHĨ · Tự chọn cách làm",
       "minute": "80-100 phút",
-      "task": "Kể một điều vừa nghe từ bạn bên cạnh, nếu có. Gửi câu hỏi mẫu rồi chọn một cách làm vừa sức.",
-      "prompt": "Dựa vào điều nhóm vừa nghe về bữa sáng, gợi ý 3 việc nhỏ mà sinh viên năm nhất có thể làm để tìm hiểu nhu cầu bữa sáng đặt trước. Chưa cần bán hàng, tính vốn hay lập kế hoạch. Mỗi việc một câu, giải thích ngắn vì sao hữu ích.",
-      "choice": "Nhóm muốn thử việc nào? Vì sao?",
-      "example": "Nhóm chọn hỏi thêm 3 bạn có tiết sớm vì nhóm vẫn chưa biết các bạn muốn nhận bữa sáng lúc nào."
+      "task": "Trước AI: nói nhóm muốn làm gì. Sau AI: chọn một cách vừa sức và một lý do. Được giữ lựa chọn ban đầu; không cần đồng ý với AI.",
+      "prompt": "Tôi là sinh viên năm nhất. Dựa trên câu hỏi và điều nhóm đã nghe về quán gần trường giảm giá nhưng ít người mua, gợi ý 3 việc nhỏ để hiểu người mua hơn trước khi sửa cách bán. Mỗi việc 1 câu và lý do ngắn. Chưa cần chi tiền, tính vốn hay lập kế hoạch. Mời nhóm tự chọn, không quyết định thay.",
+      "choice": "Nhóm chọn làm gì tiếp? Vì sao cách đó phù hợp?",
+      "example": "Nhóm chọn hỏi 3 bạn về lần gần nhất mua bữa trưa vì làm được ngay. Chưa chọn quảng cáo thêm vì chưa biết vì sao các bạn ít mua."
     },
     {
       "id": "learn",
-      "name": "Lượt 3 · Hiểu rồi nói lại",
+      "name": "HỌC · Hiểu bằng lời mình",
       "minute": "100-120 phút",
-      "task": "Chọn một cách nhờ AI giải thích. Đọc xong, thử nói lại một ý bằng lời mình. Chưa hiểu thì ghi điều muốn hỏi tiếp.",
-      "prompt": "Tôi là sinh viên năm nhất, lần đầu tìm hiểu kinh doanh. Giải thích “nhu cầu của khách hàng” bằng ví dụ bữa sáng đặt trước của câu lạc bộ. Dùng lời đơn giản, tối đa 3 ý ngắn. Kết thúc bằng một câu hỏi dễ để tôi thử trả lời; chưa kèm đáp án.",
-      "choice": "Nhóm hiểu được điều gì? Nói lại một câu bằng lời mình.",
-      "example": "Theo nhóm, muốn biết nhu cầu thì nên hỏi bạn đang gặp bất tiện gì, không chỉ đoán bạn sẽ thích món mình định bán."
+      "task": "Chọn một nội dung muốn hiểu, ghi cách hiểu hiện tại. Nhờ AI giải thích rồi đóng gợi ý, kể lại bằng một ví dụ của nhóm.",
+      "prompt": "Tôi là sinh viên năm nhất. Hãy giải thích [chủ đề] bằng lời dễ hiểu và một ví dụ gần sinh viên. Tối đa 3 ý ngắn. Cuối cùng đặt một câu hỏi vận dụng dễ, chưa kèm đáp án. Không chấm điểm.",
+      "choice": "Đóng gợi ý AI: nhóm giải thích nội dung này thế nào? Cho một ví dụ của mình.",
+      "example": "Nhóm hiểu nhu cầu là điều người mua cần giải quyết. Ví dụ bạn chọn quán gần vì cần kịp vào lớp, không chỉ vì giá rẻ. Nếu chưa hiểu, nhóm ghi chỗ muốn hỏi lại."
     }
   ],
   "blocks": [
     {
-      "title": "Chuẩn bị và cách hỗ trợ người mới",
+      "title": "Chuẩn bị và nguyên tắc dẫn",
       "time": "Trước chương trình",
       "color": "#626779",
-      "steps": "Một tình huống chung về bữa sáng đặt trước. Không yêu cầu bỏ tiền, tính hòa vốn hoặc xử lý biến cố.\nLàm mẫu bằng ví dụ tĩnh; nếu demo AI thật dùng phòng thử riêng. Tạo phòng chính mới để mỗi nhóm đủ 3 lượt.\nMỗi lượt chỉ lưu hai câu: nhóm chọn/hiểu gì và muốn hỏi thêm gì. Chấp nhận chưa biết, không ép đáp án.\nMất mạng: dùng ví dụ tĩnh được ghi rõ giả lập, trao đổi trên giấy. Nhóm bí: đọc câu mẫu rồi mời sửa một chi tiết."
+      "steps": "Giữ đúng chủ đề. Ba điểm đến: hiểu vấn đề, tự chọn có lý do, tự kiểm tra cách học.\nMỗi chặng: nghĩ cá nhân 60 giây, nói theo cặp/nhóm, một lượt AI, ghi ý sau. Không gửi AI thay cho bước nghĩ.\nDùng ví dụ giả lập để demo; AI trực tiếp dùng phòng thử riêng. Tạo phòng chính mới, 3 lượt mỗi nhóm.\nKhông tìm đáp án bí mật. Chấp nhận chưa biết, không đổi ý nếu có lý do. Nhóm im lặng: cho viết một từ rồi kể theo cặp.\nMạng lỗi: dùng ví dụ tĩnh ghi rõ giả lập và viết giấy. Không giả vờ đó là phản hồi AI thật."
     },
     {
-      "title": "Bắt sóng",
+      "title": "Mở chủ đề: AI bật điều gì?",
       "time": "0-10 phút",
       "color": "#5546d7",
-      "steps": "Sân chơi > Bắt sóng. 2 phút tự nghĩ, 3 phút nói theo cặp, mời 2-3 chia sẻ. Chưa cần mở Bàn nhóm.\nLời gợi ý: Chào các bạn. Chủ đề hôm nay là “AI On. Bật tư duy kinh doanh, làm chủ cách học”. Hôm nay mình làm quen từng bước. Các bạn chưa từng dùng AI vẫn có thể làm cùng."
+      "steps": "Sân chơi. Cho 60 giây nghĩ cá nhân, 2 phút trao đổi cặp, mời 2-3 ý. Chưa mở AI.\nCâu dẫn: Chào các bạn. Chủ đề hôm nay là “AI On. Bật tư duy kinh doanh, làm chủ cách học”. Cuối buổi, tôi muốn nghe hai điều từ chính các bạn: mình đã nhìn vấn đề khác đi thế nào, và đã làm gì để hiểu một nội dung rõ hơn."
     },
     {
-      "title": "Xem tôi làm mẫu",
+      "title": "Làm mẫu: từ đoán sang hỏi",
       "time": "10-25 phút",
       "color": "#5546d7",
-      "steps": "Chiếu chặng Làm mẫu, dùng ví dụ tĩnh trước để không mất lượt phòng chính. Nếu muốn demo AI trực tiếp, tạo phòng thử riêng rồi quay lại phòng chính.\nLời gợi ý: Cả phòng cùng một tình huống nhé: câu lạc bộ muốn tìm hiểu bữa sáng đặt trước cho sinh viên có tiết sớm. Chúng ta chưa cần bán gì, chỉ tìm hiểu các bạn đang ăn sáng thế nào."
+      "steps": "Chiếu ví dụ tĩnh được ghi rõ giả lập. Minh họa ba thao tác: ghi ý mình, xem mẫu hỏi AI, chọn câu muốn hỏi người mua. Nếu demo AI trực tiếp, dùng phòng thử riêng.\nCâu dẫn: Tôi đoán do giá nên định giảm thêm. Nhưng đó mới là suy nghĩ của tôi, chưa phải nguyên nhân đã biết. Tôi ghi “lúc đầu tôi đoán do giá”."
     },
     {
-      "title": "Vào bàn nhóm",
+      "title": "Vào nhóm và nhận tình huống",
       "time": "25-35 phút",
       "color": "#5546d7",
-      "steps": "Quản lý phòng > tạo phòng chính > chiếu QR. 5 nhóm, mỗi nhóm 6 người, một thiết bị gửi AI. Mở Bàn nhóm, nhập mã phòng và chọn nhóm; bấm Bắt đầu hỏi thử.\nLời gợi ý: Bây giờ chúng ta làm cùng. Mỗi nhóm dùng một điện thoại hoặc laptop để gửi. Một bạn thao tác, một bạn đọc, một bạn ghi, một bạn chia sẻ; những bạn còn lại cùng góp ý. Lát nữa mình đổi vai."
+      "steps": "Tạo phòng chính mới, chiếu QR. Một thiết bị mỗi nhóm. Nhập mã, chọn nhóm, bấm Vào thực hành. Mở phần chia việc nếu cần.\nCâu dẫn: Mỗi nhóm dùng một thiết bị để gửi AI. Một bạn thao tác, một bạn đọc, một bạn ghi, một bạn chia sẻ; các bạn còn lại góp ý. Lát nữa mình đổi người thao tác."
     },
     {
-      "title": "Lượt 1: hỏi thử",
+      "title": "BẬT: nhìn ra vấn đề",
       "time": "35-55 phút",
       "color": "#5546d7",
-      "steps": "Làm cùng từng thao tác trong Bàn nhóm. Câu hỏi đã có sẵn. Dành 5 phút hướng dẫn, 8 phút gửi và đọc, 7 phút viết hai câu và lưu.\nLời gợi ý: Các bạn nhìn câu hỏi đang có sẵn. Nhóm có thể giữ nguyên, hoặc sửa một chi tiết như “các bạn có tiết lúc 7 giờ”. Sau đó bấm “Gửi câu hỏi cho AI” một lần."
+      "steps": "3 phút nghĩ và chọn nguyên nhân ban đầu; 7 phút gửi một câu mẫu và đọc; 5 phút chọn câu hỏi; 5 phút lưu và chia sẻ. Nhắc phân biệt giả thuyết với thông tin thật.\nCâu dẫn: Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý: giá, món, chờ lâu, vị trí hoặc chưa đủ thông tin. Bấm lựa chọn có sẵn rồi sửa nếu muốn. Đó là suy nghĩ trước AI."
     },
     {
-      "title": "Hỏi bạn bên cạnh",
+      "title": "Nghe người mua: hỏi một bạn",
       "time": "55-70 phút",
       "color": "#5546d7",
-      "steps": "Mỗi người hỏi một bạn bằng câu nhóm chọn, sau đó đổi lượt. 6 phút hỏi và nghe, 5 phút kể lại cho nhóm, 4 phút chia sẻ. Không phỏng vấn vòng phức tạp.\nLời gợi ý: Bây giờ dùng câu vừa chọn để hỏi một bạn bên cạnh. Mỗi người đều có lượt hỏi và lượt trả lời. Người nghe cố gắng nghe hết câu chuyện, chưa cần giới thiệu ý tưởng bán hàng."
+      "steps": "Mỗi người hỏi một bạn bên cạnh bằng câu đã chọn, đổi lượt. Không cần ghép vòng. 6 phút hỏi, 5 phút nhóm kể lại, 4 phút chia sẻ. Ghi một câu nghe thật, không nhập tên.\nCâu dẫn: Hãy dùng câu nhóm chọn để hỏi một bạn bên cạnh về lần mua thật. Người trả lời chỉ kể trải nghiệm mình, không phải đóng vai để xác nhận ý tưởng của nhóm."
     },
     {
       "title": "Nghỉ và đổi vai",
       "time": "70-80 phút",
       "color": "#5546d7",
-      "steps": "Nghỉ 10 phút. Đổi người thao tác và người chia sẻ. Kiểm tra nhóm nào chưa lưu lượt 1; hỗ trợ thao tác, không ép viết dài.\nLời gợi ý: Chúng ta nghỉ mười phút nhé. Khi quay lại, bạn thao tác và bạn chia sẻ đổi vai với bạn khác. Mỗi bạn chỉ cần nhớ một điều vừa nghe, không phải thuộc câu trả lời AI."
+      "steps": "Nghỉ 10 phút. Đổi người thao tác và chia sẻ. Hỗ trợ nhóm chưa lưu BẬT, không yêu cầu viết dài.\nCâu dẫn: Mình nghỉ mười phút nhé. Khi quay lại, đổi người thao tác và người chia sẻ. Mỗi bạn giữ lại một điều vừa nghe khác với điều mình đoán."
     },
     {
-      "title": "Lượt 2: chọn điều phù hợp",
+      "title": "NGHĨ: tự chọn cách làm",
       "time": "80-100 phút",
       "color": "#5546d7",
-      "steps": "Bấm Sang lượt tiếp theo. Ô ghi điều vừa nghe là tùy chọn. Câu hỏi mẫu đã có sẵn; gửi một lượt, chọn một việc nhỏ và ghi một lý do.\nLời gợi ý: Ở lượt hai, nhóm có thể ghi một câu vừa nghe, chẳng hạn “Có bạn thường mang bánh từ nhà”. Nếu chưa ghi kịp thì để trống cũng được. Mình không phải chọn biến cố hay tính ngân sách."
+      "steps": "3 phút tự chọn việc trước AI, 7 phút dùng mẫu và đọc, 5 phút chọn có lý do, 5 phút lưu và trao đổi. Điều nghe được có thể nhập thêm, không bắt buộc.\nCâu dẫn: Nếu chưa hỏi AI, nhóm muốn làm gì tiếp? Ghi một ý ngắn, ví dụ hỏi thêm vài bạn hoặc quan sát giờ trưa. Có thể ghi chưa biết cần làm gì."
     },
     {
-      "title": "Lượt 3: hiểu rồi nói lại",
+      "title": "HỌC: hiểu bằng lời mình",
       "time": "100-120 phút",
       "color": "#5546d7",
-      "steps": "Bấm Sang lượt tiếp theo. Chọn một trong ba cách giải thích trước khi gửi: đơn giản hơn, cho ví dụ, hỏi một câu dễ. Ba nút chỉ đổi câu hỏi, không tự gửi và không cộng lượt.\nLời gợi ý: Lượt này mình dùng AI để học một điều nhỏ: “nhu cầu của khách hàng”. Nếu muốn dễ hơn, bấm “Giải thích đơn giản hơn”. Nếu thích tình huống cụ thể, chọn “Cho ví dụ”. Muốn tự thử, chọn “Hỏi tôi một câu dễ”. Chọn xong mới gửi một lần."
+      "steps": "3 phút chọn nội dung và ghi hiểu ban đầu; 5 phút đọc gợi ý; 4 phút đóng AI kể theo cặp; 4 phút ví dụ mới; 4 phút lưu. Không bắt buộc biết nội dung từ trước.\nCâu dẫn: Bây giờ chuyển sang vế “làm chủ cách học”. Chọn một nội dung các bạn đang học mà còn chưa rõ. Nếu chưa nghĩ ra, dùng mẫu “nhu cầu khách hàng”. Có thể chọn mục tiêu SMART, làm việc nhóm hoặc chủ đề môn học của mình."
     },
     {
-      "title": "Chia sẻ một phút",
+      "title": "Nhìn lại: nghĩ khác, học khác",
       "time": "120-140 phút",
       "color": "#5546d7",
-      "steps": "Sân khấu. Mỗi nhóm khoảng 1 phút theo mẫu, không chất vấn. Mời nhóm khác nói một điều thấy hữu ích hoặc một câu hỏi thân thiện. Ghi nhận bằng lời, không xếp hạng.\nLời gợi ý: Mỗi nhóm chia sẻ khoảng một phút: “Nhóm đã hỏi AI… Nhóm chọn… vì… Nhóm hiểu thêm…”. Không cần slide hoặc bài thuyết trình dài."
+      "steps": "Sân khấu hiển thị hai phần: tư duy kinh doanh và cách học. Mỗi nhóm 1 phút, nhóm nghe góp một câu thân thiện. Dành thời gian nối lại chủ đề, không chấm hạng.\nCâu dẫn: Mỗi nhóm có một phút theo ba câu: “Lúc đầu nhóm nghĩ... Sau khi hỏi và nghe, nhóm chọn... vì... Khi học, nhóm đã hiểu rõ hơn... bằng ví dụ...”."
     },
     {
-      "title": "Mang một việc nhỏ về",
+      "title": "AI On: mang cách nghĩ và cách học về",
       "time": "140-150 phút",
       "color": "#5546d7",
-      "steps": "Phiếu ra về: một điều hiểu thêm, một việc muốn thử, chủ đề tiếp. Lưu riêng trên thiết bị, chia sẻ tự nguyện. Tải tổng hợp rồi đóng phòng.\nLời gợi ý: Mỗi bạn ghi một điều hôm nay hiểu thêm và một việc muốn thử. Ví dụ: “Lần tới em sẽ nhờ AI cho ví dụ khi chưa hiểu một khái niệm”. Nếu đang dùng chung máy thì viết giấy hoặc dùng thiết bị riêng."
+      "steps": "Phiếu ra về: lúc đầu nghĩ gì, bây giờ hiểu gì, một cách hỏi sẽ dùng tiếp. Chia sẻ tự nguyện. Giơ tay chọn chủ đề tiếp, tải tổng hợp rồi đóng phòng.\nCâu dẫn: Trước khi kết thúc, mỗi bạn ghi một thay đổi trong cách nhìn vấn đề và một cách học sẽ thử lại. Ví dụ “Trước khi tìm giải pháp, em sẽ hỏi người gặp vấn đề” và “Khi chưa hiểu, em sẽ xin ví dụ rồi thử kể lại”."
     }
   ],
   "speech": [
     {
-      "title": "Bắt sóng",
+      "title": "Mở chủ đề: AI bật điều gì?",
       "time": "0-10 phút",
-      "cue": "Sân chơi > Bắt sóng. 2 phút tự nghĩ, 3 phút nói theo cặp, mời 2-3 chia sẻ. Chưa cần mở Bàn nhóm.",
-      "text": "Chào các bạn. Chủ đề hôm nay là “AI On. Bật tư duy kinh doanh, làm chủ cách học”. Hôm nay mình làm quen từng bước. Các bạn chưa từng dùng AI vẫn có thể làm cùng.\nBạn đã từng nhờ AI việc gì chưa? Nếu chưa, bạn muốn thử nhờ nó việc gì? Kể cho người bên cạnh một việc gần đây nhé.\n[Cho nói theo cặp, mời vài chia sẻ.]\nHôm nay mình chỉ cần làm được ba việc: gửi một câu hỏi, chọn một gợi ý có lý do và nói lại một điều vừa hiểu. Mình được dùng mẫu, được hỏi lại và được nói “em chưa biết”."
+      "cue": "Sân chơi. Cho 60 giây nghĩ cá nhân, 2 phút trao đổi cặp, mời 2-3 ý. Chưa mở AI.",
+      "text": "Chào các bạn. Chủ đề hôm nay là “AI On. Bật tư duy kinh doanh, làm chủ cách học”. Cuối buổi, tôi muốn nghe hai điều từ chính các bạn: mình đã nhìn vấn đề khác đi thế nào, và đã làm gì để hiểu một nội dung rõ hơn.\nMột quán gần trường giảm giá nhưng vẫn ít sinh viên mua. Nếu là bạn, bạn nghĩ vì sao? Mỗi người tự nghĩ một ý trong sáu mươi giây rồi kể cho người bên cạnh. Chưa cần AI.\n[Mời các ý: giá, món, chờ lâu, vị trí hoặc chưa đủ thông tin. Không công bố đáp án.]\nNhững ý này là điều mình đang đoán. Hôm nay mình sẽ thử tìm xem cần hỏi gì trước khi chọn giải pháp. AI giúp mở thêm góc nhìn; quyền chọn vẫn ở mình."
     },
     {
-      "title": "Xem tôi làm mẫu",
+      "title": "Làm mẫu: từ đoán sang hỏi",
       "time": "10-25 phút",
-      "cue": "Chiếu chặng Làm mẫu, dùng ví dụ tĩnh trước để không mất lượt phòng chính. Nếu muốn demo AI trực tiếp, tạo phòng thử riêng rồi quay lại phòng chính.",
-      "text": "Cả phòng cùng một tình huống nhé: câu lạc bộ muốn tìm hiểu bữa sáng đặt trước cho sinh viên có tiết sớm. Chúng ta chưa cần bán gì, chỉ tìm hiểu các bạn đang ăn sáng thế nào.\nTôi chưa biết viết câu hỏi cho AI nên dùng mẫu có sẵn: “Hãy gợi ý 3 câu hỏi đơn giản để hỏi các bạn về thói quen ăn sáng”. Tôi sửa “sinh viên” thành “các bạn có tiết sớm” để rõ hơn.\nVí dụ AI có thể gợi ý: “Sáng nay bạn ăn sáng thế nào?”, “Lúc mua bữa sáng có điều gì bất tiện?” và “Bạn thường có bao nhiêu thời gian trước tiết học?”. Đây là ví dụ soạn sẵn để mình nhìn cách làm; kết quả thật có thể khác.\nTôi chọn câu đầu vì ai cũng có thể kể. Tôi ghi: “Nhóm chọn hỏi sáng nay bạn ăn sáng thế nào vì dễ bắt đầu”. Tôi còn muốn hỏi xem bạn thường ăn ở đâu. Vậy là xong một lượt.\nBạn nào có thể nhắc lại tôi vừa làm những bước gì? Đúng rồi: đọc mẫu, sửa một chi tiết nếu muốn, gửi, đọc rồi chọn."
+      "cue": "Chiếu ví dụ tĩnh được ghi rõ giả lập. Minh họa ba thao tác: ghi ý mình, xem mẫu hỏi AI, chọn câu muốn hỏi người mua. Nếu demo AI trực tiếp, dùng phòng thử riêng.",
+      "text": "Tôi đoán do giá nên định giảm thêm. Nhưng đó mới là suy nghĩ của tôi, chưa phải nguyên nhân đã biết. Tôi ghi “lúc đầu tôi đoán do giá”.\nTôi dùng câu hỏi có sẵn để nhờ AI mở thêm góc nhìn. Ví dụ giả lập: AI nhắc có thể món chưa phù hợp hoặc giờ trưa chờ lâu. Tôi chưa biết có đúng không, nên chọn hỏi “Lần gần nhất bạn chọn quán khác là vì điều gì?”.\nTôi ghi “bây giờ muốn hỏi về lần mua thật vì giảm giá có thể chưa giải quyết đúng bất tiện”. Như vậy điều thay đổi nằm ở cách tôi hiểu vấn đề, không phải tôi có câu trả lời dài hơn.\nTrong app, mỗi lượt chỉ cần ghi một ý của mình, gửi câu mẫu, rồi ghi một câu sau khi đọc. Các bạn được nói chưa biết và được giữ lựa chọn ban đầu nếu có lý do."
     },
     {
-      "title": "Vào bàn nhóm",
+      "title": "Vào nhóm và nhận tình huống",
       "time": "25-35 phút",
-      "cue": "Quản lý phòng > tạo phòng chính > chiếu QR. 5 nhóm, mỗi nhóm 6 người, một thiết bị gửi AI. Mở Bàn nhóm, nhập mã phòng và chọn nhóm; bấm Bắt đầu hỏi thử.",
-      "text": "Bây giờ chúng ta làm cùng. Mỗi nhóm dùng một điện thoại hoặc laptop để gửi. Một bạn thao tác, một bạn đọc, một bạn ghi, một bạn chia sẻ; những bạn còn lại cùng góp ý. Lát nữa mình đổi vai.\nCác bạn quét QR, chọn đúng số nhóm rồi bấm “Bắt đầu hỏi thử”. Tình huống và câu hỏi đã được điền sẵn. Chưa cần tự nghĩ đề bài hoặc học công thức prompt.\nBạn nào chưa vào được giơ tay, mình đi cùng từng bước. Nhóm xong sớm giúp bạn thao tác; chưa cần bấm gửi nhiều lần. Mỗi nhóm có ba lượt, một lượt cho mỗi hoạt động."
+      "cue": "Tạo phòng chính mới, chiếu QR. Một thiết bị mỗi nhóm. Nhập mã, chọn nhóm, bấm Vào thực hành. Mở phần chia việc nếu cần.",
+      "text": "Mỗi nhóm dùng một thiết bị để gửi AI. Một bạn thao tác, một bạn đọc, một bạn ghi, một bạn chia sẻ; các bạn còn lại góp ý. Lát nữa mình đổi người thao tác.\nTình huống đã có sẵn, không phải tự nghĩ dự án. Các bạn quét QR, chọn nhóm rồi vào chặng BẬT. Chưa cần bấm gửi: mỗi người nói ý mình trước, nhóm mới chọn một ý ghi vào ô đầu.\nBạn chưa biết thì ghi “chưa đủ thông tin”. Không có điểm thi ở đây; tôi muốn nghe lý do của nhóm và điều nhóm cần tìm hiểu."
     },
     {
-      "title": "Lượt 1: hỏi thử",
+      "title": "BẬT: nhìn ra vấn đề",
       "time": "35-55 phút",
-      "cue": "Làm cùng từng thao tác trong Bàn nhóm. Câu hỏi đã có sẵn. Dành 5 phút hướng dẫn, 8 phút gửi và đọc, 7 phút viết hai câu và lưu.",
-      "text": "Các bạn nhìn câu hỏi đang có sẵn. Nhóm có thể giữ nguyên, hoặc sửa một chi tiết như “các bạn có tiết lúc 7 giờ”. Sau đó bấm “Gửi câu hỏi cho AI” một lần.\nTrong lúc chờ, mỗi bạn nghĩ mình hay ăn sáng ở đâu. Có kết quả rồi thì một bạn đọc cho nhóm. Nhóm chọn một câu muốn dùng để hỏi bạn bên cạnh; chỉ cần nói vì sao trong một câu.\nVí dụ: “Nhóm chọn hỏi sáng nay bạn ăn sáng thế nào vì bạn dễ kể”. Ở ô thứ hai, ghi điều muốn hỏi thêm. “Chưa biết, muốn nghe thêm ví dụ” cũng được.\nBấm “Lưu câu trả lời của nhóm”. Các bạn vừa dùng AI để có điểm bắt đầu. Mình vẫn cần nghe câu trả lời thật của người khác."
+      "cue": "3 phút nghĩ và chọn nguyên nhân ban đầu; 7 phút gửi một câu mẫu và đọc; 5 phút chọn câu hỏi; 5 phút lưu và chia sẻ. Nhắc phân biệt giả thuyết với thông tin thật.",
+      "text": "Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý: giá, món, chờ lâu, vị trí hoặc chưa đủ thông tin. Bấm lựa chọn có sẵn rồi sửa nếu muốn. Đó là suy nghĩ trước AI.\nBây giờ đọc câu mẫu và gửi một lần. AI đưa ra khả năng nào khác? Khả năng đó cần hỏi ai, hỏi điều gì mới rõ hơn?\nNhóm chọn một câu muốn hỏi người mua và ghi lý do. Ví dụ: “Hỏi lần gần nhất bạn chọn quán khác vì muốn nghe nguyên nhân từ trải nghiệm thật”. Không cần chọn nguyên nhân đúng ngay.\nNếu AI khẳng định chắc nguyên nhân mà chưa có thông tin, mình đánh dấu chưa chắc. Câu hỏi tiếp theo là cách mình kiểm tra điều đó.\nKhi bắt đầu từ điều người mua đang gặp, thay vì vội bán thêm hoặc giảm giá, mình đang bật tư duy kinh doanh. Bấm Lưu để giữ ý lúc đầu và câu nhóm vừa chọn."
     },
     {
-      "title": "Hỏi bạn bên cạnh",
+      "title": "Nghe người mua: hỏi một bạn",
       "time": "55-70 phút",
-      "cue": "Mỗi người hỏi một bạn bằng câu nhóm chọn, sau đó đổi lượt. 6 phút hỏi và nghe, 5 phút kể lại cho nhóm, 4 phút chia sẻ. Không phỏng vấn vòng phức tạp.",
-      "text": "Bây giờ dùng câu vừa chọn để hỏi một bạn bên cạnh. Mỗi người đều có lượt hỏi và lượt trả lời. Người nghe cố gắng nghe hết câu chuyện, chưa cần giới thiệu ý tưởng bán hàng.\nVí dụ bạn nói: “Mình hay ăn ở nhà, hôm có tiết sớm thì mang bánh theo”. Mình có thể hỏi thêm: “Cách đó có điều gì bất tiện không?”. Không nhất thiết bạn nào cũng cần một dịch vụ mới.\nVề nhóm, mỗi người kể lại một điều vừa nghe, không ghi tên hay thông tin riêng tư. Nhóm chọn một điều đáng nhớ, ví dụ “Có bạn thường mang bữa sáng từ nhà”. Lát nữa mình có thể nhập câu đó ở lượt hai.\nKhi mình hỏi người dùng đang sống và làm việc thế nào, đó là một bước tìm hiểu khách hàng. Mình vừa làm được bước đầu rồi."
+      "cue": "Mỗi người hỏi một bạn bên cạnh bằng câu đã chọn, đổi lượt. Không cần ghép vòng. 6 phút hỏi, 5 phút nhóm kể lại, 4 phút chia sẻ. Ghi một câu nghe thật, không nhập tên.",
+      "text": "Hãy dùng câu nhóm chọn để hỏi một bạn bên cạnh về lần mua thật. Người trả lời chỉ kể trải nghiệm mình, không phải đóng vai để xác nhận ý tưởng của nhóm.\nVí dụ giả lập: bạn nói “Mình chọn quán khác vì giờ trưa bên này chờ lâu”. Điều mình nghe được là trải nghiệm của một người, chưa phải kết luận cho mọi sinh viên.\nVề nhóm, ghi một điều vừa nghe, tách khỏi ý mình suy ra. Nếu câu trả lời không giống dự đoán ban đầu thì đó là điều đáng chú ý, không phải nhóm làm sai.\nTôi sẽ hỏi: thông tin nào khiến nhóm muốn nghĩ lại? Nếu vẫn giữ ý cũ, nhóm cần nghe thêm gì?"
     },
     {
       "title": "Nghỉ và đổi vai",
       "time": "70-80 phút",
-      "cue": "Nghỉ 10 phút. Đổi người thao tác và người chia sẻ. Kiểm tra nhóm nào chưa lưu lượt 1; hỗ trợ thao tác, không ép viết dài.",
-      "text": "Chúng ta nghỉ mười phút nhé. Khi quay lại, bạn thao tác và bạn chia sẻ đổi vai với bạn khác. Mỗi bạn chỉ cần nhớ một điều vừa nghe, không phải thuộc câu trả lời AI."
+      "cue": "Nghỉ 10 phút. Đổi người thao tác và chia sẻ. Hỗ trợ nhóm chưa lưu BẬT, không yêu cầu viết dài.",
+      "text": "Mình nghỉ mười phút nhé. Khi quay lại, đổi người thao tác và người chia sẻ. Mỗi bạn giữ lại một điều vừa nghe khác với điều mình đoán."
     },
     {
-      "title": "Lượt 2: chọn điều phù hợp",
+      "title": "NGHĨ: tự chọn cách làm",
       "time": "80-100 phút",
-      "cue": "Bấm Sang lượt tiếp theo. Ô ghi điều vừa nghe là tùy chọn. Câu hỏi mẫu đã có sẵn; gửi một lượt, chọn một việc nhỏ và ghi một lý do.",
-      "text": "Ở lượt hai, nhóm có thể ghi một câu vừa nghe, chẳng hạn “Có bạn thường mang bánh từ nhà”. Nếu chưa ghi kịp thì để trống cũng được. Mình không phải chọn biến cố hay tính ngân sách.\nCâu hỏi mẫu nhờ AI gợi ý ba việc nhỏ để tìm hiểu thêm. Ví dụ AI có thể đề xuất hỏi thêm vài bạn, ghi giờ các bạn muốn nhận bữa sáng hoặc xem cách các bạn đang mua.\nNhóm chọn một việc vừa sức. “Nhóm chọn hỏi thêm ba bạn có tiết sớm vì muốn biết giờ nhận phù hợp” là một câu trả lời đủ rõ. Nếu gợi ý chưa phù hợp, có thể ghi “Nhóm chưa chọn được, muốn một ví dụ dễ hơn”.\nĐiền điều muốn hỏi thêm rồi bấm lưu. Khi chọn việc nhóm làm được, mình đang cân nhắc nguồn lực: thời gian, số người và khả năng của mình. Chưa cần dùng thuật ngữ để làm được việc đó."
+      "cue": "3 phút tự chọn việc trước AI, 7 phút dùng mẫu và đọc, 5 phút chọn có lý do, 5 phút lưu và trao đổi. Điều nghe được có thể nhập thêm, không bắt buộc.",
+      "text": "Nếu chưa hỏi AI, nhóm muốn làm gì tiếp? Ghi một ý ngắn, ví dụ hỏi thêm vài bạn hoặc quan sát giờ trưa. Có thể ghi chưa biết cần làm gì.\nNhập một điều vừa nghe nếu muốn rồi gửi câu mẫu. Trong những gợi ý AI đưa, cách nào nhóm làm được và giúp hiểu thêm điều quan trọng?\nVí dụ nhóm chọn hỏi ba bạn về lần mua bữa trưa gần nhất vì dễ làm. Nhóm chưa chọn quảng cáo thêm vì còn chưa rõ nguyên nhân. Đây là ví dụ, không phải đáp án bắt buộc.\nĐược giữ lựa chọn cũ, đổi lựa chọn hoặc chưa chọn được. Điều tôi muốn nghe là vì sao. Nhóm nào chọn khác AI có thể chia sẻ lý do không?\nKhi cân nhắc thời gian, người thực hiện và điều muốn tìm hiểu, các bạn đang tự quyết định. AI có thể đưa phương án; trách nhiệm chọn vẫn ở mình."
     },
     {
-      "title": "Lượt 3: hiểu rồi nói lại",
+      "title": "HỌC: hiểu bằng lời mình",
       "time": "100-120 phút",
-      "cue": "Bấm Sang lượt tiếp theo. Chọn một trong ba cách giải thích trước khi gửi: đơn giản hơn, cho ví dụ, hỏi một câu dễ. Ba nút chỉ đổi câu hỏi, không tự gửi và không cộng lượt.",
-      "text": "Lượt này mình dùng AI để học một điều nhỏ: “nhu cầu của khách hàng”. Nếu muốn dễ hơn, bấm “Giải thích đơn giản hơn”. Nếu thích tình huống cụ thể, chọn “Cho ví dụ”. Muốn tự thử, chọn “Hỏi tôi một câu dễ”. Chọn xong mới gửi một lần.\nVí dụ: một bạn cần kịp vào lớp và không bị đói; bánh mì chỉ là một cách đáp ứng điều đó. AI đang giúp mình nhìn rõ điều người dùng cần. Ví dụ này không khẳng định mọi sinh viên đều cần giống nhau.\nSau khi đọc, thử đóng phần gợi ý và kể cho bạn bên cạnh một câu bằng lời mình. Nếu chưa nói lại được, ghi chỗ mình chưa hiểu. Nhóm không phải tính hòa vốn hoặc trả lời câu khó.\nGhi một điều hiểu được vào ô đầu, điều muốn hỏi tiếp vào ô sau rồi lưu. Đọc thấy quen và tự giải thích được có thể khác nhau; mình vừa thử kiểm tra cách học của mình."
+      "cue": "3 phút chọn nội dung và ghi hiểu ban đầu; 5 phút đọc gợi ý; 4 phút đóng AI kể theo cặp; 4 phút ví dụ mới; 4 phút lưu. Không bắt buộc biết nội dung từ trước.",
+      "text": "Bây giờ chuyển sang vế “làm chủ cách học”. Chọn một nội dung các bạn đang học mà còn chưa rõ. Nếu chưa nghĩ ra, dùng mẫu “nhu cầu khách hàng”. Có thể chọn mục tiêu SMART, làm việc nhóm hoặc chủ đề môn học của mình.\nTrước khi gửi, viết một câu: hiện nhóm hiểu gì, hoặc đang mắc ở đâu? “Em chưa phân biệt được...” là một điểm bắt đầu tốt.\nChọn cách nhờ AI giải thích: dễ hiểu hơn, cho ví dụ hoặc hỏi một câu vận dụng. Câu hỏi đã có sẵn; chọn xong gửi một lần.\nĐọc xong, đóng phần gợi ý. Mỗi người kể lại một ý cho người bên cạnh rồi nghĩ ví dụ khác ví dụ AI. Nếu chưa kể được, ghi chỗ mình còn chưa hiểu, không cần chép một câu cho đủ.\nVí dụ với nhu cầu khách hàng: “Bạn chọn quán gần để kịp vào lớp; món ăn là một cách đáp ứng nhu cầu đó”. Với nội dung môn học khác, các bạn đối chiếu thêm tài liệu môn học.\nLàm chủ cách học là biết mình cần hiểu gì, chọn cách hỏi và tự kiểm tra bằng cách dùng lại kiến thức. Bây giờ ghi một điều hiểu rõ hơn hoặc điều cần học tiếp."
     },
     {
-      "title": "Chia sẻ một phút",
+      "title": "Nhìn lại: nghĩ khác, học khác",
       "time": "120-140 phút",
-      "cue": "Sân khấu. Mỗi nhóm khoảng 1 phút theo mẫu, không chất vấn. Mời nhóm khác nói một điều thấy hữu ích hoặc một câu hỏi thân thiện. Ghi nhận bằng lời, không xếp hạng.",
-      "text": "Mỗi nhóm chia sẻ khoảng một phút: “Nhóm đã hỏi AI… Nhóm chọn… vì… Nhóm hiểu thêm…”. Không cần slide hoặc bài thuyết trình dài.\nVí dụ: “Nhóm nhờ AI gợi ý câu hỏi về ăn sáng. Nhóm chọn hỏi các bạn thường ăn sáng thế nào vì dễ kể. Sau khi nghe, nhóm biết có bạn mang đồ từ nhà nên muốn hỏi thêm trước khi nghĩ cách bán. Nhóm học rằng nên tìm hiểu điều người dùng cần”.\nNhóm nghe có thể nói một điều thấy hữu ích, hoặc hỏi “Bạn có thể kể ví dụ không?”. Mình không thi ai viết prompt hay nhất và không có bảng đúng sai.\nTôi ghi nhận những nhóm đã cùng tham gia, biết sửa câu hỏi cho rõ hoặc giải thích bằng lời mình. Nếu có quà, mình dùng để khuyến khích sự tham gia, không xếp hạng năng lực."
+      "cue": "Sân khấu hiển thị hai phần: tư duy kinh doanh và cách học. Mỗi nhóm 1 phút, nhóm nghe góp một câu thân thiện. Dành thời gian nối lại chủ đề, không chấm hạng.",
+      "text": "Mỗi nhóm có một phút theo ba câu: “Lúc đầu nhóm nghĩ... Sau khi hỏi và nghe, nhóm chọn... vì... Khi học, nhóm đã hiểu rõ hơn... bằng ví dụ...”.\nVí dụ giả lập: “Lúc đầu nhóm nghĩ quán cần giảm giá thêm. Bây giờ nhóm muốn hỏi trải nghiệm chờ món vì chưa biết giá có phải nguyên nhân. Nhóm chọn hỏi ba bạn trước khi nghĩ quảng cáo. Khi học, nhóm tự giải thích nhu cầu khách hàng bằng việc bạn cần kịp vào lớp”.\nNhóm nghe có thể hỏi “Vì sao bạn chọn?” hoặc “Bạn kể ví dụ khác được không?”. Mình không tìm nhóm giỏi nhất; mình nhìn xem cách nghĩ và cách học đã thay đổi thế nào.\nTôi ghi nhận nhóm tự đặt câu hỏi, giữ quan điểm có lý do hoặc nhận ra điều chưa hiểu. Đó là những dấu hiệu mình đang cầm lái khi dùng AI."
     },
     {
-      "title": "Mang một việc nhỏ về",
+      "title": "AI On: mang cách nghĩ và cách học về",
       "time": "140-150 phút",
-      "cue": "Phiếu ra về: một điều hiểu thêm, một việc muốn thử, chủ đề tiếp. Lưu riêng trên thiết bị, chia sẻ tự nguyện. Tải tổng hợp rồi đóng phòng.",
-      "text": "Mỗi bạn ghi một điều hôm nay hiểu thêm và một việc muốn thử. Ví dụ: “Lần tới em sẽ nhờ AI cho ví dụ khi chưa hiểu một khái niệm”. Nếu đang dùng chung máy thì viết giấy hoặc dùng thiết bị riêng.\nCác bạn muốn buổi sau cùng làm nội dung marketing, tìm hiểu ý tưởng kinh doanh hay dùng AI để học và làm việc nhóm? Mình giơ tay chọn nhé.\nHôm nay các bạn đã gửi một câu hỏi, chọn một gợi ý và nói lại một điều vừa hiểu. Đó là điểm bắt đầu của việc làm chủ công cụ. Lần tới mình có thể thử thêm từng chút.\nCảm ơn các bạn đã cùng tham gia. Với chủ đề “AI On. Bật tư duy kinh doanh, làm chủ cách học”, tôi mong các bạn nhớ: hỏi cho rõ, chọn điều phù hợp và kể lại bằng lời mình."
+      "cue": "Phiếu ra về: lúc đầu nghĩ gì, bây giờ hiểu gì, một cách hỏi sẽ dùng tiếp. Chia sẻ tự nguyện. Giơ tay chọn chủ đề tiếp, tải tổng hợp rồi đóng phòng.",
+      "text": "Trước khi kết thúc, mỗi bạn ghi một thay đổi trong cách nhìn vấn đề và một cách học sẽ thử lại. Ví dụ “Trước khi tìm giải pháp, em sẽ hỏi người gặp vấn đề” và “Khi chưa hiểu, em sẽ xin ví dụ rồi thử kể lại”.\nBạn nào thấy chưa thay đổi cũng có thể ghi câu mình còn đang nghĩ. Mục tiêu là biết mình đang ở đâu, không phải viết một câu tổng kết hay.\nVới chủ đề “AI On. Bật tư duy kinh doanh, làm chủ cách học”, hôm nay mình đã thử: hiểu vấn đề trước, tự chọn có lý do và tự giải thích điều vừa học. AI mở thêm góc nhìn, còn mình vẫn là người nghĩ và học.\nCảm ơn các bạn đã cùng trao đổi. Nếu có buổi tiếp, các bạn muốn tìm hiểu marketing, kiểm chứng ý tưởng hay dùng AI để học và làm việc nhóm? Mình giơ tay chọn để nội dung sau đi từ nhu cầu thật của các bạn."
     }
   ]
 };
