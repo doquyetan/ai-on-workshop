@@ -38,6 +38,8 @@ function app(storage=new Map(),options={}){
       if(options.failList&&body.action==='list-submissions')throw Error('Lỗi làm mới thử nghiệm');
       if(options.failAsk&&body.action==='ask-ai')throw Error('Mất kết nối thử nghiệm');
       let data={ok:true};
+      if(body.action==='get-workshop-state')data=options.timedState||{timed_mode:false,server_now:new Date().toISOString()};
+      if(body.action==='submit-round')data={submission_id:'timed-sub',partial:body.partial};
       if(body.action==='load-script')data={blocks:[{title:'Marketing cũ',steps:'cũ',color:'#fff',time:''}]};
       if(body.action==='ask-ai'){
         const item={id:'submission-'+items.length,team_no:body.team,activity_type:body.activity_type,problem:body.problem,prompt:body.prompt,answer:'Gợi ý thử nghiệm',created_at:new Date(Date.now()+items.length*1000).toISOString()};items.push(item);
@@ -55,6 +57,7 @@ function app(storage=new Map(),options={}){
   run(fs.readFileSync(path.join(root,'assessment-ui.js'),'utf8'));
   for(const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g))run(script[1]);
   run(fs.readFileSync(path.join(root,'workshop-ui.js'),'utf8'));
+  run(fs.readFileSync(path.join(root,'timed-rounds.js'),'utf8'));
   const fill=(id,value)=>{nodes.get(id).value=value;nodes.get(id).dispatchEvent(new Event('input'));};
   const change=(id,value)=>{fill(id,value);nodes.get(id).dispatchEvent(new Event('change'));};
   return{run,nodes,calls,items,storage,fill,change};
@@ -159,4 +162,15 @@ test('server feedback renders pending and missing stages without inventing resul
  await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentStatus').textContent,/đang cập nhật/);assert.match(a.nodes.get('assessmentTable').innerHTML,/1\/3 chặng/);
  options.summaryRows[0]={team_no:1,source_count:1,status:'ready',summary:{bat:{status:'clear',comment:'Đã hỏi trải nghiệm.',evidence:[{quote:'<script>bad()</script>'}],question:'Vì sao?'},nghi:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''},hoc:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''}}};
  await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentTable').innerHTML,/Chưa đủ dữ liệu/);assert.match(a.nodes.get('assessmentTable').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('assessmentTable').innerHTML,/<script>bad/);
+});
+
+function timedFixture(){return {timed_mode:true,status:'open',active_activity:'solve',server_now:new Date().toISOString(),rounds:[{activity:'solve',status:'open',ends_at:new Date(Date.now()+600000).toISOString()}],receipts:[]};}
+test('timed room waits for host and does not spend AI before a round opens',async()=>{
+ const state=timedFixture();state.active_activity=null;state.rounds=[];const a=app(new Map(),{timedState:state});start(a);await a.run('syncTimedRound()');await new Promise(setImmediate);await a.run('wizSend()');assert.equal(a.items.length,0);assert.match(a.nodes.get('roundClock').textContent,/Chờ/);
+});
+test('timed final submission uses a receipt, stays on practice and waits for host',async()=>{
+ const a=app(new Map(),{timedState:timedFixture()});start(a);await new Promise(setImmediate);await a.run('syncTimedRound()');await finish(a);assert.equal(a.calls.filter(x=>x.action==='submit-round').length,1);assert.equal(a.calls.filter(x=>x.action==='save-evaluation').length,0);a.run('advanceRound()');assert.equal(a.run('W.activity'),'solve');assert.equal(a.run('W.evaluated'),true);
+});
+test('deadline submits existing thoughts once and explicitly marks unfinished work',async()=>{
+ const a=app(new Map(),{timedState:timedFixture()});start(a);await new Promise(setImmediate);await a.run('syncTimedRound()');a.run("timedState.rounds[0].ends_at=new Date(Date.now()-1000).toISOString();paintTimedRound();paintTimedRound()");await new Promise(setImmediate);const saves=a.calls.filter(x=>x.action==='submit-round');assert.equal(saves.length,1);assert.equal(saves[0].partial,true);assert.match(saves[0].before,/giá/);assert.equal(a.nodes.get('btnSend').disabled,true);
 });

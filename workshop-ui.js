@@ -44,7 +44,7 @@ function advanceRound(){
 function renderRound(){
   const stage=WORKSHOP.stages.find(x=>x.id===W.activity),names=['BẬT · Nhìn vấn đề','NGHĨ · Tự lựa chọn','HỌC · Tự giải thích'];
   $('roundTabs').innerHTML=WORKSHOP.stages.map((x,i)=>`<button type="button" aria-label="${esc(x.name)}" aria-pressed="${x.id===W.activity}" ${i>0&&!workshopDraft.rounds[WORKSHOP.stages[i-1].id]?.evaluated?'disabled':''} onclick="chooseRound('${x.id}')"><span class="stage-number" aria-hidden="true">${workshopDraft.rounds[x.id]?.evaluated?'✓':i+1}</span><span class="stage-text"><strong>${names[i]}</strong><small>${workshopDraft.rounds[x.id]?.evaluated?'Đã xong':'Có mẫu để làm cùng'}</small></span></button>`).join('');
-  $('roundBrief').innerHTML=`<h2>${esc(stage.name)}</h2><p>${esc(stage.task)}</p>`;
+  $('roundBrief').innerHTML=`${W.activity!=='learn'?'<p class="scenario-inline"><strong>Tình huống chung:</strong> '+esc(WORKSHOP.premise)+'</p>':''}<h2>${esc(stage.name)}</h2><p>${esc(stage.task)}</p>`;
   $('sharedScenario').textContent=WORKSHOP.premise;$('groupRoles').textContent=WORKSHOP.roles.join('. ')+'.';
   $('notesField').classList.toggle('hidden',W.activity!=='validate');
   $('learningOptions').classList.toggle('hidden',W.activity!=='learn');$('learningHint').classList.toggle('hidden',W.activity!=='learn');
@@ -145,6 +145,6 @@ function togglePresentation(){
   const active=document.body.classList.toggle('presenting');
   $('presentationBtn').textContent=active?'Thoát trình chiếu · Esc':'Trình chiếu ↗';
   $('presentationBtn').setAttribute('aria-pressed',String(active));
-  if(active)showTab('guide');
+  if(active){$('introJourney').open=true;showTab('guide');}
 }
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('presenting'))togglePresentation();});

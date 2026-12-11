@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       if (!expected || pin !== expected)
         return json({ error: "Mã điều phối không đúng." }, 401);
       const code = crypto.randomUUID().replaceAll("-", "").slice(0, 6).toUpperCase();
-      const { error } = await db.from("sessions").insert({ code, status: "open" });
+      const { error } = await db.from("sessions").insert({ code, status: "open", timed_mode: true });
       if (error) throw error;
       return json({ code });
     }
@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
       return json({ error: "Mã phòng cần 6–8 ký tự." }, 400);
     const { data: session, error: sErr } = await db
       .from("sessions")
-      .select("id,status")
+      .select("id,status,timed_mode,active_activity")
       .eq("code", code)
       .maybeSingle();
     if (sErr) throw sErr;
@@ -116,6 +116,26 @@ Deno.serve(async (req) => {
     }
     if(body.action==="list-team-summaries"){
       return json({items:await syncTeamSummaries(),rubric_version:"journey-v1"});
+    }
+
+    if(body.action==="get-workshop-state"){
+      const [rounds,receipts]=await Promise.all([
+        db.from("workshop_rounds").select("activity,started_at,ends_at,status").eq("session_id",session.id),
+        db.from("round_receipts").select("team_no,activity,partial,submitted_at").eq("session_id",session.id)
+      ]);
+      if(rounds.error)throw rounds.error;if(receipts.error)throw receipts.error;
+      return json({timed_mode:session.timed_mode,active_activity:session.active_activity,status:session.status,server_now:new Date().toISOString(),rounds:rounds.data,receipts:receipts.data});
+    }
+    if(body.action==="control-round"){
+      if(!Deno.env.get("FACILITATOR_PIN")||clean(body.pin,100)!==Deno.env.get("FACILITATOR_PIN"))return json({error:"Mã điều phối không đúng."},401);
+      const {data,error}=await db.rpc("control_workshop_round",{p_session:session.id,p_activity:clean(body.activity,20),p_action:clean(body.operation,20),p_minutes:Number(body.minutes)||15});
+      if(error)return json({error:error.message},400);return json({round:data});
+    }
+    if(body.action==="submit-round"){
+      const {data,error}=await db.rpc("submit_workshop_round",{p_session:session.id,p_team:Number(body.team),p_activity:clean(body.activity,20),p_submission:clean(body.submission_id,100)||null,p_problem:clean(body.problem,700),p_context:clean(body.user_description,500),p_prompt:clean(body.prompt,1800),p_before:clean(body.before,300),p_after:clean(body.after,500),p_question:clean(body.question,300),p_partial:body.partial===true});
+      if(error)return json({error:error.message},400);
+      try{await syncTeamSummaries(Number(body.team));}catch{}
+      return json(data);
     }
 
     // --- Close session (PIN required, any status) ---
@@ -150,6 +170,8 @@ Deno.serve(async (req) => {
       if (e2) throw e2;
       const { error: e3 } = await db.from("team_summaries").delete().eq("session_id", session.id);
       if (e3) throw e3;
+      const {error:e4}=await db.from("workshop_rounds").delete().eq("session_id",session.id);if(e4)throw e4;
+      await db.from("sessions").update({active_activity:null}).eq("id",session.id);
       return json({ ok: true });
     }
 
@@ -189,6 +211,7 @@ Deno.serve(async (req) => {
 
     // --- Save evaluation ---
     if (body.action === "save-evaluation") {
+      if(session.timed_mode)return json({error:"Dùng nút Nộp bài trong Sân chơi."},400);
       const subId = clean(body.submission_id, 100);
       if (!subId) return json({ error: "Thiếu mã bài làm." }, 400);
       const chosenSolution = clean(body.chosen_solution, 500);
@@ -317,6 +340,13 @@ Deno.serve(async (req) => {
     if (body.action === "ask-ai") {
       const team = Number(body.team);
       const activityType = clean(body.activity_type, 20) || "solve";
+      if(session.timed_mode){
+        const {data:round,error}=await db.from("workshop_rounds").select("ends_at,status").eq("session_id",session.id).eq("activity",activityType).maybeSingle();
+        if(error)throw error;
+        if(session.active_activity!==activityType||!round||round.status!=="open"||Date.parse(round.ends_at)<=Date.now())return json({error:"Bài chưa mở hoặc đã hết giờ. Chờ người điều phối."},403);
+        const {data:receipt}=await db.from("round_receipts").select("partial").eq("session_id",session.id).eq("team_no",team).eq("activity",activityType).maybeSingle();
+        if(receipt)return json({error:"Nhóm đã nộp bài này."},403);
+      }
       const problem = clean(body.problem, 700);
       const userDescription = clean(body.user_description, 500);
       const prompt = clean(body.prompt, 1800);

@@ -9,7 +9,7 @@ export function summarySources(items,team){
   for(const item of [...items].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)))){
     if(item.team_no===team&&item.chosen_solution?.trim()&&RUBRIC.some(r=>r.activity===item.activity_type))latest.set(item.activity_type,item);
   }
-  return RUBRIC.map(r=>latest.get(r.activity)).filter(Boolean).map(x=>({id:x.id,activity:x.activity_type,problem:x.problem,before:x.evaluation?.assumptions||'',after:x.chosen_solution,question:x.evaluation?.verify||''}));
+  return RUBRIC.map(r=>latest.get(r.activity)).filter(Boolean).map(x=>({id:x.id,activity:x.activity_type,problem:x.problem,before:x.evaluation?.assumptions||'',after:x.chosen_solution,question:x.evaluation?.verify||'',partial:x.evaluation?.submission_state==='partial'}));
 }
 export async function summaryHash(sources){
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({rubric_version:'journey-v1',criteria:RUBRIC,sources})));
@@ -20,6 +20,7 @@ export function validateSummary(raw,sources){
   for(const rubric of RUBRIC){
     const source=sources.find(s=>s.activity===rubric.activity);
     if(!source){result[rubric.key]={status:'insufficient',comment:'Nhóm chưa lưu bài ở chặng này.',evidence:[],question:'Mời nhóm hoàn thành chặng này khi sẵn sàng.'};continue;}
+    if(source.partial){result[rubric.key]={status:'insufficient',comment:'Nhóm đã nộp phần đang viết, chưa hoàn tất câu trả lời sau AI.',evidence:[],question:'Nhóm muốn bổ sung lựa chọn hoặc cách hiểu nào?'};continue;}
     const cell=raw?.[rubric.key];
     if(!cell||!['clear','follow_up','insufficient'].includes(cell.status)||typeof cell.comment!=='string'||typeof cell.question!=='string')throw new Error('Invalid feedback format');
     const evidence=(Array.isArray(cell.evidence)?cell.evidence:[]).filter(e=>e?.submission_id===source.id&&typeof e.quote==='string'&&e.quote.trim().length>=5&&[source.before,source.after,source.question].some(text=>text.includes(e.quote.trim()))).slice(0,2).map(e=>({submission_id:source.id,quote:e.quote.trim().slice(0,200)}));
