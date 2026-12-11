@@ -55,69 +55,57 @@ function app(storage=new Map(),options={}){
   const change=(id,value)=>{fill(id,value);nodes.get(id).dispatchEvent(new Event('change'));};
   return{run,nodes,calls,items,storage,fill,change};
 }
-function start(a){
-  a.change('wRoom','TEST01');a.fill('beforeAI','Chọn thử bữa sáng vì từng chờ quá lâu.');
-  a.fill('wProblem','Sinh viên thường chờ mua bữa sáng quá lâu.');a.fill('wUserDesc','Sinh viên có tiết sáng. Ngân sách giả lập 1 triệu, 7 ngày.');a.fill('roundNotes','Hai bạn đã từng bỏ bữa; chưa biết mức độ phổ biến.');a.run('useRoundPrompt()');
+function start(a){a.change('wRoom','TEST01');a.run('wizNext()');}
+async function finish(a,answer='Nhóm chọn hỏi về bữa sáng vì dễ kể.'){
+  await a.run('wizSend()');a.fill('wChosen',answer);await a.run('wizSave()');
 }
-async function finish(a){
-  await a.run('wizSend()');
-  a.fill('wChosen','Trước chọn bán ngay; sau chọn phỏng vấn trước để kiểm chứng.');
-  a.fill('evUseful','Bác bỏ mở cửa hàng vì quá ngân sách.');a.fill('evAssumptions','Tăng số đơn có thể khiến chậm giao, chưa rõ nhu cầu.');a.fill('evVerify','Hai bạn từng bỏ bữa, cần hỏi thêm 5 bạn về lần gần nhất.');a.fill('evNextSteps','Lan hỏi 5 bạn trong 7 ngày, chi phí 0; 3 người gặp khó mới thử tiếp.');
-  await a.run('wizSave()');
-}
-
-test('boot renders new content immediately and ignores unversioned server script',async()=>{
-  const a=app();await Promise.resolve();await Promise.resolve();
-  assert.match(a.nodes.get('playContent').innerHTML,/AI vừa giúp/);
-  assert.match(a.nodes.get('scriptBlocks').innerHTML,/Bắt sóng/);
-  assert.doesNotMatch(a.nodes.get('scriptBlocks').innerHTML,/Marketing cũ/);
-  assert.match(a.nodes.get('speechFull').innerHTML,/Chào các bạn/);
-  assert.match(a.nodes.get('roundTabs').innerHTML,/disabled/);
+test('beginner starts with shared scenario and prefilled question, not a blank form',async()=>{
+ const a=app();start(a);assert.equal(a.run('W.step'),3);assert.match(a.nodes.get('wPrompt').value,/3 câu hỏi đơn giản/);
+ assert.match(a.nodes.get('wProblem').value,/Câu lạc bộ/);assert.match(a.nodes.get('sharedScenario').textContent,/bữa sáng/);
+ await Promise.resolve();await Promise.resolve();assert.doesNotMatch(a.nodes.get('scriptBlocks').innerHTML,/Marketing cũ/);
+ assert.equal(a.run('WORKSHOP.version'),'beginner-v1');assert.ok(!a.nodes.has('beforeAI'));assert.ok(!a.nodes.has('twist'));
 });
-test('three rounds retain original problem, prior decision, interview and learning context',async()=>{
-  const a=app();start(a);await finish(a);
-  a.run('wizNewAttempt()');assert.equal(a.run('W.activity'),'validate');
-  assert.equal(a.nodes.get('wProblem').value,'Sinh viên thường chờ mua bữa sáng quá lâu.');
-  a.fill('twist','Ngân sách giảm một nửa, còn 500.000 đồng');a.fill('roundNotes','Phỏng vấn: bạn đang tự mang bánh. Nhóm suy luận nhu cầu trả tiền thấp.');a.run('useRoundPrompt()');await finish(a);
-  a.run('wizNewAttempt()');assert.equal(a.run('W.activity'),'learn');
-  a.fill('learnConcept','Điểm hòa vốn');a.fill('roundNotes','Nhóm nghĩ điểm hòa vốn là khi tổng doanh thu bằng tổng chi phí.');a.run('useRoundPrompt()');await finish(a);
-  const asks=a.calls.filter(x=>x.action==='ask-ai');assert.equal(asks.length,3);
-  assert.deepEqual(asks.map(x=>x.activity_type),['solve','validate','learn']);
-  assert.ok(asks.every(x=>x.problem===asks[0].problem&&x.prompt.length<=1800));
-  assert.match(asks[1].prompt,/Phỏng vấn/);assert.match(asks[1].prompt,/Quyết định lượt trước/);assert.match(asks[1].prompt,/500.000/);
-  assert.match(asks[2].prompt,/Điểm hòa vốn/);assert.match(asks[2].prompt,/CHƯA đưa đáp án/);
-  assert.equal(a.nodes.get('answerDetails').open,false);
-  await a.run('wizSend()');assert.equal(a.calls.filter(x=>x.action==='ask-ai').length,3);
+test('all three rounds complete using samples and one short answer, no extra required fields',async()=>{
+ const a=app();start(a);await finish(a);assert.equal(a.run('W.step'),5);
+ a.run('advanceRound()');assert.equal(a.run('W.activity'),'validate');assert.equal(a.run('W.step'),3);
+ a.fill('roundNotes','Có bạn mang bánh từ nhà.');await finish(a,'Nhóm chọn hỏi thêm ba bạn vì muốn hiểu giờ nhận.');
+ a.run('advanceRound()');assert.equal(a.run('W.activity'),'learn');a.run("useLearningPrompt('question')");await finish(a,'Chưa hiểu, muốn một ví dụ dễ hơn.');
+ const asks=a.calls.filter(x=>x.action==='ask-ai');assert.deepEqual(asks.map(x=>x.activity_type),['solve','validate','learn']);
+ assert.match(asks[1].prompt,/mang bánh từ nhà/);assert.match(asks[2].prompt,/một câu thật dễ/);
+ assert.ok(asks.every(x=>x.problem===asks[0].problem&&x.prompt.length<=1800));
+ assert.equal(a.calls.filter(x=>x.action==='save-evaluation').length,3);
+ assert.equal(a.calls.filter(x=>x.action==='save-evaluation')[0].evaluation.verify,'');
 });
-test('cannot skip saved reflection or ask without own thinking, twist and concept',async()=>{
-  const a=app();a.run("chooseRound('learn')");assert.equal(a.run('W.activity'),'solve');
-  start(a);a.fill('beforeAI','');await a.run('wizSend()');assert.equal(a.items.length,0);
-  a.fill('beforeAI','Chọn thử bữa sáng đặt trước.');await a.run('wizSend()');await a.run('wizSave()');assert.equal(a.run('!!W.evaluated'),false);
-  assert.match(a.nodes.get('studentMsg').textContent,/bốn ô/);
+test('learning helpers only change prompt; no hidden AI call or extra charge',async()=>{
+ const a=app();start(a);await finish(a);a.run('advanceRound()');await finish(a);a.run('advanceRound()');
+ const before=a.calls.length;for(const mode of ['simple','example','question'])a.run(`useLearningPrompt('${mode}')`);
+ assert.equal(a.calls.length,before);assert.match(a.nodes.get('wPrompt').value,/Chưa đưa đáp án/);
+ await finish(a);assert.equal(a.calls.filter(x=>x.action==='ask-ai').length,3);
+ a.run("useLearningPrompt('simple')");await a.run('wizSend()');assert.equal(a.calls.filter(x=>x.action==='ask-ai').length,3);
 });
-test('reload resumes saved answer and selected round without spending a new ask',async()=>{
-  const a=app();start(a);await finish(a);a.run('advanceRound()');a.fill('roundNotes','Một người nói chưa muốn trả tiền, cần hỏi thêm.');
-  const restored=app(a.storage);assert.equal(restored.run('W.activity'),'validate');assert.equal(restored.nodes.get('wRoom').value,'TEST01');
-  assert.match(restored.nodes.get('beforeAI').value,/Chọn thử/);assert.match(restored.nodes.get('roundNotes').value,/chưa muốn trả tiền/);
-  restored.run("chooseRound('solve')");assert.equal(restored.run('W.subId'),'submission-0');assert.equal(restored.run('!!W.evaluated'),true);
-  await restored.run('wizSend()');assert.equal(restored.items.length,0);
+test('can say not yet understood, optional question empty, cannot skip before saving',async()=>{
+ const a=app();a.run("chooseRound('learn')");assert.equal(a.run('W.activity'),'solve');start(a);
+ await a.run('wizSend()');await a.run('wizSave()');assert.equal(a.run('!!W.evaluated'),false);
+ a.fill('wChosen','Chưa hiểu');await a.run('wizSave()');assert.equal(a.run('!!W.evaluated'),true);
+ a.run('advanceRound()');await finish(a,'Chưa chọn được');assert.equal(a.run('!!W.evaluated'),true);
 });
-test('room and team identities isolate drafts and preserve original group',()=>{
-  const a=app();start(a);a.change('wTeam','2');assert.equal(a.nodes.get('wProblem').value,'');
-  a.fill('wProblem','Vấn đề nhóm hai');a.change('wTeam','1');assert.match(a.nodes.get('wProblem').value,/bữa sáng/);
-  a.change('wRoom','OTHER1');assert.equal(a.nodes.get('beforeAI').value,'');a.change('wRoom','TEST01');assert.match(a.nodes.get('beforeAI').value,/Chọn thử/);
+test('reload restores answer and current round without spending another request',async()=>{
+ const a=app();start(a);await finish(a);a.run('advanceRound()');a.fill('roundNotes','Bạn ăn sáng ở nhà.');
+ const b=app(a.storage);assert.equal(b.run('W.activity'),'validate');assert.equal(b.nodes.get('wRoom').value,'TEST01');assert.match(b.nodes.get('roundNotes').value,/ở nhà/);
+ b.run("chooseRound('solve')");assert.equal(b.run('W.step'),5);assert.match(b.nodes.get('s4answer').textContent,/Gợi ý/);
+ await b.run('wizSend()');assert.equal(b.items.length,0);
 });
-test('API error releases busy state and keeps draft for recovery',async()=>{
-  const a=app(new Map(),{failAsk:true});start(a);await a.run('wizSend()');
-  assert.equal(a.run('!!W.busy'),false);assert.equal(a.run('W.subId'),'');assert.equal(a.nodes.get('wRoom').disabled,false);assert.match(a.nodes.get('studentMsg').textContent,/Mất kết nối/);assert.match(a.nodes.get('wPrompt').value,/3 cách thử/);
+test('new beginner drafts isolate rooms and groups from each other and old program',()=>{
+ const a=app();start(a);a.fill('wPrompt','Câu hỏi riêng về bữa sáng của nhóm một.');a.change('wTeam','2');assert.doesNotMatch(a.nodes.get('wPrompt').value,/riêng/);
+ a.change('wTeam','1');assert.match(a.nodes.get('wPrompt').value,/riêng/);a.change('wRoom','OTHER1');assert.doesNotMatch(a.nodes.get('wPrompt').value,/riêng/);
+ assert.ok([...a.storage.keys()].some(x=>x.startsWith('aion_beginner_v1_')));
 });
-test('stage summaries show one card per team, history and escaped user text',async()=>{
-  const a=app();start(a);await finish(a);a.items[0].evaluation.verify='<script>bad()</script>';
-  a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');const output=a.nodes.get('submissions').innerHTML;
-  assert.match(output,/Thử nghiệm 7 ngày/);assert.match(output,/&lt;script&gt;bad/);assert.doesNotMatch(output,/<script>bad/);
-  assert.equal((output.match(/<article /g)||[]).length,1);assert.match(output,/Hành trình 1\/3/);
+test('API failure keeps sample and releases form so facilitator can help',async()=>{
+ const a=app(new Map(),{failAsk:true});start(a);await a.run('wizSend()');assert.equal(a.run('!!W.busy'),false);
+ assert.equal(a.nodes.get('wRoom').disabled,false);assert.match(a.nodes.get('wPrompt').value,/3 câu hỏi/);assert.match(a.nodes.get('studentMsg').textContent,/Mất kết nối/);
 });
-test('personal reflection persists locally and never calls the API',()=>{
-  const a=app();const before=a.calls.length;a.fill('exitChange','Tôi cần kiểm chứng trước khi tin.');a.fill('exitTopic','Marketing với AI');
-  assert.equal(a.calls.length,before);const b=app(a.storage);assert.equal(b.nodes.get('exitChange').value,'Tôi cần kiểm chứng trước khi tin.');
+test('shared screen escapes answers and optional questions, private exit form stays local',async()=>{
+ const a=app();start(a);await finish(a,'Nhóm chọn hỏi về ăn sáng.');a.fill('evVerify','<script>bad()</script>');await a.run('wizSave()');a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
+ assert.match(a.nodes.get('submissions').innerHTML,/Nhóm chọn \/ hiểu được/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
+ const before=a.calls.length;a.fill('exitChange','Tôi biết nhờ AI cho ví dụ.');assert.equal(a.calls.length,before);assert.match(app(a.storage).nodes.get('exitChange').value,/cho ví dụ/);
 });

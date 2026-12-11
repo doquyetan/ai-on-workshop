@@ -14,16 +14,16 @@ const clean = (v: unknown, max: number) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
 const SOLVE_INSTRUCTIONS =
-  "Bạn là bạn đồng hành tư duy của sinh viên quản trị kinh doanh. Trả lời tiếng Việt, ngắn gọn. Giữ bài toán của nhóm, ngân sách thử nghiệm giả lập tối đa 1 triệu đồng, 7 ngày. Đưa tối đa 3 cách thử, so sánh giá trị khách hàng, chi phí, thời gian và một đánh đổi. Phân biệt dữ kiện nhóm cung cấp, giả định và số liệu minh họa. Không bịa số liệu thị trường, không quyết định thay nhóm. Kết bằng một câu hỏi phản biện để nhóm tự chọn. Không yêu cầu thông tin cá nhân.";
+  "Bạn đồng hành cùng sinh viên năm nhất lần đầu dùng AI. Trả lời tiếng Việt đơn giản, tối đa 180 từ, không thuật ngữ. Theo câu hỏi nhóm, gợi ý đúng 3 câu hỏi ngắn về trải nghiệm ăn sáng để hỏi bạn bên cạnh. Không lập kế hoạch, không tính vốn, không hỏi thông tin cá nhân. Câu hỏi mở, dễ kể chuyện, không dẫn dắt người trả lời phải thích ý tưởng. Nói rõ gợi ý không phải dữ kiện về mọi sinh viên.";
 
 const LEARN_INSTRUCTIONS =
-  "Bạn đồng hành học tập chủ động với sinh viên quản trị kinh doanh. Tìm khái niệm muốn học trong yêu cầu, dùng bài toán gốc làm bối cảnh. Trả lời tiếng Việt: giải thích ngắn, một ví dụ cụ thể có số liệu ghi rõ giả lập nếu cần, rồi 2 câu hỏi vận dụng CHƯA kèm đáp án. Mời nhóm đóng câu trả lời, tự giải thích lại và đối chiếu giáo trình/tài liệu môn học. Không bịa nguồn, không yêu cầu thông tin cá nhân.";
+  "Bạn đồng hành học tập với sinh viên năm nhất mới dùng AI. Giải thích nhu cầu khách hàng bằng tình huống bữa sáng theo yêu cầu nhóm: đơn giản hơn, ví dụ hoặc một câu hỏi dễ. Dùng tiếng Việt gần gũi, tối đa 3 ý ngắn và 180 từ. Không thuật ngữ không giải thích, không tính toán, không đòi kiến thức trước. Nếu nhóm xin câu hỏi thì chỉ hỏi một câu dễ chưa kèm đáp án; nếu xin ví dụ hãy ghi rõ là minh họa. Mời nhóm thử nói lại bằng lời mình, chưa hiểu thì hỏi tiếp. Không chấm điểm hay phán năng lực.";
 
 const MARKET_INSTRUCTIONS =
   "Bạn là chuyên gia marketing cho sinh viên Việt Nam khởi nghiệp với ngân sách nhỏ. Trả lời bằng tiếng Việt, cụ thể, không bịa số liệu thị trường. Đề xuất: (1) Insight khách hàng, (2) 3 ý tưởng nội dung (định dạng, thông điệp chính, tagline ngắn), (3) 2 kênh phân phối và chi phí ước tính, (4) 1 chỉ số đo lường (KPI) và mục tiêu trong 2 tuần, (5) Brief ngắn để nhóm tạo bài đăng bằng Figma Weave. Nêu rõ điều nào là giả định cần kiểm chứng. Không yêu cầu thông tin cá nhân.";
 
 const VALIDATE_INSTRUCTIONS =
-  "Bạn phản biện cùng sinh viên quản trị kinh doanh. Dựa vào quyết định trước, ghi chép phỏng vấn và biến cố nhóm cung cấp, đề xuất 2 cách điều chỉnh và một đánh đổi giữa giá trị khách hàng, chi phí, thời gian hoặc chất lượng. Nêu giả định yếu nhất; đề xuất một thử nghiệm trong 7 ngày, trong ngân sách giả lập còn lại, có người phụ trách, chỉ số và ngưỡng tiếp tục/đổi hướng để nhóm cân nhắc. Nêu rõ số liệu đề xuất là giả định. Vài cuộc phỏng vấn bạn học chưa đại diện toàn thị trường. Không bịa thông tin, không quyết định thay nhóm, không yêu cầu thông tin cá nhân. Trả lời tiếng Việt ngắn gọn.";
+  "Bạn đồng hành cùng sinh viên năm nhất. Theo ghi chép nhóm nếu có, gợi ý 3 việc nhỏ dễ làm để hiểu các bạn có tiết sớm cần gì về bữa sáng. Nếu chưa có ghi chép vẫn dùng tình huống chung. Mỗi việc một câu kèm lý do ngắn, tối đa 180 từ toàn bài, tiếng Việt dễ hiểu. Không yêu cầu bán hàng, chi tiền, biến cố, kế hoạch, chỉ số, khảo sát phức tạp hoặc tính hòa vốn. Chỉ mời nhóm chọn một việc vừa sức, có thể nói chưa biết. Không bịa phản hồi người dùng.";
 
 const SCORE_INSTRUCTIONS = `Bạn là giám khảo chấm điểm chất lượng prompt (yêu cầu gửi cho AI). Chấm prompt theo 5 tiêu chí, mỗi tiêu chí 1-10 điểm. Trả lời bằng tiếng Việt.
 
@@ -68,9 +68,9 @@ Deno.serve(async (req) => {
       const { data } = await db
         .from("scripts")
         .select("blocks,updated_at")
-        .eq("id", body.version === "discussion-v1" ? "discussion-v1" : "default")
+        .eq("id", body.version === "beginner-v1" ? "beginner-v1" : body.version === "discussion-v1" ? "discussion-v1" : "default")
         .maybeSingle();
-      return json({ blocks: data?.blocks ?? null, updated_at: data?.updated_at ?? null, version: body.version === "discussion-v1" ? "discussion-v1" : "legacy" });
+      return json({ blocks: data?.blocks ?? null, updated_at: data?.updated_at ?? null, version: body.version === "beginner-v1" ? "beginner-v1" : body.version === "discussion-v1" ? "discussion-v1" : "legacy" });
     }
 
     if (body.action === "save-script") {
@@ -83,7 +83,7 @@ Deno.serve(async (req) => {
         return json({ error: "Dữ liệu không hợp lệ." }, 400);
       const { error } = await db
         .from("scripts")
-        .upsert({ id: body.version === "discussion-v1" ? "discussion-v1" : "default", blocks, updated_at: new Date().toISOString() });
+        .upsert({ id: body.version === "beginner-v1" ? "beginner-v1" : body.version === "discussion-v1" ? "discussion-v1" : "default", blocks, updated_at: new Date().toISOString() });
       if (error) throw error;
       return json({ ok: true });
     }

@@ -1,29 +1,29 @@
 # AI On. Bật tư duy kinh doanh, làm chủ cách học
 
-Webapp điều phối buổi trao đổi 150 phút, dự kiến 30 sinh viên quản trị kinh doanh chia 5 nhóm. Marketing để buổi sau.
+Bản nhập môn dành cho sinh viên năm nhất lần đầu dùng AI. Dự kiến 150 phút, 30 sinh viên chia 5 nhóm. Một tình huống chung: câu lạc bộ tìm hiểu bữa sáng đặt trước cho người có tiết sớm.
 
-## Trải nghiệm mới
+## Cách tổ chức
 
-- **Sân chơi:** 9 chặng, chọn phe có dữ kiện bổ sung, phỏng vấn chéo, biến cố, 5 tiêu chí phản hồi.
-- **Bàn nhóm:** một bài toán xuyên suốt, ngân sách thử nghiệm giả lập 1 triệu đồng / 7 ngày, ba lượt AI: cùng nghĩ → phản biện và bẻ lái → học rồi tự giải thích.
-- Ghi lựa chọn trước AI; giữ quyết định trước trong ngữ cảnh gửi lượt sau; yêu cầu lưu đủ phản tư trước khi chuyển chặng.
-- **Sân khấu:** mỗi nhóm một thẻ quyết định mới nhất, xem lại được lịch sử các lượt và câu hỏi/gợi ý AI.
-- **Phiếu ra về:** cá nhân ghi và tải phiếu; chỉ lưu trên thiết bị, không tự gửi lên phòng. Bình chọn chủ đề tiếp theo bằng giơ tay.
-- **Điều phối & lời dẫn:** lịch từng chặng, cách xử lý sự cố và lời nói mẫu từ mở đầu đến kết thúc. [Mở bản đọc/in](loi-dan.html).
-- Tạo/đóng phòng, QR, bộ đếm giờ, tải tổng hợp vẫn dùng API hiện có. Điểm prompt không còn trong luồng chương trình.
+Xem người điều phối làm mẫu bằng ví dụ tĩnh, làm cùng từng thao tác rồi mới tự thử. Nếu demo AI thật, dùng phòng thử riêng. Tạo phòng chính mới để đủ ba lượt mỗi nhóm.
 
-Bản nháp lưu theo mã phòng và nhóm trên **một thiết bị**; không đồng bộ bản nháp giữa thiết bị. Phiếu cá nhân chỉ có một bản trên mỗi thiết bị. Nội dung quyết định chỉ lên phòng sau khi bấm **Lưu đánh giá**. Không nhập dữ liệu cá nhân.
+1. Hỏi thử: câu hỏi đã điền sẵn, được giữ nguyên hoặc sửa một chi tiết.
+2. Chọn điều phù hợp: kể điều vừa nghe (tùy chọn), chọn một việc nhỏ và một lý do.
+3. Hiểu rồi nói lại: ba nút đổi cách giải thích trước khi gửi; chỉ gửi một lượt. Đọc xong tự kể lại hoặc ghi điều chưa hiểu.
 
-## Chạy và kiểm tra
+Mỗi lượt lưu hai ô: nhóm chọn/hiểu được gì (bắt buộc, một câu ngắn) và muốn hỏi thêm gì (không bắt buộc). Không yêu cầu dự án riêng, vốn, biến cố, điểm hòa vốn, phản biện khó hay xếp hạng.
+
+Sân chơi có 10 chặng; Sân khấu cho mỗi nhóm chia sẻ khoảng 1 phút. Ghi nhận sự tham gia. Phiếu ra về chỉ lưu trên thiết bị, không tự gửi lên phòng.
+
+## Lưu và triển khai
+
+Bản nháp mới dùng khóa riêng `aion_beginner_v1_` theo mã phòng và nhóm, không đồng bộ giữa thiết bị. Kịch bản máy chủ dùng `beginner-v1`, không bị kịch bản cũ ghi đè. Dùng cùng thiết bị suốt buổi. Chỉ bấm Lưu mới chia sẻ câu trả lời lên phòng.
+
+Khi phát hành, đưa `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html`, `AI-On-Nhap-mon-Nam-1.pdf` lên hosting và deploy lại Edge Function. Không cần migration mới nếu đã chạy đủ 001-006.
 
 ```powershell
-python -m http.server 8766 --bind 127.0.0.1
 node --test tests/workshop.test.cjs
+python -m http.server 8766 --bind 127.0.0.1
 ```
-
-Mở `http://127.0.0.1:8766/`. Muốn sinh viên truy cập, cần triển khai lên địa chỉ HTTPS dùng chung. Khi phát hành, đưa cả `index.html`, `app.css`, `workshop-content.js`, `workshop-ui.js`, `loi-dan.html` lên hosting, đồng thời deploy lại Edge Function. Không chỉ chép riêng file HTML.
-
-Kịch bản máy chủ dùng khóa `discussion-v1`, tách với bản `default` cũ. Giao diện từ chối dùng kịch bản không có phiên bản đúng, nên vẫn hiển thị kịch bản mới nếu máy chủ chưa cập nhật. Chỉnh/lưu kịch bản mới lên máy chủ cần Edge Function mới và bảng `scripts` từ migration `005`. Bản nâng cấp không cần migration mới nếu đã chạy đủ `001`–`006`.
 
 ## Bước 1 – Tạo project trên Supabase
 
@@ -103,31 +103,8 @@ Tạo QR code dẫn tới link GitHub Pages để sinh viên quét.
 
 ---
 
-## Mạch chương trình 150 phút
+## Lịch 150 phút
 
-| Phút | Hoạt động |
-|---|---|
-| 0–12 | Bắt sóng từ trải nghiệm AI của sinh viên |
-| 12–25 | Chọn phe, bổ sung dữ kiện, chọn lại |
-| 25–40 | Hiểu vấn đề, phân vai, ghi lựa chọn trước AI |
-| 40–60 | Lượt 1: AI cùng nghĩ |
-| 60–75 | Phỏng vấn chéo theo vòng |
-| 75–85 | Nghỉ và đổi vai |
-| 85–105 | Lượt 2: phản biện và bẻ lái |
-| 105–120 | Lượt 3: học và tự giải thích |
-| 120–140 | Sàn quyết định, mỗi nhóm 2 phút + 1 phút phản biện |
-| 140–150 | Phiếu ra về, chọn chủ đề tiếp, kết thúc |
+0-10 bắt sóng; 10-25 làm mẫu; 25-35 vào nhóm; 35-55 lượt 1; 55-70 hỏi bạn bên cạnh; 70-80 nghỉ; 80-100 lượt 2; 100-120 lượt 3; 120-140 chia sẻ; 140-150 kết thúc.
 
-Mất mạng/API lỗi: dùng giấy, tự tạo phương án rồi tiếp tục phản biện; không trình bày phương án tự nghĩ như kết quả AI.
-
-## Cấu trúc và giới hạn
-
-- `index.html`: màn hình và API.
-- `app.css`: thiết kế giao diện, bố cục responsive và chế độ trình chiếu.
-- `workshop-content.js`: tình huống, tiêu chí, kịch bản và lời dẫn dùng chung.
-- `workshop-ui.js`: luồng ba lượt, bản nháp, phiếu ra về.
-- `loi-dan.html`: bản đọc đầy đủ, có mục lục và nút In / Lưu PDF.
-- `supabase/functions/ai-on/index.ts`: API và chỉ dẫn AI; giữ endpoint cũ để tương thích.
-- `tests/workshop.test.cjs`: kiểm tra luồng với API giả lập, không tốn lượt thật.
-
-5 nhóm / phòng; 3 lượt AI / nhóm; tối đa 25 lượt / phòng. Bài toán 700 ký tự, bối cảnh 500; câu hỏi tự viết 600, tổng câu hỏi kèm ghi chép tối đa 1.800; mỗi ô phản tư 300; quyết định 500. AI trả tối đa 700 token. Không có đăng nhập hay khóa nhóm riêng; đây là bản cho buổi trao đổi nhỏ.
+Mất mạng: dùng ví dụ tĩnh được ghi rõ giả lập và viết giấy. Ba lượt AI cho mỗi nhóm, không phải mỗi sinh viên. Không nhập thông tin cá nhân.

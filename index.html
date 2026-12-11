@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102943">
   <title>AI On. Bật tư duy kinh doanh, làm chủ cách học</title>
-  <link rel="stylesheet" href="app.css?v=20261211-2">
+  <link rel="stylesheet" href="app.css?v=20261211-beginner">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Đến nội dung chính</a>
@@ -21,100 +21,27 @@
 
     <section id="guide" class="panel active">
       <div class="card play-hero">
-        <div class="hero-copy"><p class="eyebrow">AI ON · BẠN CẦM LÁI, AI CÙNG NGHĨ</p><h1>Bật tư duy kinh doanh,<br><em>làm chủ cách học.</em></h1><p class="hero-description">Một vấn đề thực tế. Nhiều góc nhìn mới. Cùng AI đặt câu hỏi, phản biện và tìm ra lựa chọn của chính bạn.</p><div class="hero-actions"><button class="primary" onclick="showTab('student')">Vào bàn nhóm <span class="button-arrow" aria-hidden="true">↗</span></button><button class="secondary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth',block:'start'})">Khám phá hành trình ↓</button></div><div class="hero-meta"><span><strong>150</strong> phút trao đổi</span><span><strong>05</strong> nhóm cùng thử</span><span><strong>03</strong> lượt hỏi AI</span></div></div>
+        <div class="hero-copy"><p class="eyebrow">AI ON · BẠN CẦM LÁI, AI CÙNG NGHĨ</p><h1>Bật tư duy kinh doanh,<br><em>làm chủ cách học.</em></h1><p class="hero-description">Lần đầu dùng AI? Cùng xem một ví dụ, làm theo từng bước rồi thử bằng lời của chính mình.</p><div class="hero-actions"><button class="primary" onclick="showTab('student')">Vào bàn nhóm <span class="button-arrow" aria-hidden="true">↗</span></button><button class="secondary" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth',block:'start'})">Khám phá hành trình ↓</button></div><div class="hero-meta"><span><strong>150</strong> phút trao đổi</span><span><strong>05</strong> nhóm cùng thử</span><span><strong>03</strong> lượt hỏi AI</span></div></div>
         <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 300" fill="none"><circle cx="160" cy="150" r="120" stroke="#d7d1ec" stroke-dasharray="4 6"/><ellipse cx="160" cy="150" rx="139" ry="63" transform="rotate(-35 160 150)" stroke="#c5bce7"/><ellipse cx="160" cy="150" rx="139" ry="63" transform="rotate(35 160 150)" stroke="#c5bce7"/><path d="M67 70l94 80 93-52M161 150l-66 96M161 150l102 59" stroke="#d2cbea"/><rect x="112" y="102" width="96" height="96" rx="28" fill="#5546d7"/><path d="M139 160l18-18 11 11 19-25M174 128h13v13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="70" r="23" fill="white" stroke="#ddd7ee"/><path d="M56 70h18M65 61v18" stroke="#5546d7" stroke-width="2" stroke-linecap="round"/><circle cx="255" cy="97" r="28" fill="#c5ee8f"/><path d="M245 97l7 7 13-15" stroke="#486029" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="247" r="19" fill="#ded8f5"/><path d="M89 247h10M94 242v10" stroke="#5546d7" stroke-width="2"/><circle cx="263" cy="209" r="7" fill="#a79add"/><circle cx="37" cy="168" r="5" fill="#b8d48b"/><circle cx="196" cy="32" r="4" fill="#a79add"/><text x="111" y="287" class="art-label">THINK. TRY. LEARN.</text></svg></div>
       </div>
-      <div class="section-heading" id="journey"><h2>Hành trình hôm nay</h2><p>9 chặng · Từ câu hỏi đến hành động</p></div>
+      <div class="section-heading" id="journey"><h2>Hành trình hôm nay</h2><p>Từng bước nhỏ · Có mẫu để làm cùng</p></div>
       <div class="card journey-card"><div class="journey-rail"><p class="eyebrow">LỘ TRÌNH TRAO ĐỔI</p><div id="playStages" class="stage-nav" aria-label="Các chặng chương trình"></div></div><div id="playContent" aria-live="polite"></div></div>
-      <div class="section-heading"><h2>Điều làm nên một quyết định tốt</h2><p>5 góc nhìn để cùng phản hồi</p></div>
-      <div class="card criteria-card"><div id="criteriaGrid" class="criteria-grid"></div><div class="award-note"><span aria-hidden="true">✧</span><div><strong>Câu hỏi sắc nhất · Cú đổi ý thuyết phục nhất · Thử nghiệm đáng làm nhất</strong>Ghi nhận lý do và bằng chứng trong bài của nhóm.</div></div></div>
+      <div class="section-heading"><h2>Hôm nay mình làm được gì?</h2><p>3 việc nhỏ cho lần đầu dùng AI</p></div>
+      <div class="card criteria-card"><div id="criteriaGrid" class="criteria-grid"></div><div class="award-note"><span aria-hidden="true">✧</span><div><strong>Cùng tham gia · Hỏi rõ hơn · Nói bằng lời mình</strong>Ghi nhận sự cố gắng. Không thi điểm prompt hay xếp hạng đúng sai.</div></div></div>
     </section>
 
-    <!-- ===== SINH VIÊN ===== -->
-    <section id="student" class="panel">
-      <div class="card narrow">
-
-        <h1>Bàn nhóm</h1><p class="muted">Một bài toán xuyên suốt. Ba lần dùng AI để nghĩ, phản biện và học.</p>
-        <div class="challenge-strip"><span>Ngân sách giả lập <strong>1 triệu đồng</strong></span><span>Thử trong <strong>7 ngày</strong></span></div>
-        <div id="roundTabs" class="stage-nav" aria-label="Ba lượt AI"></div>
-        <details class="role-box group-brief"><summary>Nhiệm vụ & phân vai của lượt này</summary><div id="roundBrief" class="round-brief" aria-live="polite"></div><h3>Ai cũng có một vai</h3><p id="groupRoles"></p><p class="small">Đổi người thao tác AI và người trình bày sau giờ nghỉ. Ngân sách chỉ là giả lập, không cần bỏ tiền thật.</p></details>
-        <p id="draftStatus" class="small" role="status">Bản nháp lưu trên thiết bị này theo mã phòng và nhóm.</p>
-        <div id="progress" class="progress">
-          <div class="dot active" data-s="1" data-label="Bắt đầu"><span>1</span></div><div class="bar"></div>
-          <div class="dot" data-s="2" data-label="Bài toán"><span>2</span></div><div class="bar"></div>
-          <div class="dot" data-s="3" data-label="Hỏi AI"><span>3</span></div><div class="bar"></div>
-          <div class="dot" data-s="4" data-label="Lựa chọn"><span>4</span></div><div class="bar"></div>
-          <div class="dot" data-s="5" data-label="Phản tư"><span>5</span></div>
-        </div>
-
-        <!-- Bước 1: Bắt đầu -->
-        <div id="s1" class="wiz active">
-          <h2>Bắt đầu cùng nhóm của bạn</h2><p class="muted small">Nhập mã phòng trên màn chiếu, chọn nhóm và ghi hướng suy nghĩ ban đầu.</p>
-          <label for="wRoom">Mã phòng</label><input id="wRoom" maxlength="8" placeholder="Ví dụ: A7K2Q9" autocomplete="off">
-          <label for="wTeam">Nhóm</label>
-          <select id="wTeam"><option value="1">Nhóm 1</option><option value="2">Nhóm 2</option><option value="3">Nhóm 3</option><option value="4">Nhóm 4</option><option value="5">Nhóm 5</option></select>
-          <label for="beforeAI">Trước AI: nhóm chọn hướng nào? Vì sao?</label><textarea id="beforeAI" maxlength="200" placeholder="Tự viết trước khi hỏi. Điều gì có thể khiến nhóm đổi ý?"></textarea>
-          <p class="small">Ghi chép chung của nhóm, dùng xuyên suốt cả ba lượt.</p>
-          <button class="primary" onclick="wizNext()">Tiếp tục</button>
-        </div>
-
-        <!-- Bước 2: Vấn đề / Nội dung -->
-        <div id="s2" class="wiz">
-          <h2 id="s2title">Bước 2: Bài toán kinh doanh</h2>
-          <p id="s2desc" class="muted">Chọn một bài toán mẫu hoặc nhập ý tưởng riêng.</p>
-          <div id="presets" class="presets"></div>
-          <label id="s2lA" for="wProblem">Mô tả bài toán</label>
-          <textarea id="wProblem" maxlength="700" placeholder="Mô tả chi tiết bài toán kinh doanh nhóm muốn giải quyết…"></textarea>
-          <div id="wProblemC" class="char-count">0 / 700</div>
-          <label id="s2lB" for="wUserDesc">Khách hàng mục tiêu là ai? Nhu cầu của họ?</label>
-          <textarea id="wUserDesc" maxlength="500" placeholder="Ví dụ: Sinh viên năm 1-2, thu nhập 2-3 triệu/tháng, cần bữa ăn nhanh, rẻ, gần trường…" style="min-height:70px"></textarea>
-          <div id="wUserDescC" class="char-count">0 / 500</div>
-          <div id="round2Fields" class="hidden"><label for="twist">Biến cố nhóm chọn</label><select id="twist"><option value="">Chọn một biến cố…</option><option>Ngân sách giảm một nửa, còn 500.000 đồng</option><option>Có đối thủ cung cấp giải pháp miễn phí</option><option>Khách hàng chưa muốn trả tiền</option></select></div>
-          <div id="round3Fields" class="hidden"><label for="learnConcept">Khái niệm cần học để quyết định tốt hơn</label><input id="learnConcept" maxlength="80" placeholder="Ví dụ: điểm hòa vốn, chi phí cơ hội…"></div>
-          <label id="roundNotesLabel" for="roundNotes">Quan sát nào cho thấy đây là vấn đề có thật?</label><textarea id="roundNotes" maxlength="250" placeholder="Tách rõ điều đã nghe/quan sát và điều nhóm đang suy đoán."></textarea>
-          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button class="primary" onclick="wizNext()">Tiếp tục</button></div>
-        </div>
-
-        <!-- Bước 3: Viết prompt -->
-        <div id="s3" class="wiz">
-          <h2>Đặt câu hỏi cho AI</h2>
-          <div id="s3summary" class="summary-box"></div>
-          <label for="wPrompt">Yêu cầu gửi cho AI</label>
-          <textarea id="wPrompt" maxlength="600" placeholder="Viết câu hỏi của nhóm hoặc dùng khung gợi ý bên dưới rồi sửa lại. Ghi chép trước AI và quyết định trước được gửi kèm tự động."></textarea>
-          <div id="wPromptC" class="char-count">0 / 600</div>
-          <button class="secondary" type="button" onclick="useRoundPrompt()">Dùng khung hỏi của lượt này</button>
-          <p id="s3tip" class="small">Gợi ý: yêu cầu AI đưa ra 3 phương án kinh doanh, mỗi phương án nêu chi phí, cách thực hiện trong 1 tuần, và điều cần kiểm chứng với khách hàng thật.</p>
-          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnSend" class="primary" onclick="wizSend()">Gửi yêu cầu cho AI</button></div>
-        </div>
-
-        <!-- Bước 4: Kết quả AI -->
-        <div id="s4" class="wiz">
-          <h2>Đọc, cân nhắc và lựa chọn</h2>
-          <p class="muted">Đọc kỹ gợi ý. AI có thể sai hoặc giả định – cả nhóm cùng đánh giá.</p>
-          <details id="answerDetails" open><summary>Gợi ý AI — đóng lại để tự giải thích ở lượt 3</summary><div id="s4answer" class="answer" style="max-height:400px"></div></details>
-          <label id="s4choiceLabel" for="wChosen">Nhóm chọn phát triển giải pháp nào? Vì sao?</label>
-          <textarea id="wChosen" maxlength="500" placeholder="Trước → Sau, lý do chọn/bác bỏ. Lượt 3: tự giải thích và trả lời câu vận dụng, không chép AI." style="min-height:70px"></textarea>
-          <div class="nav-btns"><button class="primary" onclick="wizNext()">Tiếp tục đánh giá</button></div>
-        </div>
-
-        <!-- Bước 5: Đánh giá -->
-        <div id="s5" class="wiz">
-          <h2>Ghi lại cách nhóm đã nghĩ</h2>
-          <p class="muted">Cả nhóm thảo luận và trả lời ngắn gọn.</p>
-          <div class="eval-q"><label for="evUseful">1. Nhóm chọn, sửa hoặc bác bỏ gợi ý nào? Vì sao?</label><textarea id="evUseful" maxlength="300" placeholder="Liệt kê gợi ý nhóm thấy khả thi nhất…"></textarea></div>
-          <div class="eval-q"><label for="evAssumptions">2. Giả định nào chưa chắc? Có đánh đổi hay tác động phụ nào?</label><textarea id="evAssumptions" maxlength="300" placeholder="Những điều AI coi là đúng nhưng chưa kiểm chứng…"></textarea></div>
-          <div class="eval-q"><label for="evVerify">3. Đã có bằng chứng gì? Điều gì cần kiểm chứng và bằng cách nào?</label><textarea id="evVerify" maxlength="300" placeholder="Giá cả, nhu cầu, hành vi mua hàng cần hỏi trực tiếp…"></textarea></div>
-          <div class="eval-q"><label for="evNextSteps">4. Thử 7 ngày: ai làm, nguồn lực, chỉ số và ngưỡng tiếp tục/đổi hướng?</label><textarea id="evNextSteps" maxlength="300" placeholder="Hành động cụ thể: khảo sát, thử nghiệm, tính toán chi phí…"></textarea></div>
-          <div class="nav-btns"><button class="secondary" onclick="wizBack()">← Quay lại</button><button id="btnEval" class="primary" onclick="wizSave()">Lưu đánh giá</button></div>
-          <div id="afterEval" class="hidden" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-            <button class="secondary" onclick="wizNewAttempt()" id="nextRoundBtn">Sang lượt tiếp theo</button>
-            <button class="secondary" onclick="showTab('screen')">Xem kết quả các nhóm</button>
-          </div>
-        </div>
-
-        <div id="studentMsg" class="notice hidden" role="status"></div><p class="privacy-note">Không nhập họ tên đầy đủ, số điện thoại hoặc thông tin tài khoản.</p>
-      </div>
-    </section>
+    <section id="student" class="panel"><div class="card narrow">
+      <p class="eyebrow">LẦN ĐẦU DÙNG AI? MÌNH LÀM TỪNG BƯỚC.</p><h1>Bàn nhóm</h1><p class="muted">Có mẫu để bắt đầu. Chỉ cần một câu ngắn bằng lời nhóm.</p>
+      <div id="roundTabs" class="stage-nav" aria-label="Ba lượt thực hành"></div>
+      <details class="role-box"><summary>Tình huống chung & cách chia việc</summary><p id="sharedScenario"></p><p id="groupRoles"></p><p class="small">Đổi người thao tác sau giờ nghỉ. Không cần tính vốn hay mua bán thật.</p></details>
+      <div id="roundBrief" class="round-brief" aria-live="polite"></div>
+      <div id="progress" class="progress"><div class="dot active" data-s="1" data-label="Vào nhóm"><span>1</span></div><div class="bar"></div><div class="dot" data-s="3" data-label="Gửi câu hỏi"><span>2</span></div><div class="bar"></div><div class="dot" data-s="5" data-label="Đọc & ghi lại"><span>3</span></div></div>
+      <div id="s1" class="wiz active"><h2>Vào nhóm của bạn</h2><p class="small">Mã phòng có trên màn chiếu. Chỉ một thiết bị gửi AI cho mỗi nhóm.</p><label for="wRoom">Mã phòng</label><input id="wRoom" maxlength="8" placeholder="Nhập mã trên màn chiếu" autocomplete="off"><label for="wTeam">Bạn ở nhóm nào?</label><select id="wTeam"><option value="1">Nhóm 1</option><option value="2">Nhóm 2</option><option value="3">Nhóm 3</option><option value="4">Nhóm 4</option><option value="5">Nhóm 5</option></select><button class="primary" onclick="wizNext()">Bắt đầu hỏi thử →</button></div>
+      <input id="wProblem" type="hidden"><input id="wUserDesc" type="hidden">
+      <div id="s3" class="wiz"><h2>Đọc mẫu rồi gửi thử</h2><p class="small">Bạn được giữ nguyên câu mẫu hoặc sửa một chi tiết. Chưa cần biết công thức viết prompt.</p><div id="notesField" class="hidden"><label for="roundNotes">Bạn vừa nghe điều gì về bữa sáng? <span class="small">Không bắt buộc</span></label><textarea id="roundNotes" maxlength="250" placeholder="Ví dụ: Một bạn thường mang bánh từ nhà."></textarea></div><div id="learningOptions" class="presets hidden" aria-label="Chọn cách giải thích"><button class="preset-btn" onclick="useLearningPrompt('simple')">Giải thích đơn giản hơn</button><button class="preset-btn" onclick="useLearningPrompt('example')">Cho ví dụ</button><button class="preset-btn" onclick="useLearningPrompt('question')">Hỏi tôi một câu dễ</button></div><p id="learningHint" class="small hidden">Ba nút chỉ thay câu hỏi bên dưới. Chọn một cách rồi gửi một lần.</p><label for="wPrompt">Câu hỏi gửi AI <span class="small">Đã điền mẫu cho bạn</span></label><textarea id="wPrompt" maxlength="600"></textarea><div id="wPromptC" class="char-count">0 / 600</div><button class="secondary" onclick="useRoundPrompt()">Điền lại câu mẫu</button><div class="nav-btns"><button class="secondary" onclick="wizBack()">← Mã phòng & nhóm</button><button id="btnSend" class="primary" onclick="wizSend()">Gửi câu hỏi cho AI</button></div></div>
+      <div id="s5" class="wiz"><h2>Đọc và ghi một câu của nhóm</h2><p class="small">Một bạn đọc, cả nhóm chọn. Chưa hiểu hoặc chưa chọn được cũng có thể ghi rõ.</p><details id="answerDetails" open><summary>Đọc gợi ý AI</summary><div id="s4answer" class="answer"></div></details><label id="s4choiceLabel" for="wChosen">Nhóm chọn câu hỏi nào? Vì sao?</label><textarea id="wChosen" maxlength="300" placeholder="Nhóm chọn… vì…"></textarea><details class="role-box"><summary>Xem ví dụ cách trả lời</summary><p id="choiceExample"></p><p class="small">Đây là ví dụ để bắt đầu. Bạn có thể nói cách khác hoặc ghi điều chưa hiểu.</p></details><label for="evVerify">Nhóm muốn hỏi thêm điều gì? <span class="small">Không bắt buộc</span></label><textarea id="evVerify" maxlength="300" placeholder="Ví dụ: Nếu bạn không ăn sáng thì nên hỏi tiếp thế nào?"></textarea><div class="nav-btns"><button id="btnEval" class="primary" onclick="wizSave()">Lưu câu trả lời của nhóm</button></div><div id="afterEval" class="hidden"><p class="notice success">Đã xong lượt này. Chờ người điều phối hướng dẫn chặng tiếp theo nhé.</p><div class="nav-btns"><button class="primary" id="nextRoundBtn" onclick="wizNewAttempt()">Sang lượt tiếp theo →</button><button class="secondary" onclick="showTab('screen')">Xem chia sẻ của các nhóm</button></div></div></div>
+      <div id="studentMsg" class="notice hidden" role="status"></div><p id="draftStatus" class="small" role="status"></p><p class="privacy-note">Không nhập họ tên đầy đủ, số điện thoại hoặc thông tin tài khoản.</p>
+    </div></section>
 
     <!-- ===== GIẢNG VIÊN ===== -->
     <section id="teacher" class="panel">
@@ -162,7 +89,7 @@
     <section id="screen" class="panel">
       <div class="card">
         <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-          <div><h1>Sân khấu quyết định</h1><p class="muted">Vấn đề → Quyết định trước/sau → Bằng chứng → Thử nghiệm 7 ngày. Mỗi nhóm 2 phút trình bày + 1 phút nhận câu hỏi.</p></div>
+          <div><h1>Sân khấu chia sẻ</h1><p class="muted">Mỗi nhóm chia sẻ một phút: Nhóm đã hỏi… Nhóm chọn… vì… Nhóm hiểu thêm… Không xếp hạng đúng sai.</p></div>
           <div><label for="screenRoom">Mã phòng</label><input id="screenRoom" maxlength="8" placeholder="Nhập mã phòng" style="min-width:150px"></div>
         </div>
         <div id="teamOverview" class="team-overview hidden"></div>
@@ -172,7 +99,7 @@
 
     </section>
 
-    <section id="reflection" class="panel"><div class="card narrow"><p class="eyebrow">MANG MỘT VIỆC NHỎ VỀ LÀM</p><h1>Phiếu ra về</h1><p>Viết cá nhân trong 3 phút. Chia sẻ tự nguyện. Nội dung lưu trên thiết bị này, không gửi lên Sân khấu. Mỗi thiết bị giữ một phiếu; nếu dùng chung, hãy tải phiếu trước khi người tiếp theo viết.</p><label for="exitChange">Một điều khiến tôi đổi ý</label><textarea id="exitChange" maxlength="700"></textarea><label for="exitAction">Một việc tôi sẽ thử, và khi nào</label><textarea id="exitAction" maxlength="700"></textarea><label for="exitTopic">Chủ đề tôi muốn trao đổi tiếp</label><select id="exitTopic"><option value="">Chọn chủ đề…</option><option>Kiểm chứng ý tưởng kinh doanh</option><option>Marketing với AI</option><option>Học và làm việc nhóm với AI</option><option>Chủ đề khác (ghi bên dưới)</option></select><label for="exitOther">Điều tôi muốn hỏi thêm</label><textarea id="exitOther" maxlength="700"></textarea><p id="exitStatus" class="small" role="status"></p><button class="primary" onclick="downloadReflection()">Tải phiếu của tôi</button><button class="secondary" onclick="clearReflection()">Xóa phiếu trên thiết bị</button><p class="small">Bình chọn chung bằng giơ tay ở cuối chương trình; phiếu này không phải hệ thống bình chọn trực tuyến.</p></div></section>
+    <section id="reflection" class="panel"><div class="card narrow"><p class="eyebrow">MANG MỘT VIỆC NHỎ VỀ LÀM</p><h1>Phiếu ra về</h1><p>Viết một câu ngắn trong 3 phút. Chia sẻ tự nguyện. Nội dung lưu trên thiết bị này, không gửi lên Sân khấu. Mỗi thiết bị giữ một phiếu; nếu dùng chung, hãy tải phiếu trước khi người tiếp theo viết.</p><label for="exitChange">Một điều hôm nay tôi hiểu thêm</label><textarea id="exitChange" maxlength="700"></textarea><label for="exitAction">Một việc nhỏ tôi muốn thử</label><textarea id="exitAction" maxlength="700"></textarea><label for="exitTopic">Chủ đề tôi muốn trao đổi tiếp</label><select id="exitTopic"><option value="">Chọn chủ đề…</option><option>Kiểm chứng ý tưởng kinh doanh</option><option>Marketing với AI</option><option>Học và làm việc nhóm với AI</option><option>Chủ đề khác (ghi bên dưới)</option></select><label for="exitOther">Điều tôi muốn hỏi thêm</label><textarea id="exitOther" maxlength="700"></textarea><p id="exitStatus" class="small" role="status"></p><button class="primary" onclick="downloadReflection()">Tải phiếu của tôi</button><button class="secondary" onclick="clearReflection()">Xóa phiếu trên thiết bị</button><p class="small">Bình chọn chung bằng giơ tay ở cuối chương trình; phiếu này không phải hệ thống bình chọn trực tuyến.</p></div></section>
 
     <!-- ===== KỊCH BẢN ===== -->
     <section id="script" class="panel">
@@ -198,14 +125,14 @@
           <div id="scriptSaveMsg" class="notice hidden" style="margin-top:8px"></div>
         </div>
 
-        <p class="notice">150 phút tính từ lúc bắt đầu. Quy mô dự kiến: 30 sinh viên / 5 nhóm. Marketing dành cho buổi tiếp theo.</p><div class="nav-btns"><a class="secondary link-button" href="loi-dan.html" target="_blank" rel="noopener">Mở bản lời dẫn để đọc / in</a><button class="secondary" onclick="resetWorkshopScript()">Dùng kịch bản mới</button></div><details class="role-box"><summary>Lời dẫn đầy đủ từ đầu đến cuối</summary><p class="small">Lời nói mẫu, không cần đọc liên tục. Dành các khoảng dừng cho sinh viên thảo luận.</p><div id="speechFull"></div></details><div id="scriptBlocks"></div>
+        <p class="notice">Bản nhập môn cho sinh viên năm nhất. Làm mẫu trước, làm cùng rồi tự thử. 150 phút, dự kiến 30 sinh viên / 5 nhóm.</p><div class="nav-btns"><a class="secondary link-button" href="loi-dan.html?version=beginner" target="_blank" rel="noopener">Mở bản lời dẫn để đọc / in</a><a class="secondary link-button" href="AI-On-Nhap-mon-Nam-1.pdf" target="_blank" rel="noopener">Tải bản PDF nhập môn</a><button class="secondary" onclick="resetWorkshopScript()">Dùng kịch bản mới</button></div><details class="role-box"><summary>Lời dẫn đầy đủ từ đầu đến cuối</summary><p class="small">Lời nói mẫu, không cần đọc liên tục. Dành các khoảng dừng cho sinh viên thảo luận.</p><div id="speechFull"></div></details><div id="scriptBlocks"></div>
       </div>
     </section>
 
-    <p class="footer">AI đưa ra gợi ý; sinh viên chịu trách nhiệm kiểm tra tính phù hợp và quyết định bước tiếp theo.</p>
+    <p class="footer">AI có thể nhầm. Điều chưa rõ, mình cùng hỏi lại hoặc đối chiếu tài liệu môn học.</p>
   </main>
 
-<script src="workshop-content.js"></script>
+<script src="workshop-content.js?v=beginner-v1"></script>
 <script>
 const FUNCTION_URL = "https://qqagprguagjwrnuzozco.supabase.co/functions/v1/ai-on";
 const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxYWdwcmd1YWdqd3JudXpvemNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjI2NTAsImV4cCI6MjExMjA5ODY1MH0.45xJM1vEA2_zlRhSv8SlD72VTbuWsRWw8epk10qO6P8";
@@ -234,8 +161,6 @@ function charCounter(inputId,countId,max){
   function up(){const l=inp.value.length;cnt.textContent=l.toLocaleString("vi-VN")+" / "+max.toLocaleString("vi-VN");cnt.className="char-count"+(l>=max?" full":l>=max*.85?" near":"");}
   inp.addEventListener("input",up);up();
 }
-charCounter("wProblem","wProblemC",700);
-charCounter("wUserDesc","wUserDescC",500);
 charCounter("wPrompt","wPromptC",600);
 $("wRoom").addEventListener("input",()=>{$("wRoom").value=$("wRoom").value.toUpperCase();});
 
@@ -258,82 +183,28 @@ const W={step:1,activity:"solve",subId:"",answer:""};
 
 function wizGo(n){
   W.step=n;
-  for(let i=1;i<=5;i++) $("s"+i).classList.toggle("active",i===n);
-  document.querySelectorAll("#progress .dot").forEach(d=>{const s=+d.dataset.s;d.classList.toggle("done",s<n);d.classList.toggle("active",s===n);});
-  document.querySelectorAll("#progress .bar").forEach((b,i)=>b.classList.toggle("done",i+1<n));
-  if(n===2) updateStep2();
-  if(n===3) updateStep3();
-  if(n===4) updateStep4();
+  for(const i of [1,3,5]) $("s"+i).classList.toggle("active",i===n);
+  document.querySelectorAll("#progress .dot").forEach(d=>{const step=+d.dataset.s;d.classList.toggle("done",step<n);d.classList.toggle("active",step===n);});
+  document.querySelectorAll("#progress .bar").forEach((bar,i)=>bar.classList.toggle("done",[1,3][i]<n));
   $("studentMsg").className="notice hidden";
-  $("progress").scrollIntoView({behavior:"smooth",block:"start"});
+  if(n===5){$("s4answer").textContent=W.answer;$("s4choiceLabel").textContent=WORKSHOP.stages.find(x=>x.id===W.activity).choice;}
+  if(n!==1) $("progress").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-const ACT=Object.fromEntries(WORKSHOP.stages.map(stage=>[stage.id,{
-  title:"Làm rõ bài toán của nhóm", desc:stage.task,
-  lA:"Vấn đề: ai gặp, khi nào, hiện đang xử lý ra sao?", phA:"Kể một tình huống cụ thể trong đời sống sinh viên…",
-  lB:"Khách hàng và nguồn lực của nhóm", phB:"Ai đang gặp vấn đề? Nhóm có thời gian, kỹ năng gì? Ngân sách thử nghiệm giả lập tối đa 1 triệu đồng, 7 ngày.",
-  summaryLabel:"Bài toán xuyên suốt", summaryB:"Bối cảnh", tip:stage.prompt,
-  choice:stage.choice, display:stage.name,
-  presets:stage.id==="solve"?[
-    ["Sinh viên vội đi học buổi sáng, thường bỏ bữa hoặc chờ mua quá lâu. Cần tìm hiểu cách họ đang xử lý và thử một giải pháp nhỏ trong 7 ngày.","Bữa sáng"],
-    ["Sinh viên có sách và đồ dùng không còn cần, nhưng khó tìm người mua phù hợp trong trường. Thử xác định điểm bất tiện và cách kết nối trong 7 ngày.","Đồ dùng cũ"],
-    ["Sinh viên muốn học nhóm nhưng khó tìm người cùng mục tiêu và lịch rảnh. Tìm hiểu trải nghiệm thực tế rồi thử một cách ghép nhóm nhỏ trong 7 ngày.","Học nhóm"],
-    ["Câu lạc bộ có người đăng ký nhưng ít người đến buổi sinh hoạt. Tìm hiểu nguyên nhân rồi thử một thay đổi nhỏ trong 7 ngày.","Câu lạc bộ"]
-  ]:null
-}]));
-
-function updateStep2(){
-  const c=ACT[W.activity];
-  $("s2title").textContent=c.title;
-  $("s2desc").textContent=c.desc;
-  $("s2lA").textContent=c.lA;
-  $("wProblem").placeholder=c.phA;
-  $("s2lB").textContent=c.lB;
-  $("wUserDesc").placeholder=c.phB;
-  $("presets").classList.toggle("hidden",!c.presets);
-  $("presets").innerHTML=c.presets?c.presets.map(([v,l])=>`<button class="preset-btn" data-v="${esc(v)}">${esc(l)}</button>`).join("")+`<button class="preset-btn" data-v="">Ý tưởng khác…</button>`:"";
-}
-
-function updateStep3(){
-  const c=ACT[W.activity];
-  const prob=$("wProblem").value.trim();
-  const desc=$("wUserDesc").value.trim();
-  $("s3summary").innerHTML=`<strong>${c.summaryLabel}:</strong> ${esc(prob.slice(0,120))}${prob.length>120?"…":""}`+(desc?`<br><strong>${c.summaryB}:</strong> ${esc(desc.slice(0,100))}${desc.length>100?"…":""}`:"");
-  $("s3tip").textContent=c.tip;
-}
-
-function updateStep4(){
-  $("s4answer").textContent=W.answer;
-  $("s4choiceLabel").textContent=ACT[W.activity].choice;
-}
-
+const ACT=Object.fromEntries(WORKSHOP.stages.map(x=>[x.id,{display:x.name,summaryLabel:"Tình huống chung"}]));
 function wizNext(){
-  const n=W.step;
-  if(n===1){
-    const room=$("wRoom").value.trim().toUpperCase();
-    if(!room){msg("studentMsg","Nhập mã phòng được chiếu trên màn hình.","error");return;}
-    wizGo(2);
-  }else if(n===2){
-    if($("wProblem").value.trim().length<8){msg("studentMsg","Mô tả bài toán ít nhất 8 ký tự.","error");return;}
-    wizGo(3);
-  }else if(n===4){
-    wizGo(5);
-  }
+  if(!$("wRoom").value.trim()){msg("studentMsg","Nhập mã phòng trên màn chiếu nhé. Chưa tìm thấy thì hỏi người điều phối.","error");return;}
+  wizGo(W.subId?5:3);saveWorkshopDraft();
 }
-function wizBack(){
-  if(W.step===2) wizGo(1);
-  else if(W.step===3) wizGo(2);
-  else if(W.step===5) wizGo(4);
-}
+function wizBack(){wizGo(1);saveWorkshopDraft();}
 
 async function wizSend(){
   if(W.busy)return;
   const prompt=buildRoundPrompt();
   if(prompt.length<12){msg("studentMsg","Yêu cầu cần ít nhất 12 ký tự.","error");return;}
-  if(W.subId){msg("studentMsg","Lượt này đã có kết quả. Hãy lưu đánh giá rồi chuyển lượt.","warning");return;}
+  if(W.subId){msg("studentMsg","Lượt này đã có kết quả. Lưu câu trả lời của nhóm rồi chuyển lượt nhé.","warning");return;}
   if(!validateRound()) return;
   const btn=$("btnSend");setWorkshopBusy(true);btn.textContent="Đang gửi…";
-  msg("studentMsg","AI đang xử lý. Cả nhóm cùng đọc và chuẩn bị đánh giá…");
+  msg("studentMsg","Đang chờ AI. Cả nhóm có thể cùng đọc lại câu hỏi…");
   try{
     const d=await callApi("ask-ai",{
       code:$("wRoom").value.trim().toUpperCase(),
@@ -344,9 +215,9 @@ async function wizSend(){
       prompt:prompt
     },60000);
     W.subId=d.submission_id;W.answer=d.answer;saveWorkshopDraft();
-    wizGo(4);
+    wizGo(5);
   }catch(e){msg("studentMsg",e.message,"error");}
-  finally{setWorkshopBusy(false);btn.textContent="Gửi yêu cầu cho AI";}
+  finally{setWorkshopBusy(false);btn.textContent="Gửi câu hỏi cho AI";}
 }
 
 async function wizSave(){
@@ -359,29 +230,20 @@ async function wizSave(){
       submission_id:W.subId,
       chosen_solution:$("wChosen").value.trim(),
       evaluation:{
-        useful:$("evUseful").value.trim(),
-        assumptions:$("evAssumptions").value.trim(),
+        useful:$("wChosen").value.trim(),
+        assumptions:"",
         verify:$("evVerify").value.trim(),
-        next_steps:$("evNextSteps").value.trim()
+        next_steps:""
       }
     });
     W.evaluated=true;saveWorkshopDraft();renderRound();
-    msg("studentMsg","Đã lưu quyết định và phản tư của nhóm.","success");
-    $("afterEval").classList.remove("hidden");$("afterEval").style.display="flex";
+    msg("studentMsg","Đã lưu! Nhóm vừa hoàn thành một lượt thực hành.","success");
+    $("afterEval").classList.remove("hidden");$("afterEval").style.display="block";
   }catch(e){msg("studentMsg",e.message,"error");}
   finally{setWorkshopBusy(false);btn.disabled=false;}
 }
 
 function wizNewAttempt(){advanceRound();}
-
-// Preset buttons
-$("presets").addEventListener("click",e=>{
-  const btn=e.target.closest(".preset-btn");if(!btn) return;
-  document.querySelectorAll(".preset-btn").forEach(b=>b.classList.remove("sel"));
-  btn.classList.add("sel");$("wProblem").value=btn.dataset.v;
-  $("wProblem").dispatchEvent(new Event("input"));
-  if(!btn.dataset.v) $("wProblem").focus();
-});
 
 // ===== GIẢNG VIÊN =====
 let teacherRoom=localStorage.getItem("aion_room")||"";
@@ -555,11 +417,8 @@ async function loadSubmissions(){
     for(const it of d.items){const old=latest.get(it.team_no);if(!old||new Date(it.created_at)>new Date(old.created_at))latest.set(it.team_no,it);}
     root.innerHTML=latest.size?[...latest.values()].sort((a,b)=>a.team_no-b.team_no).map(it=>{
       const history=d.items.filter(x=>x.team_no===it.team_no).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
-      const decision=history.filter(x=>x.activity_type!=="learn").at(-1)||it;
-      const learning=history.filter(x=>x.activity_type==="learn").at(-1);
-      const ev=decision.evaluation||{};
-      return `<article class="submission decision-card"><div class="team">Nhóm ${it.team_no} · ${esc((ACT[it.activity_type]||ACT.solve).display)}</div><h2>${esc(it.problem)}</h2><h3>Quyết định trước / sau</h3><p>${esc(decision.chosen_solution||"Nhóm đang thảo luận và chưa lưu quyết định.")}</p><h3>Đánh đổi và giả định</h3><p>${esc(ev.assumptions||"Chưa lưu.")}</p><h3>Bằng chứng / Điều cần kiểm chứng</h3><p>${esc(ev.verify||"Chưa lưu.")}</p><h3>Thử nghiệm 7 ngày</h3><p>${esc(ev.next_steps||"Chưa lưu.")}</p>${learning?`<h3>Nhóm tự giải thích điều vừa học</h3><p>${esc(learning.chosen_solution||"Đang tự giải thích, chưa lưu.")}</p>`:""}<details><summary>Hành trình ${history.length}/3 lượt của nhóm</summary>${history.map(x=>`<div class="history-item"><h3>${esc((ACT[x.activity_type]||ACT.solve).display)}</h3><p><strong>Nhóm chọn:</strong> ${esc(x.chosen_solution||"Chưa lưu")}</p><p><strong>Chọn / sửa / bác bỏ:</strong> ${esc(x.evaluation?.useful||"Chưa lưu")}</p><p><strong>Giả định / đánh đổi:</strong> ${esc(x.evaluation?.assumptions||"Chưa lưu")}</p><p><strong>Kiểm chứng:</strong> ${esc(x.evaluation?.verify||"Chưa lưu")}</p><p><strong>Bước thử:</strong> ${esc(x.evaluation?.next_steps||"Chưa lưu")}</p><details><summary>Xem câu hỏi và gợi ý AI</summary><p>${esc(x.prompt)}</p><div class="answer">${esc(x.answer||"Đang xử lý…")}</div></details></div>`).join("")}</details></article>`;
-    }).join(""):`<div class="card muted">Chưa có bài nhóm. Trong lúc chờ, mỗi nhóm ghi lựa chọn ban đầu trước khi hỏi AI.</div>`;
+      return `<article class="submission decision-card"><div class="team">Nhóm ${it.team_no} · ${esc((ACT[it.activity_type]||ACT.solve).display)}</div><h2>Nhóm chọn / hiểu được</h2><p>${esc(it.chosen_solution||"Nhóm đang đọc, chưa lưu câu trả lời.")}</p><h3>Muốn hỏi thêm</h3><p>${esc(it.evaluation?.verify||"Nhóm chưa có câu hỏi thêm.")}</p><details><summary>Xem lại ${history.length} lượt của nhóm</summary>${history.map(x=>`<div class="history-item"><h3>${esc((ACT[x.activity_type]||ACT.solve).display)}</h3><p>${esc(x.chosen_solution||"Đang đọc, chưa lưu.")}</p><p><strong>Hỏi thêm:</strong> ${esc(x.evaluation?.verify||"Chưa có.")}</p><details><summary>Câu hỏi và gợi ý AI</summary><p>${esc(x.prompt)}</p><div class="answer">${esc(x.answer||"Đang chờ AI…")}</div></details></div>`).join("")}</details></article>`;
+    }).join(""):`<div class="card muted">Chưa có bài nhóm. Người điều phối làm mẫu trước, sau đó mỗi nhóm thử cùng một câu hỏi.</div>`;
   }catch(e){
     $("submissions").innerHTML=`<div class="card error">Lỗi tải dữ liệu: ${esc(e.message)}</div>`;
   }
@@ -650,8 +509,8 @@ async function loadScript(){
   try{
     const d=await callApi("load-script",{version:WORKSHOP.version},10000);
     if(d.version===WORKSHOP.version&&d.blocks?.length){scriptBlocks=d.blocks;$("scriptStatus").textContent="Kịch bản thảo luận đã lưu trên máy chủ.";}
-    else $("scriptStatus").textContent="Kịch bản thảo luận mới · 150 phút. Bản cũ trên máy chủ không ghi đè bản này.";
-  }catch{$("scriptStatus").textContent="Kịch bản thảo luận mới · có thể đọc khi không có mạng.";}
+    else $("scriptStatus").textContent="Kịch bản nhập môn · 150 phút. Bản cũ không ghi đè bản này.";
+  }catch{$("scriptStatus").textContent="Kịch bản nhập môn · có thể đọc khi không có mạng.";}
   renderScript();
 }
 loadScript();
@@ -671,6 +530,6 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js?v=20261211-2"></script>
+<script src="workshop-ui.js?v=20261211-beginner"></script>
 </body>
 </html>
