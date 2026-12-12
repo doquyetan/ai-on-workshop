@@ -117,10 +117,9 @@ test('API failure keeps sample and releases form so facilitator can help',async(
  const a=app(new Map(),{failAsk:true});start(a);await a.run('wizSend()');assert.equal(a.run('!!W.busy'),false);
  assert.equal(a.nodes.get('wRoom').disabled,false);assert.match(a.nodes.get('wPrompt').value,/3 nguyên nhân/);assert.match(a.nodes.get('studentMsg').textContent,/Mất kết nối/);
 });
-test('shared screen escapes answers and optional questions, private exit form stays local',async()=>{
+test('shared screen escapes answers and optional questions',async()=>{
  const a=app();start(a);await finish(a,'Nhóm chọn hỏi về ăn sáng.');a.fill('evVerify','<script>bad()</script>');await a.run('wizSave()');a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
  assert.match(a.nodes.get('submissions').innerHTML,/Bật tư duy kinh doanh/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
- const before=a.calls.length;a.fill('exitChange','Tôi biết nhờ AI cho ví dụ.');assert.equal(a.calls.length,before);assert.match(app(a.storage).nodes.get('exitChange').value,/cho ví dụ/);
 });
 test('real screen loads live room data',async()=>{
  const a=app();a.fill('screenRoom','REAL01');await a.run('loadSubmissions()');

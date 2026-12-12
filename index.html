@@ -101,7 +101,7 @@
 
     </section>
 
-    <section id="reflection" class="panel"><div class="card narrow"><p class="eyebrow">MANG MỘT VIỆC NHỎ VỀ LÀM</p><h1>Phiếu ra về</h1><p>Viết một câu ngắn trong 3 phút. Chia sẻ tự nguyện. Nội dung lưu trên thiết bị này, không gửi lên Sân khấu. Mỗi thiết bị giữ một phiếu; nếu dùng chung, hãy tải phiếu trước khi người tiếp theo viết.</p><label for="exitChange">Một điều thay đổi trong cách nhìn vấn đề</label><textarea id="exitChange" maxlength="700"></textarea><label for="exitAction">Một cách học tôi muốn thử tiếp</label><textarea id="exitAction" maxlength="700"></textarea><label for="exitTopic">Chủ đề tôi muốn trao đổi tiếp</label><select id="exitTopic"><option value="">Chọn chủ đề…</option><option>Kiểm chứng ý tưởng kinh doanh</option><option>Marketing với AI</option><option>Học và làm việc nhóm với AI</option><option>Chủ đề khác (ghi bên dưới)</option></select><label for="exitOther">Điều tôi muốn hỏi thêm</label><textarea id="exitOther" maxlength="700"></textarea><p id="exitStatus" class="small" role="status"></p><button class="primary" onclick="downloadReflection()">Tải phiếu của tôi</button><button class="secondary" onclick="clearReflection()">Xóa phiếu trên thiết bị</button><p class="small">Bình chọn chung bằng giơ tay ở cuối chương trình; phiếu này không phải hệ thống bình chọn trực tuyến.</p></div></section>
+    <section id="reflection" class="panel"><div class="card narrow"><p class="eyebrow">MANG MỘT VIỆC NHỎ VỀ LÀM</p><h1>Phiếu ra về</h1><p class="muted">Bài thu hoạch cuối chương trình. Bài nộp được gửi về hệ thống để nhóm điều phối tổng hợp báo cáo.</p><iframe id="surveyFrame" title="Phiếu ra về và bài thu hoạch" src="danh-gia.html?embed=1" style="width:100%;height:1500px;border:0"></iframe></div></section>
 
     <!-- ===== KỊCH BẢN ===== -->
     <section id="script" class="panel">
@@ -174,6 +174,7 @@ function showTab(panel){
   if(!["guide","student","screen","reflection","script","teacher"].includes(panel)) panel="guide";
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel===panel));
   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===panel));
+  if(panel==="reflection"){const f=$("surveyFrame");const want="danh-gia.html?embed=1&room="+encodeURIComponent(teacherRoom||"");if(f&&f.getAttribute("src")!==want)f.setAttribute("src",want);}
   if(panel==="screen"){
     if(teacherRoom&&!$("screenRoom").value) $("screenRoom").value=teacherRoom;
     startScreen();
@@ -571,7 +572,7 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js?v=projector-v1"></script>
+<script src="workshop-ui.js?v=survey-merge-v1"></script>
 <script src="timed-rounds.js?v=rounds-v1"></script>
 </body>
 </html>

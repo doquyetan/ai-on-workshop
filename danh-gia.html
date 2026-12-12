@@ -51,6 +51,10 @@ table.report th,table.report td{border-bottom:1px solid var(--line);padding:10px
 table.report th{color:#0c2652;font-size:13px;background:#f5f6fb}
 .table-scroll{overflow-x:auto}
 [hidden]{display:none!important}
+body.embed{background:transparent}
+body.embed .survey-wrap{padding:0;max-width:none}
+body.embed .survey-head{display:none}
+body.embed .card-box{box-shadow:none;border:0;padding:6px 4px}
 </style>
 </head>
 <body>
@@ -110,6 +114,24 @@ table.report th{color:#0c2652;font-size:13px;background:#f5f6fb}
         <label for="questIn">Điều bạn còn muốn hỏi <span class="hint">(không bắt buộc)</span></label>
         <textarea id="questIn" maxlength="700"></textarea>
       </div>
+
+      <fieldset class="q" id="qWant">
+        <legend>Bạn có muốn tham gia một buổi tiếp theo về AI không?</legend>
+        <div class="choice">
+          <label><input type="radio" name="want" value="co"><span>Có, tôi muốn tham gia</span></label>
+          <label><input type="radio" name="want" value="co_the"><span>Có thể, tùy lịch học</span></label>
+          <label><input type="radio" name="want" value="khong"><span>Không cần thiết</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q" id="qTopic">
+        <legend>Nếu có buổi tiếp theo, bạn muốn trao đổi chủ đề nào?</legend>
+        <div class="choice">
+          <label><input type="radio" name="topic" value="kiem_chung"><span>Kiểm chứng ý tưởng kinh doanh</span></label>
+          <label><input type="radio" name="topic" value="marketing_ai"><span>Marketing với AI</span></label>
+          <label><input type="radio" name="topic" value="hoc_nhom_ai"><span>Học và làm việc nhóm với AI</span></label>
+          <label><input type="radio" name="topic" value="khac"><span>Chủ đề khác (ghi ở câu hỏi thêm)</span></label>
+        </div>
+      </fieldset>
 
       <button class="btn" id="submitBtn" type="submit">Gửi bài thu hoạch</button>
       <p class="status" id="formStatus" role="status"></p>
@@ -179,6 +201,8 @@ const CHECK = {
   quang_cao: "Chạy quảng cáo"
 };
 const CHECK_RIGHT = "hoi_nguoi_mua";
+const WANT = {co: "Có, muốn tham gia", co_the: "Có thể", khong: "Không cần thiết"};
+const TOPIC = {kiem_chung: "Kiểm chứng ý tưởng kinh doanh", marketing_ai: "Marketing với AI", hoc_nhom_ai: "Học và làm việc nhóm với AI", khac: "Chủ đề khác"};
 
 async function callApi(action, payload = {}, timeoutMs = 20000) {
   const ctrl = new AbortController();
@@ -241,6 +265,10 @@ $("surveyForm").addEventListener("submit", async (e) => {
   }
   const checkEl = document.querySelector('input[name="check"]:checked');
   const checkAnswer = checkEl ? checkEl.value : "";
+  const wantEl = document.querySelector('input[name="want"]:checked');
+  const topicEl = document.querySelector('input[name="topic"]:checked');
+  const wantNext = wantEl ? wantEl.value : "";
+  const nextTopic = topicEl ? topicEl.value : "";
   const mindset = $("mindIn").value.trim();
   const learning = $("learnIn").value.trim();
   const question = $("questIn").value.trim();
@@ -250,6 +278,8 @@ $("surveyForm").addEventListener("submit", async (e) => {
   if (major.length < 2) return setStatus(status, "Nhập ngành học.", "error");
   if (STAGES.some(s => !levels[s.key])) return setStatus(status, "Chọn mức hiểu cho cả ba chặng.", "error");
   if (!checkAnswer) return setStatus(status, "Chọn đáp án cho câu kiểm tra.", "error");
+  if (!wantNext) return setStatus(status, "Cho biết bạn có muốn tham gia buổi sau không.", "error");
+  if (!nextTopic) return setStatus(status, "Chọn chủ đề muốn trao đổi tiếp.", "error");
   if (!mindset || !learning) return setStatus(status, "Hãy trả lời hai câu cuối.", "error");
 
   const btn = $("submitBtn");
@@ -257,7 +287,7 @@ $("surveyForm").addEventListener("submit", async (e) => {
   setStatus(status, "Đang gửi…");
   try {
     await callApi("submit-survey", {
-      room, student_name: name, major, levels, check_answer: checkAnswer, mindset, learning, question
+      room, student_name: name, major, levels, check_answer: checkAnswer, next_topic: nextTopic, want_next: wantNext, mindset, learning, question
     });
     showView("thanksView");
   } catch (err) {
@@ -288,14 +318,22 @@ function renderReport(items) {
     const pct = Math.round(n / (items.length || 1) * 100);
     return `<div class="bar-line"><span>${esc(label)}${k === CHECK_RIGHT ? " (đúng)" : ""}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong>${n}</strong></div>`;
   }).join("");
-  $("repBars").innerHTML = bars + `<div class="bar-row"><h3>Câu kiểm tra nhanh</h3>${checkRows}</div>`;
+  const countRows = (map, field) => Object.entries(map).map(([k, label]) => {
+    const n = items.filter(it => it[field] === k).length;
+    const pct = Math.round(n / (items.length || 1) * 100);
+    return `<div class="bar-line"><span>${esc(label)}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong>${n}</strong></div>`;
+  }).join("");
+  $("repBars").innerHTML = bars
+    + `<div class="bar-row"><h3>Câu kiểm tra nhanh</h3>${checkRows}</div>`
+    + `<div class="bar-row"><h3>Tham gia buổi tiếp theo về AI?</h3>${countRows(WANT, "want_next")}</div>`
+    + `<div class="bar-row"><h3>Chủ đề muốn trao đổi tiếp</h3>${countRows(TOPIC, "next_topic")}</div>`;
 
-  const head = `<tr><th>Thời điểm</th><th>Họ và tên</th><th>Ngành học</th>${STAGES.map(s => `<th>${esc(s.key.toUpperCase())}</th>`).join("")}<th>Câu kiểm tra</th><th>Cách nghĩ mang về</th><th>Cách học sẽ thử</th><th>Câu hỏi thêm</th></tr>`;
+  const head = `<tr><th>Thời điểm</th><th>Họ và tên</th><th>Ngành học</th>${STAGES.map(s => `<th>${esc(s.key.toUpperCase())}</th>`).join("")}<th>Câu kiểm tra</th><th>Tham gia buổi sau</th><th>Chủ đề muốn trao đổi</th><th>Cách nghĩ mang về</th><th>Cách học sẽ thử</th><th>Câu hỏi thêm</th></tr>`;
   const body = items.map(it => {
     const t = new Date(it.created_at).toLocaleString("vi-VN");
-    return `<tr><td>${esc(t)}</td><td>${esc(it.student_name)}</td><td>${esc(it.major)}</td>${STAGES.map(s => `<td>${esc(LEVEL_LABEL[it.levels?.[s.key]] || "")}</td>`).join("")}<td>${esc(CHECK[it.check_answer] || "")}${it.check_answer === CHECK_RIGHT ? " ✓" : ""}</td><td>${esc(it.mindset)}</td><td>${esc(it.learning)}</td><td>${esc(it.question)}</td></tr>`;
+    return `<tr><td>${esc(t)}</td><td>${esc(it.student_name)}</td><td>${esc(it.major)}</td>${STAGES.map(s => `<td>${esc(LEVEL_LABEL[it.levels?.[s.key]] || "")}</td>`).join("")}<td>${esc(CHECK[it.check_answer] || "")}${it.check_answer === CHECK_RIGHT ? " ✓" : ""}</td><td>${esc(WANT[it.want_next] || "")}</td><td>${esc(TOPIC[it.next_topic] || "")}</td><td>${esc(it.mindset)}</td><td>${esc(it.learning)}</td><td>${esc(it.question)}</td></tr>`;
   }).join("");
-  $("repTable").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="10">Chưa có bài nộp.</td></tr>`}</tbody>`;
+  $("repTable").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="12">Chưa có bài nộp.</td></tr>`}</tbody>`;
   $("repBody").hidden = false;
 }
 
@@ -322,11 +360,11 @@ $("loadReport").addEventListener("click", async () => {
 
 $("csvBtn").addEventListener("click", () => {
   const esc2 = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const header = ["Thời điểm","Họ và tên","Ngành học","BẬT","NGHĨ","HỌC","Câu kiểm tra","Cách nghĩ mang về","Cách học sẽ thử","Câu hỏi thêm"];
+  const header = ["Thời điểm","Họ và tên","Ngành học","BẬT","NGHĨ","HỌC","Câu kiểm tra","Tham gia buổi sau","Chủ đề muốn trao đổi","Cách nghĩ mang về","Cách học sẽ thử","Câu hỏi thêm"];
   const rows = reportItems.map(it => [
     new Date(it.created_at).toLocaleString("vi-VN"), it.student_name, it.major,
     LEVEL_LABEL[it.levels?.bat] || "", LEVEL_LABEL[it.levels?.nghi] || "", LEVEL_LABEL[it.levels?.hoc] || "",
-    CHECK[it.check_answer] || "",
+    CHECK[it.check_answer] || "", WANT[it.want_next] || "", TOPIC[it.next_topic] || "",
     it.mindset, it.learning, it.question
   ].map(esc2).join(","));
   const csv = "﻿" + [header.map(esc2).join(","), ...rows].join("\r\n");
@@ -341,6 +379,7 @@ $("csvBtn").addEventListener("click", () => {
 /* ----- Khởi tạo ----- */
 (function boot() {
   const params = new URLSearchParams(location.search);
+  if (params.get("embed") === "1") document.body.classList.add("embed");
   if (params.get("report") === "1") {
     const room = params.get("room") || "";
     if (room) $("repRoom").value = room.trim().toUpperCase();

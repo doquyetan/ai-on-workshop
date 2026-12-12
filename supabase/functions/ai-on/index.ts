@@ -213,7 +213,7 @@ Deno.serve(async (req) => {
         return json({ error: "Mã điều phối không đúng." }, 401);
       const { data, error } = await db
         .from("workshop_surveys")
-        .select("id,student_name,major,levels,check_answer,mindset,learning,question,created_at")
+        .select("id,student_name,major,levels,check_answer,mindset,learning,question,next_topic,want_next,created_at")
         .eq("session_id", session.id)
         .order("created_at", { ascending: true })
         .limit(500);
@@ -240,6 +240,12 @@ Deno.serve(async (req) => {
       const checkAnswer = clean(body.check_answer, 20);
       if (!["giam_gia", "hoi_nguoi_mua", "quang_cao"].includes(checkAnswer))
         return json({ error: "Chọn đáp án cho câu kiểm tra." }, 400);
+      const nextTopic = clean(body.next_topic, 20);
+      if (!["kiem_chung", "marketing_ai", "hoc_nhom_ai", "khac"].includes(nextTopic))
+        return json({ error: "Chọn chủ đề muốn trao đổi tiếp." }, 400);
+      const wantNext = clean(body.want_next, 20);
+      if (!["co", "co_the", "khong"].includes(wantNext))
+        return json({ error: "Cho biết bạn có muốn tham gia buổi sau không." }, 400);
       const raw = body.levels && typeof body.levels === "object" ? body.levels : {};
       const levels: Record<string, string> = {};
       for (const k of KEYS) {
@@ -253,6 +259,8 @@ Deno.serve(async (req) => {
         major,
         levels,
         check_answer: checkAnswer,
+        next_topic: nextTopic,
+        want_next: wantNext,
         mindset,
         learning,
         question,

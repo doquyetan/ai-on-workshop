@@ -107,3 +107,5 @@ Báo cáo: nút "Báo cáo bài thu hoạch" trong Quản lý phòng, hoặc `da
 Triển khai: chạy `supabase/migrations/009_workshop_surveys.sql` trong SQL Editor của Supabase, rồi deploy Edge Function `ai-on` như các lần trước. Trước khi deploy, mã bài thu hoạch và báo cáo chưa hoạt động.
 
 Câu kiểm tra nhanh (Quán cà phê gần trường ít khách, nên làm gì trước khi giảm giá?) có đáp án đúng là "Hỏi người mua". Báo cáo hiển thị số lượt chọn từng đáp án và cột riêng trong bảng và CSV. Triển khai thêm `supabase/migrations/010_survey_check_question.sql` trước khi deploy Edge Function. Bài đã nộp trước đó để trống câu này.
+
+Phiếu ra về đã gộp vào bài thu hoạch: tab Phiếu ra về nhúng `danh-gia.html?embed=1`. Bài nộp có thêm mục tham gia buổi sau (Có, Có thể, Không cần thiết) và chủ đề muốn trao đổi. Báo cáo đếm hai mục này để quyết định có mở chủ đề mới không. Cần chạy thêm `supabase/migrations/011_survey_next_steps.sql`. Phiếu cá nhân cũ lưu trên thiết bị đã bị bỏ.

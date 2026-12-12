@@ -136,21 +136,6 @@ $('criteriaGrid').innerHTML=WORKSHOP.criteria.map(([name,description],i)=>`<arti
 $('speechFull').innerHTML=WORKSHOP.speech.map(x=>`<article class="speech-piece"><h2>${esc(x.title)}</h2><span class="small">${esc(x.time)}</span><p class="cue">${esc(x.cue)}</p><p>${esc(x.text)}</p></article>`).join('');
 function resetWorkshopScript(){if(!confirm('Dùng lại kịch bản nhập môn? Bản máy chủ chỉ đổi khi bấm Lưu.'))return;scriptBlocks=JSON.parse(JSON.stringify(WORKSHOP.blocks));renderScript();$('scriptStatus').textContent='Kịch bản BẬT, NGHĨ, HỌC. Chưa lưu lên máy chủ.';}
 
-const EXIT_FIELDS=['exitChange','exitAction','exitTopic','exitOther'];
-const exitDraft=readLocal('aion_exit_v1',{});
-for(const id of EXIT_FIELDS){
-  $(id).value=typeof exitDraft[id]==='string'?exitDraft[id]:'';
-  $(id).addEventListener('input',()=>{
-    const ok=writeLocal('aion_exit_v1',Object.fromEntries(EXIT_FIELDS.map(k=>[k,$(k).value])));
-    $('exitStatus').textContent=ok?'Đã giữ phiếu riêng trên thiết bị này.':'Không lưu được trên thiết bị. Bạn có thể tải phiếu về.';
-  });
-}
-function downloadText(filename,text){
-  const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function downloadReflection(){downloadText('AI-On-phieu-ra-ve.txt',WORKSHOP.title+'\n\n'+EXIT_FIELDS.map((id,i)=>['Một điều thay đổi trong cách nhìn vấn đề','Một cách học tôi muốn thử tiếp','Chủ đề muốn trao đổi tiếp','Điều muốn hỏi thêm'][i]+':\n'+$(id).value).join('\n\n'));}
-function clearReflection(){if(!confirm('Xóa phiếu cá nhân trên thiết bị này?'))return;for(const id of EXIT_FIELDS)$(id).value='';try{localStorage.removeItem('aion_exit_v1');}catch{}$('exitStatus').textContent='Đã xóa phiếu trên thiết bị.';}
 
 function togglePresentation(){
   const active=document.body.classList.toggle('presenting');
