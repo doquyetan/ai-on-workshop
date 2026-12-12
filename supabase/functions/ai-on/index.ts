@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       if (!expected || pin !== expected)
         return json({ error: "Mã điều phối không đúng." }, 401);
       const code = crypto.randomUUID().replaceAll("-", "").slice(0, 6).toUpperCase();
-      const { error } = await db.from("sessions").insert({ code, status: "open", timed_mode: true });
+      const { error } = await db.from("sessions").insert({ code, status: "open", timed_mode: false });
       if (error) throw error;
       return json({ code });
     }
