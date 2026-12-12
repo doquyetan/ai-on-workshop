@@ -53,7 +53,6 @@ function app(storage=new Map(),options={}){
   context.window=context;context.addEventListener=()=>{};
   const run=code=>vm.runInContext(code,context);
   run(fs.readFileSync(path.join(root,'workshop-content.js'),'utf8'));
-  run(fs.readFileSync(path.join(root,'demo-data.js'),'utf8'));
   run(fs.readFileSync(path.join(root,'assessment-ui.js'),'utf8'));
   for(const script of html.matchAll(/<script>([\s\S]*?)<\/script>/g))run(script[1]);
   run(fs.readFileSync(path.join(root,'workshop-ui.js'),'utf8'));
@@ -123,17 +122,9 @@ test('shared screen escapes answers and optional questions, private exit form st
  assert.match(a.nodes.get('submissions').innerHTML,/Bật tư duy kinh doanh/);assert.match(a.nodes.get('submissions').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('submissions').innerHTML,/<script>bad/);
  const before=a.calls.length;a.fill('exitChange','Tôi biết nhờ AI cho ví dụ.');assert.equal(a.calls.length,before);assert.match(app(a.storage).nodes.get('exitChange').value,/cho ví dụ/);
 });
-test('demo displays three complete groups and nine clearly fictional records without live room calls',async()=>{
- const a=app(new Map(),{search:'?tab=screen&demo=1'});await a.run('loadSubmissions()');
- assert.equal(a.nodes.get('screenRoom').value,'DEMO03');assert.equal(a.nodes.get('screenRoom').readOnly,true);
- assert.equal(a.run('getWorkshopDemo().items.length'),9);assert.equal((a.nodes.get('submissions').innerHTML.match(/<article /g)||[]).length,3);
- assert.equal(a.nodes.get('demoNotice').classList.contains('hidden'),false);assert.match(a.nodes.get('screenMsg').textContent,/9 lượt mẫu/);
- assert.match(a.nodes.get('submissions').innerHTML,/Mục tiêu SMART/);assert.match(a.nodes.get('submissions').innerHTML,/Cách ghi chú/);
- assert.equal(a.calls.filter(x=>['ask-ai','save-evaluation','list-submissions','create-session'].includes(x.action)).length,0);
-});
-test('real screen continues to use live data unless demo is explicitly selected',async()=>{
+test('real screen loads live room data',async()=>{
  const a=app();a.fill('screenRoom','REAL01');await a.run('loadSubmissions()');
- assert.equal(a.calls.filter(x=>x.action==='list-submissions').length,1);assert.equal(a.nodes.get('demoNotice').classList.contains('hidden'),true);
+ assert.equal(a.calls.filter(x=>x.action==='list-submissions').length,1);
 });
 test('unchanged refresh leaves rendered DOM intact; changed data preserves nested open disclosures',async()=>{
  const a=app();start(a);await finish(a);a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
@@ -150,12 +141,6 @@ test('temporary refresh error keeps the open content instead of replacing it',as
  const options={};const a=app(new Map(),options);start(a);await finish(a);a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');
  const before=a.nodes.get('submissions').innerHTML;options.failList=true;await a.run('loadSubmissions()');
  assert.equal(a.nodes.get('submissions').innerHTML,before);assert.match(a.nodes.get('screenMsg').textContent,/Giữ nguyên nội dung/);
-});
-test('demo includes a clearly marked feedback table for all three groups and their criteria',async()=>{
- const a=app(new Map(),{search:'?tab=screen&demo=1'});await a.run("loadTeamSummary('DEMO03',true)");
- assert.match(a.nodes.get('assessmentTable').innerHTML,/BẬT/);assert.match(a.nodes.get('assessmentTable').innerHTML,/NGHĨ/);assert.match(a.nodes.get('assessmentTable').innerHTML,/HỌC/);
- assert.match(a.nodes.get('assessmentTable').innerHTML,/Căn cứ từ bài nhóm/);assert.match(a.nodes.get('assessmentStatus').textContent,/minh họa soạn sẵn/);
- assert.equal((a.nodes.get('assessmentTable').innerHTML.match(/<th scope="row">/g)||[]).length,3);
 });
 test('server feedback renders pending and missing stages without inventing results and escapes evidence',async()=>{
  const options={summaryRows:[{team_no:1,source_count:1,status:'generating',summary:null}]};const a=app(new Map(),options);a.fill('screenRoom','TEST01');

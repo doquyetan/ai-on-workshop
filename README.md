@@ -20,10 +20,6 @@ Sân khấu đọc bảng đã lưu mỗi 3,5 giây. Cùng bài và tiêu chí k
 
 Cần chạy migration `007_team_summaries.sql` và deploy cả `index.ts`, `summary.ts`. Frontend cần thêm `assessment-ui.js`. Dùng API key/model OpenAI đã cấu hình; tổng kết có phát sinh lượt API riêng với lượt hỏi của sinh viên. Thử nghiệm: `node --test tests/workshop.test.cjs tests/summary.test.cjs`.
 
-## Demo 3 nhóm
-
-Mở `?tab=screen&demo=1` để xem 9 lượt mẫu của 3 nhóm. Dữ liệu và phản hồi AI là giả lập soạn sẵn, chỉ đọc, không cần PIN, không gọi AI và không ghi vào phòng thật. File `demo-data.js` cần đi cùng bản triển khai. Chế độ này không thay thế kiểm thử API AI trực tiếp.
-
 ## Bước 1 – Tạo project trên Supabase
 
 1. Đăng ký / đăng nhập tại [supabase.com](https://supabase.com/).
