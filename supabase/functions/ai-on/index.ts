@@ -205,9 +205,57 @@ Deno.serve(async (req) => {
       return json({ items, teams, session_status: session.status });
     }
 
+    // --- Survey report (facilitator PIN required; personal data stays server-side) ---
+    if (body.action === "list-surveys") {
+      const pin = clean(body.pin, 100);
+      const expected = Deno.env.get("FACILITATOR_PIN");
+      if (!expected || pin !== expected)
+        return json({ error: "Mã điều phối không đúng." }, 401);
+      const { data, error } = await db
+        .from("workshop_surveys")
+        .select("id,student_name,major,levels,mindset,learning,question,created_at")
+        .eq("session_id", session.id)
+        .order("created_at", { ascending: true })
+        .limit(500);
+      if (error) throw error;
+      return json({ items: data ?? [] });
+    }
+
     // --- Write actions require open session ---
     if (session.status !== "open")
       return json({ error: "Phòng đã đóng, không nhận bài mới." }, 403);
+
+    // --- Submit closing survey (requires open session) ---
+    if (body.action === "submit-survey") {
+      const LEVELS = ["chua_ro", "mot_phan", "ro", "giai_thich"];
+      const KEYS = ["bat", "nghi", "hoc"];
+      const name = clean(body.student_name, 60);
+      const major = clean(body.major, 80);
+      const mindset = clean(body.mindset, 700);
+      const learning = clean(body.learning, 700);
+      const question = clean(body.question, 700);
+      if (name.length < 2) return json({ error: "Nhập họ và tên." }, 400);
+      if (major.length < 2) return json({ error: "Nhập ngành học." }, 400);
+      if (!mindset || !learning) return json({ error: "Hãy trả lời hai câu cuối." }, 400);
+      const raw = body.levels && typeof body.levels === "object" ? body.levels : {};
+      const levels: Record<string, string> = {};
+      for (const k of KEYS) {
+        const v = clean(raw[k], 20);
+        if (!LEVELS.includes(v)) return json({ error: "Chọn mức hiểu cho cả ba chặng." }, 400);
+        levels[k] = v;
+      }
+      const { error } = await db.from("workshop_surveys").insert({
+        session_id: session.id,
+        student_name: name,
+        major,
+        levels,
+        mindset,
+        learning,
+        question,
+      });
+      if (error) throw error;
+      return json({ ok: true });
+    }
 
     // --- Save evaluation ---
     if (body.action === "save-evaluation") {

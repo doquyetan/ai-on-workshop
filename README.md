@@ -97,3 +97,11 @@ git push -u origin main
 Tạo QR code dẫn tới link GitHub Pages để sinh viên quét.
 
 ---
+
+## Bài thu hoạch cuối chương trình
+
+Mã QR "Bài thu hoạch" trong Quản lý phòng mở `danh-gia.html?room=MÃ`. Sinh viên điền họ tên, ngành học, mức hiểu BẬT/NGHĨ/HỌC (Chưa rõ, Hiểu một phần, Hiểu rõ, Giải thích được cho người khác), cách nghĩ và cách học mang về, câu hỏi thêm (không bắt buộc).
+
+Báo cáo: nút "Báo cáo bài thu hoạch" trong Quản lý phòng, hoặc `danh-gia.html?report=1&room=MÃ`. Cần mã điều phối. Có thanh tỷ lệ theo mức hiểu, bảng bài nộp và nút tải CSV.
+
+Triển khai: chạy `supabase/migrations/009_workshop_surveys.sql` trong SQL Editor của Supabase, rồi deploy Edge Function `ai-on` như các lần trước. Trước khi deploy, mã bài thu hoạch và báo cáo chưa hoạt động.

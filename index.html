@@ -53,6 +53,7 @@
         <div id="qrSection" class="hidden" style="margin-top:14px;text-align:center">
           <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px">
             <button class="secondary" id="qrBtnGroup" onclick="showQR('group')" style="font-weight:800">QR Nhóm sinh viên</button>
+            <button class="secondary" id="qrBtnSurvey" onclick="showQR('survey')" style="font-weight:800">QR Bài thu hoạch</button>
           </div>
           <div id="qrDisplay">
             <h3 id="qrTitle" style="color:var(--blue)"></h3>
@@ -64,6 +65,7 @@
       </div>
       <div id="teacherTools" class="card narrow hidden">
         <h2>Điều phối từng bài</h2><p>Mở Sân chơi để mở bài, đếm ngược và chốt nộp cho cả phòng.</p><button class="primary" onclick="showTab('student')">Vào Sân chơi điều phối</button>
+        <button class="secondary" onclick="window.open('danh-gia.html?report=1&room='+encodeURIComponent(teacherRoom),'_blank','noopener')">Báo cáo bài thu hoạch ↗</button>
         <div class="timer-box" hidden>
           <div hidden id="timerNum" class="timer-num">15:00</div>
           <div class="timer-btns">
@@ -264,6 +266,7 @@ if(teacherRoom){
   const base=location.origin+location.pathname;
   window._qrData={
     group:{url:base+"?tab=student&room="+teacherRoom,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
+    survey:{url:base+"danh-gia.html?room="+teacherRoom,title:"QR — Bài thu hoạch cuối",desc:"Sinh viên quét, điền họ tên, ngành học và trả lời hai câu cuối. Bài nộp chỉ xem được trong báo cáo có mã điều phối.",color:"var(--violet)"},
 
   };
   $("qrSection").classList.remove("hidden");showQR("group");
@@ -282,6 +285,7 @@ $("createRoom").addEventListener("click",async()=>{
     const base=location.origin+location.pathname;
     window._qrData={
       group:{url:base+"?tab=student&room="+d.code,title:"QR — Nhóm sinh viên",desc:"Sinh viên quét để vào bài nhóm (mã phòng tự điền).",color:"var(--blue)"},
+      survey:{url:base+"danh-gia.html?room="+d.code,title:"QR — Bài thu hoạch cuối",desc:"Sinh viên quét, điền họ tên, ngành học và trả lời hai câu cuối. Bài nộp chỉ xem được trong báo cáo có mã điều phối.",color:"var(--violet)"},
 
     };
     $("qrSection").classList.remove("hidden");
@@ -298,6 +302,8 @@ function showQR(key){
   $("qrBtnGroup").style.fontWeight=key==="group"?"800":"";
   $("qrBtnGroup").style.borderColor=key==="group"?"var(--blue)":"";
   $("qrBtnGroup").style.color=key==="group"?"var(--blue)":"";
+  $("qrBtnSurvey").style.borderColor=key==="survey"?"var(--violet)":"";
+  $("qrBtnSurvey").style.color=key==="survey"?"var(--violet)":"";
 }
 
 // Timer
