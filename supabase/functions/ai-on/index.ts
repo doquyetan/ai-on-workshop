@@ -213,7 +213,7 @@ Deno.serve(async (req) => {
         return json({ error: "Mã điều phối không đúng." }, 401);
       const { data, error } = await db
         .from("workshop_surveys")
-        .select("id,student_name,major,levels,mindset,learning,question,created_at")
+        .select("id,student_name,major,levels,check_answer,mindset,learning,question,created_at")
         .eq("session_id", session.id)
         .order("created_at", { ascending: true })
         .limit(500);
@@ -237,6 +237,9 @@ Deno.serve(async (req) => {
       if (name.length < 2) return json({ error: "Nhập họ và tên." }, 400);
       if (major.length < 2) return json({ error: "Nhập ngành học." }, 400);
       if (!mindset || !learning) return json({ error: "Hãy trả lời hai câu cuối." }, 400);
+      const checkAnswer = clean(body.check_answer, 20);
+      if (!["giam_gia", "hoi_nguoi_mua", "quang_cao"].includes(checkAnswer))
+        return json({ error: "Chọn đáp án cho câu kiểm tra." }, 400);
       const raw = body.levels && typeof body.levels === "object" ? body.levels : {};
       const levels: Record<string, string> = {};
       for (const k of KEYS) {
@@ -249,6 +252,7 @@ Deno.serve(async (req) => {
         student_name: name,
         major,
         levels,
+        check_answer: checkAnswer,
         mindset,
         learning,
         question,

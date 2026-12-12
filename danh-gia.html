@@ -21,6 +21,12 @@
 .opt span{display:block;text-align:center;border:1px solid #d6d9ea;border-radius:14px;padding:12px 8px;font-size:14px;font-weight:600;background:#fff;color:var(--ink);min-height:62px;display:flex;align-items:center;justify-content:center;line-height:1.35}
 .opt input:checked + span{border-color:#123872;background:#eef2fb;box-shadow:inset 0 0 0 2px #123872;color:#0c2652}
 .opt input:focus-visible + span{outline:3px solid #b9c7f0;outline-offset:2px}
+.choice{display:grid;gap:8px}
+.choice label{position:relative;margin:0;cursor:pointer}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:block;border:1px solid #d6d9ea;border-radius:14px;padding:12px 14px;background:#fff;font-weight:600}
+.choice input:checked + span{border-color:#123872;background:#eef2fb;box-shadow:inset 0 0 0 2px #123872;color:#0c2652}
+.choice input:focus-visible + span{outline:3px solid #b9c7f0;outline-offset:2px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;margin-bottom:6px;color:#0c2652}
 .field input,.field textarea{width:100%;font:inherit;border:1px solid #d6d9ea;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
@@ -84,6 +90,14 @@ table.report th{color:#0c2652;font-size:13px;background:#f5f6fb}
         <div class="opt" data-stage="hoc"></div>
       </fieldset>
 
+      <fieldset class="q" id="qCheck">
+        <legend>Câu kiểm tra nhanh: Quán cà phê gần trường ít khách. Trước khi quyết định giảm giá, nhóm nên làm gì trước tiên?</legend>
+        <div class="choice">
+          <label><input type="radio" name="check" value="giam_gia"><span>Giảm giá ngay để có khách</span></label>
+          <label><input type="radio" name="check" value="hoi_nguoi_mua"><span>Hỏi người mua họ đang gặp khó gì khi chọn quán</span></label>
+          <label><input type="radio" name="check" value="quang_cao"><span>Chạy quảng cáo mạnh hơn</span></label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="mindIn">Cách nghĩ nào bạn mang về?</label>
         <textarea id="mindIn" maxlength="700" placeholder="Ví dụ: Trước khi tìm giải pháp, tôi sẽ hỏi người đang gặp vấn đề."></textarea>
@@ -159,6 +173,12 @@ const LEVELS = [
   {v:"giai_thich", t:"Giải thích được cho người khác"}
 ];
 const LEVEL_LABEL = Object.fromEntries(LEVELS.map(l => [l.v, l.t]));
+const CHECK = {
+  giam_gia: "Giảm giá ngay",
+  hoi_nguoi_mua: "Hỏi người mua",
+  quang_cao: "Chạy quảng cáo"
+};
+const CHECK_RIGHT = "hoi_nguoi_mua";
 
 async function callApi(action, payload = {}, timeoutMs = 20000) {
   const ctrl = new AbortController();
@@ -219,6 +239,8 @@ $("surveyForm").addEventListener("submit", async (e) => {
     const checked = document.querySelector(`input[name="lv_${s.key}"]:checked`);
     if (checked) levels[s.key] = checked.value;
   }
+  const checkEl = document.querySelector('input[name="check"]:checked');
+  const checkAnswer = checkEl ? checkEl.value : "";
   const mindset = $("mindIn").value.trim();
   const learning = $("learnIn").value.trim();
   const question = $("questIn").value.trim();
@@ -227,6 +249,7 @@ $("surveyForm").addEventListener("submit", async (e) => {
   if (name.length < 2) return setStatus(status, "Nhập họ và tên.", "error");
   if (major.length < 2) return setStatus(status, "Nhập ngành học.", "error");
   if (STAGES.some(s => !levels[s.key])) return setStatus(status, "Chọn mức hiểu cho cả ba chặng.", "error");
+  if (!checkAnswer) return setStatus(status, "Chọn đáp án cho câu kiểm tra.", "error");
   if (!mindset || !learning) return setStatus(status, "Hãy trả lời hai câu cuối.", "error");
 
   const btn = $("submitBtn");
@@ -234,7 +257,7 @@ $("surveyForm").addEventListener("submit", async (e) => {
   setStatus(status, "Đang gửi…");
   try {
     await callApi("submit-survey", {
-      room, student_name: name, major, levels, mindset, learning, question
+      room, student_name: name, major, levels, check_answer: checkAnswer, mindset, learning, question
     });
     showView("thanksView");
   } catch (err) {
@@ -260,14 +283,19 @@ function renderReport(items) {
     }).join("");
     return `<div class="bar-row"><h3>${esc(s.label)}</h3>${rows}</div>`;
   }).join("");
-  $("repBars").innerHTML = bars;
+  const checkRows = Object.entries(CHECK).map(([k, label]) => {
+    const n = items.filter(it => it.check_answer === k).length;
+    const pct = Math.round(n / (items.length || 1) * 100);
+    return `<div class="bar-line"><span>${esc(label)}${k === CHECK_RIGHT ? " (đúng)" : ""}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong>${n}</strong></div>`;
+  }).join("");
+  $("repBars").innerHTML = bars + `<div class="bar-row"><h3>Câu kiểm tra nhanh</h3>${checkRows}</div>`;
 
-  const head = `<tr><th>Thời điểm</th><th>Họ và tên</th><th>Ngành học</th>${STAGES.map(s => `<th>${esc(s.key.toUpperCase())}</th>`).join("")}<th>Cách nghĩ mang về</th><th>Cách học sẽ thử</th><th>Câu hỏi thêm</th></tr>`;
+  const head = `<tr><th>Thời điểm</th><th>Họ và tên</th><th>Ngành học</th>${STAGES.map(s => `<th>${esc(s.key.toUpperCase())}</th>`).join("")}<th>Câu kiểm tra</th><th>Cách nghĩ mang về</th><th>Cách học sẽ thử</th><th>Câu hỏi thêm</th></tr>`;
   const body = items.map(it => {
     const t = new Date(it.created_at).toLocaleString("vi-VN");
-    return `<tr><td>${esc(t)}</td><td>${esc(it.student_name)}</td><td>${esc(it.major)}</td>${STAGES.map(s => `<td>${esc(LEVEL_LABEL[it.levels?.[s.key]] || "")}</td>`).join("")}<td>${esc(it.mindset)}</td><td>${esc(it.learning)}</td><td>${esc(it.question)}</td></tr>`;
+    return `<tr><td>${esc(t)}</td><td>${esc(it.student_name)}</td><td>${esc(it.major)}</td>${STAGES.map(s => `<td>${esc(LEVEL_LABEL[it.levels?.[s.key]] || "")}</td>`).join("")}<td>${esc(CHECK[it.check_answer] || "")}${it.check_answer === CHECK_RIGHT ? " ✓" : ""}</td><td>${esc(it.mindset)}</td><td>${esc(it.learning)}</td><td>${esc(it.question)}</td></tr>`;
   }).join("");
-  $("repTable").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="9">Chưa có bài nộp.</td></tr>`}</tbody>`;
+  $("repTable").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="10">Chưa có bài nộp.</td></tr>`}</tbody>`;
   $("repBody").hidden = false;
 }
 
@@ -294,10 +322,11 @@ $("loadReport").addEventListener("click", async () => {
 
 $("csvBtn").addEventListener("click", () => {
   const esc2 = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const header = ["Thời điểm","Họ và tên","Ngành học","BẬT","NGHĨ","HỌC","Cách nghĩ mang về","Cách học sẽ thử","Câu hỏi thêm"];
+  const header = ["Thời điểm","Họ và tên","Ngành học","BẬT","NGHĨ","HỌC","Câu kiểm tra","Cách nghĩ mang về","Cách học sẽ thử","Câu hỏi thêm"];
   const rows = reportItems.map(it => [
     new Date(it.created_at).toLocaleString("vi-VN"), it.student_name, it.major,
     LEVEL_LABEL[it.levels?.bat] || "", LEVEL_LABEL[it.levels?.nghi] || "", LEVEL_LABEL[it.levels?.hoc] || "",
+    CHECK[it.check_answer] || "",
     it.mindset, it.learning, it.question
   ].map(esc2).join(","));
   const csv = "﻿" + [header.map(esc2).join(","), ...rows].join("\r\n");

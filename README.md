@@ -105,3 +105,5 @@ Mã QR "Bài thu hoạch" trong Quản lý phòng mở `danh-gia.html?room=MÃ`.
 Báo cáo: nút "Báo cáo bài thu hoạch" trong Quản lý phòng, hoặc `danh-gia.html?report=1&room=MÃ`. Cần mã điều phối. Có thanh tỷ lệ theo mức hiểu, bảng bài nộp và nút tải CSV.
 
 Triển khai: chạy `supabase/migrations/009_workshop_surveys.sql` trong SQL Editor của Supabase, rồi deploy Edge Function `ai-on` như các lần trước. Trước khi deploy, mã bài thu hoạch và báo cáo chưa hoạt động.
+
+Câu kiểm tra nhanh (Quán cà phê gần trường ít khách, nên làm gì trước khi giảm giá?) có đáp án đúng là "Hỏi người mua". Báo cáo hiển thị số lượt chọn từng đáp án và cột riêng trong bảng và CSV. Triển khai thêm `supabase/migrations/010_survey_check_question.sql` trước khi deploy Edge Function. Bài đã nộp trước đó để trống câu này.
