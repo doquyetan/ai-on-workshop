@@ -171,6 +171,7 @@ Deno.serve(async (req) => {
       const { error: e3 } = await db.from("team_summaries").delete().eq("session_id", session.id);
       if (e3) throw e3;
       const {error:e4}=await db.from("workshop_rounds").delete().eq("session_id",session.id);if(e4)throw e4;
+      const {error:e5}=await db.from("workshop_surveys").delete().eq("session_id",session.id);if(e5)throw e5;
       await db.from("sessions").update({active_activity:null}).eq("id",session.id);
       return json({ ok: true });
     }
