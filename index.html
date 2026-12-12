@@ -358,8 +358,12 @@ $("clearDataBtn").addEventListener("click",async()=>{
   const btn=$("clearDataBtn");btn.disabled=true;
   try{
     await callApi("clear-entries",{code:teacherRoom,pin:teacherPin});
-    msg("toolsMsg","Đã xóa bài test của phòng "+teacherRoom+".","success");
-    loadScreenData();
+    restoringDraft=true;
+    try{
+      const prefix="aion_journey_v1_"+teacherRoom+"_";
+      for(const key of Object.keys(localStorage))if(key.startsWith(prefix))localStorage.removeItem(key);
+    }catch{}
+    location.reload();
   }catch(e){msg("toolsMsg",e.message,"error");}finally{btn.disabled=false;}
 });
 
