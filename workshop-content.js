@@ -87,7 +87,7 @@ const WORKSHOP = {
       "title": "BẬT: nhìn ra vấn đề",
       "time": "30-50 phút",
       "color": "#5546d7",
-      "steps": "3 phút nghĩ và chọn nguyên nhân ban đầu; 7 phút gửi một câu mẫu và đọc; 5 phút chọn câu hỏi; 5 phút lưu và chia sẻ. Nhắc phân biệt giả thuyết với thông tin thật.\nCâu dẫn: Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý. Đó là suy nghĩ trước AI. Gửi câu mẫu, đọc gợi ý, chọn một câu muốn hỏi người mua và ghi lý do."
+      "steps": "Sinh viên tự làm theo tốc độ nhóm: nghĩ và chọn nguyên nhân → gửi câu mẫu cho AI → chọn câu hỏi muốn hỏi người mua → lưu.\nNhắc: phân biệt giả thuyết với thông tin thật. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý. Gửi câu mẫu, đọc gợi ý, chọn một câu muốn hỏi người mua. Xong thì bấm Lưu."
     },
     {
       "title": "Nghỉ và đổi vai",
@@ -99,13 +99,13 @@ const WORKSHOP = {
       "title": "NGHĨ: tự chọn cách làm",
       "time": "57-77 phút",
       "color": "#5546d7",
-      "steps": "3 phút tự chọn việc trước AI, 7 phút dùng mẫu và đọc, 5 phút chọn có lý do, 5 phút lưu và trao đổi.\nCâu dẫn: Nếu chưa hỏi AI, nhóm muốn làm gì tiếp? Ghi một ý ngắn. Sau đó gửi mẫu, đọc gợi ý và chọn một cách vừa sức. Được giữ lựa chọn cũ."
+      "steps": "Sinh viên tự làm theo tốc độ nhóm: ghi ý muốn làm trước AI → gửi câu mẫu → chọn cách làm có lý do → lưu.\nĐược giữ lựa chọn cũ nếu có lý do. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Nhóm muốn làm gì tiếp? Ghi một ý, gửi mẫu, đọc gợi ý rồi chọn một cách vừa sức. Xong thì bấm Lưu."
     },
     {
       "title": "HỌC: hiểu bằng lời mình",
       "time": "77-97 phút",
       "color": "#5546d7",
-      "steps": "3 phút chọn nội dung và ghi hiểu ban đầu; 5 phút đọc gợi ý; 4 phút đóng AI kể theo cặp; 4 phút ví dụ mới; 4 phút lưu.\nCâu dẫn: Chọn nội dung đang học mà còn chưa rõ. Nhờ AI giải thích, đóng gợi ý, kể lại bằng ví dụ của mình."
+      "steps": "Sinh viên tự làm theo tốc độ nhóm: chọn nội dung còn chưa rõ → ghi hiểu ban đầu → gửi cho AI → đóng gợi ý, kể lại và nghĩ ví dụ mới → lưu.\nĐi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Chọn nội dung đang học mà còn chưa rõ. Nhờ AI giải thích, đóng gợi ý, kể lại bằng ví dụ của mình. Xong thì bấm Lưu."
     },
     {
       "title": "Nhìn lại: nghĩ khác, học khác",
@@ -154,7 +154,7 @@ const WORKSHOP = {
     {
       "title": "BẬT: nhìn ra vấn đề",
       "time": "30-50 phút",
-      "cue": "3 phút nghĩ và chọn nguyên nhân; 7 phút gửi mẫu và đọc; 5 phút chọn câu hỏi; 5 phút lưu.",
+      "cue": "Sinh viên tự làm: nghĩ nguyên nhân → gửi mẫu → chọn câu hỏi → lưu. Đi quẩn hỗ trợ.",
       "text": "Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý: giá, món, chờ lâu, vị trí hoặc chưa đủ thông tin. Đó là suy nghĩ trước AI.\nBây giờ đọc câu mẫu và gửi một lần. AI đưa ra khả năng nào khác? Khả năng đó cần hỏi ai, hỏi điều gì mới rõ hơn?\nNhóm chọn một câu muốn hỏi người mua và ghi lý do. Không cần chọn nguyên nhân đúng ngay.\nNếu AI khẳng định chắc mà chưa có thông tin, mình đánh dấu chưa chắc. Khi bắt đầu từ điều người mua đang gặp, mình đang bật tư duy kinh doanh. Bấm Lưu."
     },
     {
@@ -166,13 +166,13 @@ const WORKSHOP = {
     {
       "title": "NGHĨ: tự chọn cách làm",
       "time": "57-77 phút",
-      "cue": "3 phút tự chọn việc trước AI, 7 phút dùng mẫu và đọc, 5 phút chọn có lý do, 5 phút lưu.",
+      "cue": "Sinh viên tự làm: ghi ý → gửi mẫu → chọn cách làm → lưu. Đi quẩn hỗ trợ.",
       "text": "Nếu chưa hỏi AI, nhóm muốn làm gì tiếp? Ghi một ý ngắn, ví dụ hỏi thêm vài bạn hoặc quan sát giờ trưa.\nGửi câu mẫu. Trong những gợi ý AI đưa, cách nào nhóm làm được và giúp hiểu thêm điều quan trọng?\nĐược giữ lựa chọn cũ, đổi lựa chọn hoặc chưa chọn được. Điều tôi muốn nghe là vì sao.\nKhi cân nhắc thời gian, người thực hiện và điều muốn tìm hiểu, các bạn đang tự quyết định. AI có thể đưa phương án; trách nhiệm chọn vẫn ở mình."
     },
     {
       "title": "HỌC: hiểu bằng lời mình",
       "time": "77-97 phút",
-      "cue": "3 phút chọn nội dung; 5 phút đọc gợi ý; 4 phút đóng AI kể theo cặp; 4 phút ví dụ mới; 4 phút lưu.",
+      "cue": "Sinh viên tự làm: chọn nội dung → gửi AI → đóng gợi ý, kể lại → lưu. Đi quẩn hỗ trợ.",
       "text": "Chuyển sang vế “làm chủ cách học”. Chọn một nội dung đang học mà còn chưa rõ. Nếu chưa nghĩ ra, dùng mẫu “nhu cầu khách hàng”.\nTrước khi gửi, viết một câu: hiện nhóm hiểu gì, hoặc đang mắc ở đâu?\nChọn cách nhờ AI: dễ hiểu hơn, cho ví dụ hoặc hỏi một câu vận dụng. Gửi một lần.\nĐọc xong, đóng phần gợi ý. Mỗi người kể lại một ý cho người bên cạnh rồi nghĩ ví dụ khác ví dụ AI.\nLàm chủ cách học là biết mình cần hiểu gì, chọn cách hỏi và tự kiểm tra bằng cách dùng lại kiến thức."
     },
     {
