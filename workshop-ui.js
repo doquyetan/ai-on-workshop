@@ -99,7 +99,7 @@ if(lastGroup.room===$('wRoom').value&&['1','2','3','4','5'].includes(lastGroup.t
 loadWorkshopDraft();
 
 const VIEW_COPY=[
- ['AI mở thêm góc nhìn, mình vẫn là người nghĩ và chọn','Hôm nay thử 3 việc: BẬT — nhìn ra vấn đề, NGHĨ — tự chọn có lý do, HỌC — hiểu bằng lời mình.','Tư duy kinh doanh: hiểu vấn đề trước khi tìm giải pháp.'],
+ ['Thẻ 365.000đ, uống cà phê cả năm — lỗ hay lời?','Quán thuê mặt bằng 1 tỷ/tháng, bán cà phê 1.000đ/ly. Theo bạn, họ đang lỗ hay đang lời? Nghĩ 30 giây.','Tư duy kinh doanh: đáp án nằm ở những điều mình chưa thấy.'],
  ['Quán giảm giá, vì sao vẫn ít người mua?','Bạn đang đoán do giá, món, thời gian chờ hay vị trí? Tự nghĩ 60 giây rồi nói với bạn bên cạnh. Chưa đủ thông tin cũng là một câu trả lời.','BẬT tư duy kinh doanh: hiểu vấn đề trước khi tìm giải pháp.'],
  [],
  ['Một thiết bị, cả nhóm cùng nghĩ','Quét QR, nhập mã phòng và chọn nhóm. Một bạn thao tác, những bạn khác cùng đọc, nói và góp ý. Tình huống và câu hỏi đã có sẵn.','Không cần biết cách viết prompt. Đừng gửi trước khi nhóm ghi ý mình.'],
