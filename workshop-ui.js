@@ -156,6 +156,10 @@ function togglePresentation(){
   const active=document.body.classList.toggle('presenting');
   $('presentationBtn').textContent=active?'Thoát trình chiếu · Esc':'Trình chiếu ↗';
   $('presentationBtn').setAttribute('aria-pressed',String(active));
-  if(active){$('introJourney').open=true;showTab('guide');}
+  if(active){
+    $('introJourney').open=true;
+    document.documentElement.requestFullscreen?.().catch(()=>{});
+  }else if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
 }
+window.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('presenting'))togglePresentation();});
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('presenting'))togglePresentation();});
