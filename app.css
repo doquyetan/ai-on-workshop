@@ -105,3 +105,5 @@ button.primary:hover{background:linear-gradient(135deg,#0c2652,#17437f);box-shad
 .hero-event span{font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px}
 .hero-event span:first-child{background:var(--amber);border-color:var(--amber);color:#0c2652}
 @media (max-width:900px){.event-strip{padding:14px 18px}.event-strip .sep{display:none}.topbar-logos img.aun{display:none}}
+.play-hero .hero-actions .link-button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 18px;min-height:46px;display:inline-flex;align-items:center;text-decoration:none;font-weight:650;font-size:14px}
+.play-hero .hero-actions .link-button:hover{background:rgba(255,255,255,.2)}
