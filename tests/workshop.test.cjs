@@ -75,7 +75,7 @@ test('all three rounds complete using samples and one short answer, no extra req
  const a=app();start(a);await finish(a);assert.equal(a.run('W.step'),5);
  a.run('advanceRound()');assert.equal(a.run('W.activity'),'validate');assert.equal(a.run('W.step'),3);
  a.fill('roundNotes','Có bạn mang bánh từ nhà.');await finish(a,'Nhóm chọn hỏi thêm ba bạn vì muốn hiểu giờ nhận.');
- a.run('advanceRound()');assert.equal(a.run('W.activity'),'learn');a.run("useLearningPrompt('question')");await finish(a,'Chưa hiểu, muốn một ví dụ dễ hơn.');
+ a.run('advanceRound()');assert.equal(a.run('W.activity'),'learn');a.fill('learnTopic','Nhu cầu khách hàng');a.run("useLearningPrompt('question')");await finish(a,'Chưa hiểu, muốn một ví dụ dễ hơn.');
  const asks=a.calls.filter(x=>x.action==='ask-ai');assert.deepEqual(asks.map(x=>x.activity_type),['solve','validate','learn']);
  assert.match(asks[1].prompt,/mang bánh từ nhà/);assert.match(asks[2].prompt,/một câu vận dụng đơn giản/);
  assert.equal(asks[0].problem,asks[1].problem);assert.match(asks[2].problem,/Nội dung muốn học/);assert.ok(asks.every(x=>x.prompt.length<=1800));
@@ -89,8 +89,15 @@ test('thinking precedes AI and learning can use a subject outside the business s
  const last=a.calls.filter(x=>x.action==='ask-ai').at(-1);assert.match(last.problem,/ghi nhớ từ vựng/);assert.match(last.prompt,/ghi nhớ từ vựng/);assert.doesNotMatch(last.prompt,/Nhóm đã chọn ở lượt trước/);
  a.fill('screenRoom','TEST01');await a.run('loadSubmissions()');assert.match(a.nodes.get('submissions').innerHTML,/Làm chủ cách học/);assert.match(a.nodes.get('submissions').innerHTML,/Chưa rõ cách ôn/);
 });
-test('learning helpers only change prompt; no hidden AI call or extra charge',async()=>{
+test('learning topic starts empty, follows the typed topic and blocks sending without one',async()=>{
  const a=app();start(a);await finish(a);a.run('advanceRound()');await finish(a);a.run('advanceRound()');
+ assert.equal(a.nodes.get('learnTopic').value,'');
+ a.fill('learnTopic','Mục tiêu SMART');assert.match(a.nodes.get('wPrompt').value,/Mục tiêu SMART/);assert.doesNotMatch(a.nodes.get('wPrompt').value,/Nhu cầu khách hàng/);
+ a.fill('learnTopic','Cách ghi chú khi học');assert.match(a.nodes.get('wPrompt').value,/Cách ghi chú khi học/);assert.doesNotMatch(a.nodes.get('wPrompt').value,/Mục tiêu SMART/);
+ a.fill('learnTopic','');a.fill('beforeThought','Chưa rõ cách ghi chú.');const calls=a.calls.length;await a.run('wizSend()');assert.equal(a.calls.length,calls);assert.match(a.nodes.get('studentMsg').textContent,/nội dung/);
+});
+test('learning helpers only change prompt; no hidden AI call or extra charge',async()=>{
+ const a=app();start(a);await finish(a);a.run('advanceRound()');await finish(a);a.run('advanceRound()');a.fill('learnTopic','Nhu cầu khách hàng');
  const before=a.calls.length;for(const mode of ['simple','example','question'])a.run(`useLearningPrompt('${mode}')`);
  assert.equal(a.calls.length,before);assert.match(a.nodes.get('wPrompt').value,/Chưa đưa đáp án/);
  await finish(a);assert.equal(a.calls.filter(x=>x.action==='ask-ai').length,3);

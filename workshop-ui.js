@@ -22,9 +22,9 @@ function restoreRound(id){
   try{
     const data=workshopDraft.rounds[id],stage=WORKSHOP.stages.find(x=>x.id===id);
     for(const field of DRAFT_FIELDS)$(field).value=data?.fields?.[field]||'';
-    if(!$('learnTopic').value)$('learnTopic').value='Nhu cầu khách hàng';
-    $('wProblem').value=id==='learn'?'Nội dung muốn học: '+$('learnTopic').value:WORKSHOP.premise;$('wUserDesc').value='Sinh viên năm nhất, lần đầu tiếp cận AI. Cùng một tình huống, chỉ làm một việc nhỏ mỗi lượt.';
-    if(!$('wPrompt').value)$('wPrompt').value=stage.prompt.replace('[chủ đề]',$('learnTopic').value);
+    $('wProblem').value=id==='learn'?'Nội dung muốn học: '+($('learnTopic').value.trim()||'chưa ghi'):WORKSHOP.premise;$('wUserDesc').value='Sinh viên năm nhất, lần đầu tiếp cận AI. Cùng một tình huống, chỉ làm một việc nhỏ mỗi lượt.';
+    if(!$('wPrompt').value)$('wPrompt').value=stage.prompt.replace('[chủ đề]',$('learnTopic').value.trim()||'[nội dung nhóm chọn]');
+    $('learnTopic').dataset.applied=$('learnTopic').value.trim();
     W.activity=id;W.subId=data?.subId||'';W.answer=data?.answer||'';W.evaluated=!!data?.evaluated;
     workshopDraft.selected=id;
     $('wPrompt').dispatchEvent(new Event('input'));
@@ -66,7 +66,8 @@ function useRoundPrompt(){
 }
 function useLearningPrompt(mode){
   if(W.subId||W.busy)return;
-  const topic=$('learnTopic').value.trim()||'Nhu cầu khách hàng';
+  const topic=$('learnTopic').value.trim();
+  if(!topic){msg('studentMsg','Chọn một nội dung gợi ý hoặc ghi nội dung nhóm muốn hiểu trước nhé.','error');return;}
   const samples={simple:`Tôi là sinh viên năm nhất. Giải thích ${topic} bằng lời dễ hiểu và một ví dụ gần sinh viên. Tối đa 3 ý ngắn; nói rõ ví dụ là minh họa. Mời tôi tự giải thích lại.`,example:`Cho tôi 2 ví dụ dễ hiểu về ${topic}, ghi rõ là minh họa. Sau đó gợi ý cách tôi tự tạo một ví dụ khác để kiểm tra mình hiểu. Không chấm điểm.`,question:`Tôi đang học ${topic}. Hỏi tôi một câu vận dụng đơn giản để thử hiểu biết. Chưa đưa đáp án. Nếu tôi chưa biết, gợi ý một bước nhỏ để tự nghĩ.`};
   $('wPrompt').value=samples[mode]||WORKSHOP.stages[2].prompt;$('wPrompt').dispatchEvent(new Event('input'));
 }
@@ -83,6 +84,7 @@ function validateRound(){
   if(!$('wRoom').value.trim())error='Nhập mã phòng trên màn chiếu nhé.';
   else if($('beforeThought').value.trim().length<3)error='Dành một chút để ghi ý của nhóm trước nhé. Có thể ghi "chưa biết, cần hỏi thêm…"';
   else if($('wPrompt').value.trim().length<12)error='Dùng nút Điền lại câu mẫu để có câu hỏi bắt đầu nhé.';
+  else if(W.activity==='learn'&&!$('learnTopic').value.trim())error='Chọn một nội dung gợi ý hoặc ghi nội dung nhóm muốn hiểu nhé.';
   else if(buildRoundPrompt().length>1800)error='Câu hỏi hơi dài. Rút ngắn một chút hoặc dùng lại mẫu nhé.';
   if(error){msg('studentMsg',error,'error');return false;}return true;
 }
@@ -125,7 +127,15 @@ function enterPractice(activity){
   $('student').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function chooseCause(cause){if(W.subId||W.busy)return;$('beforeThought').value=cause==='chưa đủ thông tin'?'Nhóm chưa đủ thông tin, cần hỏi người mua.':'Nhóm đang đoán do '+cause+'.';$('beforeThought').dispatchEvent(new Event('input'));}
-$('learnTopic').addEventListener('change',()=>{if(!W.subId)useLearningPrompt('simple');});
+function syncLearnTopic(){
+  const field=$('learnTopic'),next=field.value.trim(),old=field.dataset.applied||'[nội dung nhóm chọn]';
+  if(W.subId||W.busy||W.activity!=='learn')return;
+  if(next&&next!==old&&$('wPrompt').value.includes(old)){$('wPrompt').value=$('wPrompt').value.split(old).join(next);$('wPrompt').dispatchEvent(new Event('input'));}
+  if(next)field.dataset.applied=next;
+  $('wProblem').value='Nội dung muốn học: '+(next||'chưa ghi');
+}
+$('learnTopic').addEventListener('input',syncLearnTopic);
+function pickLearnTopic(topic){if(W.subId||W.busy)return;const field=$('learnTopic');field.value=topic;syncLearnTopic();}
 function showPlayStage(i){
   i=Math.max(0,Math.min(PLAY.length-1,i));const stage=PLAY[i];
   $('playStages').innerHTML=PLAY.map((x,n)=>`<button type="button" aria-pressed="${n===i}" onclick="showPlayStage(${n})"><span class="stage-number" aria-hidden="true">${n+1}</span><span class="stage-text"><strong>${esc(x.name)}</strong><small>${esc(x.time)}</small></span></button>`).join('');
