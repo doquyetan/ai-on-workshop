@@ -99,20 +99,29 @@ if(lastGroup.room===$('wRoom').value&&['1','2','3','4','5'].includes(lastGroup.t
 loadWorkshopDraft();
 
 const VIEW_COPY=[
+ ['AI mở thêm góc nhìn, mình vẫn là người nghĩ và chọn','Hôm nay thử 3 việc: BẬT — nhìn ra vấn đề, NGHĨ — tự chọn có lý do, HỌC — hiểu bằng lời mình.','Tư duy kinh doanh: hiểu vấn đề trước khi tìm giải pháp.'],
  ['Quán giảm giá, vì sao vẫn ít người mua?','Bạn đang đoán do giá, món, thời gian chờ hay vị trí? Tự nghĩ 60 giây rồi nói với bạn bên cạnh. Chưa đủ thông tin cũng là một câu trả lời.','BẬT tư duy kinh doanh: hiểu vấn đề trước khi tìm giải pháp.'],
  [],
  ['Một thiết bị, cả nhóm cùng nghĩ','Quét QR, nhập mã phòng và chọn nhóm. Một bạn thao tác, những bạn khác cùng đọc, nói và góp ý. Tình huống và câu hỏi đã có sẵn.','Không cần biết cách viết prompt. Đừng gửi trước khi nhóm ghi ý mình.'],
  ['BẬT: từ nguyên nhân mình đoán đến điều cần hỏi','Ghi một nguyên nhân bạn đang đoán, rồi gửi câu mẫu cho AI. Chọn một câu hỏi để tìm hiểu trải nghiệm thật của người mua.','Mang về: mình đang đoán gì và sẽ hỏi gì để biết rõ hơn?'],
- ['Hỏi một bạn về lần mua gần nhất','Dùng câu nhóm chọn để hỏi một bạn bên cạnh rồi đổi lượt. Nghe hết câu chuyện; về nhóm kể lại một điều thực sự nghe được.','Một trải nghiệm là tín hiệu ban đầu, chưa phải kết luận cho mọi sinh viên.'],
- ['Nghỉ một chút, đổi vai cho nhau','Nghỉ 10 phút. Đổi người thao tác và người chia sẻ. Nhớ một điều vừa nghe khác với dự đoán của bạn.','Ai cũng có lượt tham gia.'],
+ ['Nghỉ một chút, đổi vai cho nhau','Nghỉ 7 phút. Đổi người thao tác và người chia sẻ. Nhớ một điều vừa nhận ra khác với dự đoán ban đầu.','Ai cũng có lượt tham gia.'],
  ['NGHĨ: nếu là nhóm mình, sẽ chọn gì?','Ghi cách nhóm muốn làm trước AI. Đọc ba gợi ý rồi chọn một cách vừa sức và nói vì sao. Được giữ lựa chọn cũ.','Mang về: một lựa chọn có lý do của chính nhóm, không phải của AI.'],
  ['HỌC: đã hiểu đến đâu khi đóng đáp án?','Chọn nội dung môn học muốn hiểu. Ghi chỗ chưa rõ, nhờ AI giải thích rồi đóng gợi ý. Kể lại và tạo một ví dụ khác.','Mang về: một điều tự giải thích được hoặc một chỗ biết mình cần học tiếp.'],
  ['Nhìn lại cách nghĩ và cách học','Mỗi nhóm một phút: Lúc đầu nghĩ… Bây giờ chọn… vì… Khi học, nhóm tự giải thích được… bằng ví dụ…','Không cần đổi ý để làm vừa lòng AI. Điều quan trọng là lý do và cách tự kiểm tra.'],
+ ['Hỏi đáp mở: hỏi bất kỳ điều gì','Về AI, cách học, kinh doanh hoặc buổi hôm nay. Giơ tay hoặc viết ra giấy gửi lên.','Không có câu hỏi sai. Điều bạn thắc mắc có thể cũng là điều bạn khác muốn biết.'],
  ['Bạn sẽ mang cách nghĩ, cách học nào về?','Ghi một thay đổi trong cách nhìn vấn đề và một cách học muốn thử tiếp. Chia sẻ tự nguyện và chọn chủ đề cho buổi sau.','AI On: hiểu vấn đề, tự chọn có lý do, hiểu bằng lời mình.']
 ];
 const PLAY=WORKSHOP.speech.map((x,i)=>({name:x.title,time:x.time,html:
-  i===1?`<h2>Từ “mình đoán” sang “mình muốn hỏi”</h2><p>${esc(WORKSHOP.premise)}</p><div class="choice-grid"><article><h3>Lúc đầu tôi nghĩ</h3><p>“Có lẽ do giá, tôi định giảm thêm.” Đây là dự đoán, chưa phải dữ kiện.</p></article><article><h3>Bây giờ tôi muốn hỏi</h3><p><strong>Ví dụ giả lập:</strong> “Lần gần nhất bạn chọn quán khác là vì điều gì?” Vì giảm giá có thể chưa giải quyết đúng bất tiện.</p></article></div><p>Ghi ý mình → gửi câu mẫu → chọn câu hỏi. Không có nguyên nhân bí mật cần đoán đúng.</p>`:
-  `<h2>${esc(VIEW_COPY[i][0])}</h2><p>${esc(VIEW_COPY[i][1])}</p>${i===2||i===3||i===6||i===7?'<button class="primary" onclick="showTab(\'student\')">Vào thực hành →</button>':i===8?'<button class="primary" onclick="showTab(\'screen\')">Nhìn lại cách nghĩ và cách học</button>':i===9?'<button class="primary" onclick="showTab(\'reflection\')">Ghi điều mang về</button>':''}<div class="notice">${esc(VIEW_COPY[i][2])}</div>`}));
+  i===2?`<h2>Từ “mình đoán” sang “mình muốn hỏi”</h2><p>${esc(WORKSHOP.premise)}</p><div class=”choice-grid”><article><h3>Lúc đầu tôi nghĩ</h3><p>”Có lẽ do giá, tôi định giảm thêm.” Đây là dự đoán, chưa phải dữ kiện.</p></article><article><h3>Bây giờ tôi muốn hỏi</h3><p><strong>Ví dụ giả lập:</strong> “Lần gần nhất bạn chọn quán khác là vì điều gì?” Vì giảm giá có thể chưa giải quyết đúng bất tiện.</p></article></div><p>Ghi ý mình → gửi câu mẫu → chọn câu hỏi. Không có nguyên nhân bí mật cần đoán đúng.</p>`:
+  `<h2>${esc(VIEW_COPY[i][0])}</h2><p>${esc(VIEW_COPY[i][1])}</p>${i===3||i===4?`<button class=”primary” onclick=”enterPractice('solve')”>Vào thực hành →</button>`:i===6?`<button class=”primary” onclick=”enterPractice('validate')”>Vào thực hành →</button>`:i===7?`<button class=”primary” onclick=”enterPractice('learn')”>Vào thực hành →</button>`:i===8?'<button class=”primary” onclick=”showTab(\'screen\')”>Nhìn lại cách nghĩ và cách học</button>':i===10?'<button class=”primary” onclick=”showTab(\'reflection\')”>Ghi điều mang về</button>':''}<div class=”notice”>${esc(VIEW_COPY[i][2])}</div>`}));
+function enterPractice(activity){
+  showTab('student');
+  if(typeof timedState!=='undefined'&&timedState?.timed_mode){
+    if(timedState.active_activity){saveWorkshopDraft();restoreRound(timedState.active_activity);}
+  }else if(activity)chooseRound(activity);
+  if($('wRoom').value.trim())wizGo(W.subId?5:3);
+  $('student').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function chooseCause(cause){if(W.subId||W.busy)return;$('beforeThought').value=cause==='chưa đủ thông tin'?'Nhóm chưa đủ thông tin, cần hỏi người mua.':'Nhóm đang đoán do '+cause+'.';$('beforeThought').dispatchEvent(new Event('input'));}
 $('learnTopic').addEventListener('change',()=>{if(!W.subId)useLearningPrompt('simple');});
 function showPlayStage(i){

@@ -11,7 +11,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 function app(storage=new Map(),options={}){
   const nodes=new Map(),all=[];
   function element(attrs={}){
-    const node={value:attrs.value||'',className:attrs.class||'',dataset:{},style:{},innerHTML:'',textContent:'',disabled:false,listeners:{},
+    const node={id:attrs.id||'',value:attrs.value||'',className:attrs.class||'',dataset:{},style:{},innerHTML:'',textContent:'',disabled:false,listeners:{},
       addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},
       dispatchEvent(event){for(const fn of this.listeners[event.type]||[])fn(event);},
       scrollIntoView(){},focus(){},click(){},querySelectorAll(){return [];}};
@@ -30,7 +30,7 @@ function app(storage=new Map(),options={}){
     setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},confirm:()=>true,
     navigator:{onLine:true},location:{origin:'http://localhost',pathname:'/',search:options.search||''},
     localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},
-    document:{getElementById(id){assert.ok(nodes.has(id),'missing DOM id '+id);return nodes.get(id);},
+    document:{body:element(),getElementById(id){assert.ok(nodes.has(id),'missing DOM id '+id);return nodes.get(id);},
       querySelectorAll(selector){if(selector.startsWith('.'))return all.filter(n=>n.classList.contains(selector.slice(1)));if(selector==='#progress .dot')return all.filter(n=>n.classList.contains('dot'));if(selector==='#progress .bar')return all.filter(n=>n.classList.contains('bar'));return [];},
       createElement(){return element();}},
     fetch:async(url,request)=>{
@@ -173,4 +173,8 @@ test('timed final submission uses a receipt, stays on practice and waits for hos
 });
 test('deadline submits existing thoughts once and explicitly marks unfinished work',async()=>{
  const a=app(new Map(),{timedState:timedFixture()});start(a);await new Promise(setImmediate);await a.run('syncTimedRound()');a.run("timedState.rounds[0].ends_at=new Date(Date.now()-1000).toISOString();paintTimedRound();paintTimedRound()");await new Promise(setImmediate);const saves=a.calls.filter(x=>x.action==='submit-round');assert.equal(saves.length,1);assert.equal(saves[0].partial,true);assert.match(saves[0].before,/giá/);assert.equal(a.nodes.get('btnSend').disabled,true);
+});
+
+test('stage 4 practice entry collapses journey and opens the BAT workspace',()=>{
+ const a=app();a.fill('wRoom','TEST01');a.nodes.get('introJourney').open=true;a.run('showPlayStage(3)');assert.match(a.nodes.get('playContent').innerHTML,/enterPractice/);a.run("enterPractice('solve')");assert.equal(a.nodes.get('introJourney').open,false);assert.equal(a.run('W.activity'),'solve');assert.equal(a.run('W.step'),3);assert.ok(a.nodes.get('guide').classList.contains('active'));
 });

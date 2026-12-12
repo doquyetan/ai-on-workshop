@@ -132,7 +132,7 @@
     <p class="footer">AI có thể nhầm. Điều chưa rõ, mình cùng hỏi lại hoặc đối chiếu tài liệu môn học.</p>
   </main>
 
-<script src="workshop-content.js?v=journey-v1"></script>
+<script src="workshop-content.js?v=journey-v2"></script>
 <script src="demo-data.js?v=demo-v1"></script>
 <script src="assessment-ui.js?v=summary-v1"></script>
 <script>
@@ -168,7 +168,8 @@ $("wRoom").addEventListener("input",()=>{$("wRoom").value=$("wRoom").value.toUpp
 
 // ===== TAB SWITCHING =====
 function showTab(panel){
-  if(panel==="student")panel="guide";
+  const enteringPractice=panel==="student";
+  if(enteringPractice)panel="guide";
   if(!["guide","student","screen","reflection","script","teacher"].includes(panel)) panel="guide";
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.panel===panel));
   document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===panel));
@@ -176,7 +177,11 @@ function showTab(panel){
     if(teacherRoom&&!$("screenRoom").value) $("screenRoom").value=teacherRoom;
     startScreen();
   } else stopScreen();
-  window.scrollTo?.({top:0,behavior:"instant"});
+  if(enteringPractice){
+    $("introJourney").open=false;
+    if(document.body.classList.contains("presenting"))togglePresentation();
+    $("student").scrollIntoView({behavior:"smooth",block:"start"});
+  }else window.scrollTo?.({top:0,behavior:"instant"});
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
 if(endpointReady){$("connection").textContent="Không gian đã sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
@@ -562,7 +567,7 @@ loadScript();
 })();
 
 </script>
-<script src="workshop-ui.js?v=20261211-rounds"></script>
+<script src="workshop-ui.js?v=20261212-timeline"></script>
 <script src="timed-rounds.js?v=rounds-v1"></script>
 </body>
 </html>
