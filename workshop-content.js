@@ -87,7 +87,7 @@ const WORKSHOP = {
       "title": "BẬT: nhìn ra vấn đề",
       "time": "30-50 phút",
       "color": "#5546d7",
-      "steps": "Sinh viên tự làm theo tốc độ nhóm: nghĩ và chọn nguyên nhân → gửi câu mẫu cho AI → chọn câu hỏi muốn hỏi người mua → lưu.\nNhắc: phân biệt giả thuyết với thông tin thật. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý. Gửi câu mẫu, đọc gợi ý, chọn một câu muốn hỏi người mua. Xong thì bấm Lưu."
+      "steps": "Thời gian là mức tối đa. Nhóm xong sớm thì chuyển sang chặng sau, không cần chờ hết giờ.\nSinh viên tự làm theo tốc độ nhóm: nghĩ và chọn nguyên nhân → gửi câu mẫu cho AI → chọn câu hỏi muốn hỏi người mua → lưu.\nNhắc: phân biệt giả thuyết với thông tin thật. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Mỗi người nghĩ một nguyên nhân, nhóm chọn một ý. Gửi câu mẫu, đọc gợi ý, chọn một câu muốn hỏi người mua. Xong thì bấm Lưu."
     },
     {
       "title": "Nghỉ và đổi vai",
@@ -99,13 +99,13 @@ const WORKSHOP = {
       "title": "NGHĨ: tự chọn cách làm",
       "time": "57-77 phút",
       "color": "#5546d7",
-      "steps": "Sinh viên tự làm theo tốc độ nhóm: ghi ý muốn làm trước AI → gửi câu mẫu → chọn cách làm có lý do → lưu.\nĐược giữ lựa chọn cũ nếu có lý do. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Nhóm muốn làm gì tiếp? Ghi một ý, gửi mẫu, đọc gợi ý rồi chọn một cách vừa sức. Xong thì bấm Lưu."
+      "steps": "Thời gian là mức tối đa. Nhóm xong sớm thì chuyển sang chặng sau, không cần chờ hết giờ.\nSinh viên tự làm theo tốc độ nhóm: ghi ý muốn làm trước AI → gửi câu mẫu → chọn cách làm có lý do → lưu.\nĐược giữ lựa chọn cũ nếu có lý do. Đi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Nhóm muốn làm gì tiếp? Ghi một ý, gửi mẫu, đọc gợi ý rồi chọn một cách vừa sức. Xong thì bấm Lưu."
     },
     {
       "title": "HỌC: hiểu bằng lời mình",
       "time": "77-97 phút",
       "color": "#5546d7",
-      "steps": "Sinh viên tự làm theo tốc độ nhóm: chọn nội dung còn chưa rõ → ghi hiểu ban đầu → gửi cho AI → đóng gợi ý, kể lại và nghĩ ví dụ mới → lưu.\nĐi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Chọn nội dung đang học mà còn chưa rõ. Nhờ AI giải thích, đóng gợi ý, kể lại bằng ví dụ của mình. Xong thì bấm Lưu."
+      "steps": "Thời gian là mức tối đa. Nhóm xong sớm thì chuyển sang chặng sau, không cần chờ hết giờ.\nSinh viên tự làm theo tốc độ nhóm: chọn nội dung còn chưa rõ → ghi hiểu ban đầu → gửi cho AI → đóng gợi ý, kể lại và nghĩ ví dụ mới → lưu.\nĐi quẩn hỏi nhóm còn kẹt ở đâu.\nCâu dẫn: Chọn nội dung đang học mà còn chưa rõ. Nhờ AI giải thích, đóng gợi ý, kể lại bằng ví dụ của mình. Xong thì bấm Lưu."
     },
     {
       "title": "Nhìn lại: nghĩ khác, học khác",
@@ -155,7 +155,7 @@ const WORKSHOP = {
       "title": "BẬT: nhìn ra vấn đề",
       "time": "30-50 phút",
       "cue": "Nhóm tự thực hiện: nêu nguyên nhân, gửi câu mẫu, chọn câu hỏi, lưu lại. Đi quanh hỗ trợ các nhóm.",
-      "text": "Mỗi người nêu một nguyên nhân. Nhóm chọn một ý. Đây là suy nghĩ trước khi có AI.\nBây giờ, hãy đọc câu mẫu và gửi một lần. AI đưa ra khả năng nào khác? Để kiểm tra khả năng đó, cần hỏi ai và hỏi điều gì?\nNhóm chọn một câu hỏi để hỏi người mua và ghi lại lý do.\nNếu AI đưa ra kết luận chắc chắn trong khi chưa có thông tin, hãy ghi chú rằng điều đó chưa chắc chắn. Khi bắt đầu từ điều người mua đang trải nghiệm, bạn đang bật tư duy kinh doanh. Sau đó, bấm Lưu."
+      "text": "Các bạn làm theo nhịp nhóm, thường mười lăm đến hai mươi phút. Nhóm xong sớm thì sang chặng sau.\nMỗi người nêu một nguyên nhân. Nhóm chọn một ý. Đây là suy nghĩ trước khi có AI.\nBây giờ, hãy đọc câu mẫu và gửi một lần. AI đưa ra khả năng nào khác? Để kiểm tra khả năng đó, cần hỏi ai và hỏi điều gì?\nNhóm chọn một câu hỏi để hỏi người mua và ghi lại lý do.\nNếu AI đưa ra kết luận chắc chắn trong khi chưa có thông tin, hãy ghi chú rằng điều đó chưa chắc chắn. Khi bắt đầu từ điều người mua đang trải nghiệm, bạn đang bật tư duy kinh doanh. Sau đó, bấm Lưu."
     },
     {
       "title": "Nghỉ và đổi vai",
@@ -167,19 +167,19 @@ const WORKSHOP = {
       "title": "NGHĨ: tự chọn cách làm",
       "time": "57-77 phút",
       "cue": "Nhóm tự thực hiện: ghi ý định, gửi câu mẫu, chọn cách làm, lưu lại. Đi quanh hỗ trợ.",
-      "text": "Trước khi gửi câu mẫu, nhóm muốn làm gì tiếp theo? Hãy ghi một ý ngắn, chẳng hạn hỏi thêm vài bạn hoặc quan sát giờ trưa.\nGửi câu mẫu. Trong các gợi ý của AI, cách nào nhóm có thể làm được và giúp hiểu thêm điều quan trọng?\nNhóm có thể giữ lựa chọn ban đầu, đổi sang lựa chọn khác, hoặc chưa chọn. Điều tôi muốn nghe là lý do.\nKhi cân nhắc thời gian, người thực hiện và điều cần tìm hiểu, nhóm đang tự quyết định. AI có thể đưa ra phương án, nhưng trách nhiệm lựa chọn thuộc về nhóm."
+      "text": "Các bạn làm theo nhịp nhóm, thường mười lăm đến hai mươi phút. Nhóm xong sớm thì sang chặng sau.\nTrước khi gửi câu mẫu, nhóm muốn làm gì tiếp theo? Hãy ghi một ý ngắn, chẳng hạn hỏi thêm vài bạn hoặc quan sát giờ trưa.\nGửi câu mẫu. Trong các gợi ý của AI, cách nào nhóm có thể làm được và giúp hiểu thêm điều quan trọng?\nNhóm có thể giữ lựa chọn ban đầu, đổi sang lựa chọn khác, hoặc chưa chọn. Điều tôi muốn nghe là lý do.\nKhi cân nhắc thời gian, người thực hiện và điều cần tìm hiểu, nhóm đang tự quyết định. AI có thể đưa ra phương án, nhưng trách nhiệm lựa chọn thuộc về nhóm."
     },
     {
       "title": "HỌC: hiểu bằng lời mình",
       "time": "77-97 phút",
       "cue": "Nhóm tự thực hiện: chọn nội dung, gửi AI, đóng gợi ý và kể lại, lưu lại. Đi quanh hỗ trợ.",
-      "text": "Hãy chọn một nội dung đang học mà bạn chưa hiểu rõ. Nếu chưa nghĩ ra, có thể dùng mẫu “nhu cầu khách hàng”.\nTrước khi gửi, hãy viết một câu: nhóm đang hiểu gì, và chỗ nào còn vướng?\nChọn cách nhờ AI: giải thích dễ hiểu hơn, đưa ví dụ, hoặc đặt một câu hỏi vận dụng. Gửi một lần.\nSau khi đọc, đóng phần gợi ý. Mỗi người kể lại một ý cho bạn bên cạnh, rồi nghĩ một ví dụ khác với ví dụ của AI.\nLàm chủ cách học nghĩa là biết mình cần hiểu điều gì, chọn cách hỏi phù hợp và tự kiểm tra bằng cách vận dụng kiến thức."
+      "text": "Các bạn làm theo nhịp nhóm, thường mười lăm đến hai mươi phút. Nhóm xong sớm thì sang chặng sau.\nHãy chọn một nội dung đang học mà bạn chưa hiểu rõ. Nếu chưa nghĩ ra, có thể dùng mẫu “nhu cầu khách hàng”.\nTrước khi gửi, hãy viết một câu: nhóm đang hiểu gì, và chỗ nào còn vướng?\nChọn cách nhờ AI: giải thích dễ hiểu hơn, đưa ví dụ, hoặc đặt một câu hỏi vận dụng. Gửi một lần.\nSau khi đọc, đóng phần gợi ý. Mỗi người kể lại một ý cho bạn bên cạnh, rồi nghĩ một ví dụ khác với ví dụ của AI.\nLàm chủ cách học nghĩa là biết mình cần hiểu điều gì, chọn cách hỏi phù hợp và tự kiểm tra bằng cách vận dụng kiến thức."
     },
     {
       "title": "Nhìn lại: nghĩ khác, học khác",
       "time": "97-115 phút",
-      "cue": "Sân khấu hiển thị bài của các nhóm. Mỗi nhóm chia sẻ trong một phút. Video tư duy hệ thống hiện trên màn hình (khoảng ____ phút) rồi mời 2 đến 3 bạn chia sẻ.",
-      "text": "Mỗi nhóm có một phút để trình bày theo ba ý: lúc đầu nhóm nghĩ điều gì, sau khi hỏi và đọc gợi ý nhóm đã chọn gì và vì sao, và khi học, nhóm đã hiểu rõ hơn điều gì qua ví dụ nào.\nCác nhóm khác có thể hỏi: “Vì sao bạn chọn như vậy?” hoặc “Bạn có thể kể một ví dụ khác không?”. Chúng ta không tìm nhóm giỏi nhất. Điều quan trọng là xem cách nghĩ và cách học đã thay đổi như thế nào.\nHãy hình dung hai người cùng hỏi AI cách kinh doanh hiệu quả. Cả hai đều nhận được danh sách quen thuộc: marketing, chăm sóc khách hàng, tối ưu chi phí, xây dựng thương hiệu.\nNgười thứ nhất dừng ở đó. Người thứ hai, vì đã hiểu doanh nghiệp của mình, sẽ hỏi tiếp: Vì sao khách không quay lại? Vì sao doanh thu tăng nhưng lợi nhuận lại giảm? Khâu nào đang khiến doanh nghiệp mất nhiều tiền nhất?\nBạn thấy khác biệt không? Người thứ nhất chỉ hỏi AI để tìm câu trả lời. Người thứ hai biết mình cần tìm câu trả lời nào.\nVì vậy, đừng chỉ dành thời gian để viết prompt thật hay. Hãy rèn tư duy logic, tư duy hệ thống và khả năng phân tích nguyên nhân gốc rễ. Khi AI có thể trả lời gần như mọi câu hỏi, lợi thế không còn nằm ở việc bạn hỏi được bao nhiêu câu, mà ở việc bạn có biết mình nên hỏi điều gì hay không.\nMời các bạn xem một video ngắn về tư duy hệ thống.\n[Video “AI và tư duy hệ thống” hiện trên màn hình, khoảng ____ phút.]\nSau video, mời 2 đến 3 bạn chia sẻ một điều mình vừa nghĩ khác đi.\nTôi sẽ ghi nhận những nhóm biết đặt câu hỏi, giữ quan điểm có lý do, hoặc nhận ra điều mình chưa hiểu."
+      "cue": "Sân khấu hiển thị bài của các nhóm. Mỗi nhóm chia sẻ trong một phút. Video tư duy hệ thống hiện trên màn hình (khoảng ____ phút) rồi mời 2 đến 3 bạn chia sẻ. Chấm nhanh năm nhóm theo ba tiêu chí, công bố nhóm cao nhất và trao quà.",
+      "text": "Mỗi nhóm có một phút để trình bày theo ba ý: lúc đầu nhóm nghĩ điều gì, sau khi hỏi và đọc gợi ý nhóm đã chọn gì và vì sao, và khi học, nhóm đã hiểu rõ hơn điều gì qua ví dụ nào.\nCác nhóm khác có thể hỏi: “Vì sao bạn chọn như vậy?” hoặc “Bạn có thể kể một ví dụ khác không?”. Chúng ta không tìm nhóm giỏi nhất. Điều quan trọng là xem cách nghĩ và cách học đã thay đổi như thế nào.\nHãy hình dung hai người cùng hỏi AI cách kinh doanh hiệu quả. Cả hai đều nhận được danh sách quen thuộc: marketing, chăm sóc khách hàng, tối ưu chi phí, xây dựng thương hiệu.\nNgười thứ nhất dừng ở đó. Người thứ hai, vì đã hiểu doanh nghiệp của mình, sẽ hỏi tiếp: Vì sao khách không quay lại? Vì sao doanh thu tăng nhưng lợi nhuận lại giảm? Khâu nào đang khiến doanh nghiệp mất nhiều tiền nhất?\nBạn thấy khác biệt không? Người thứ nhất chỉ hỏi AI để tìm câu trả lời. Người thứ hai biết mình cần tìm câu trả lời nào.\nVì vậy, đừng chỉ dành thời gian để viết prompt thật hay. Hãy rèn tư duy logic, tư duy hệ thống và khả năng phân tích nguyên nhân gốc rễ. Khi AI có thể trả lời gần như mọi câu hỏi, lợi thế không còn nằm ở việc bạn hỏi được bao nhiêu câu, mà ở việc bạn có biết mình nên hỏi điều gì hay không.\nMời các bạn xem một video ngắn về tư duy hệ thống.\n[Video “AI và tư duy hệ thống” hiện trên màn hình, khoảng ____ phút.]\nSau video, mời 2 đến 3 bạn chia sẻ một điều mình vừa nghĩ khác đi.\nSau khi cả năm nhóm trình bày, chúng ta cùng chấm nhanh theo ba tiêu chí, mỗi tiêu chí từ 1 đến 3 điểm:\nMột, nhóm hiểu vấn đề: nêu được nguyên nhân cần kiểm chứng, không kết luận khi chưa có thông tin.\nHai, nhóm tự lựa chọn: có lý do rõ cho cách làm đã chọn.\nBa, nhóm tự giải thích: kể lại được bằng ví dụ của chính nhóm.\nNgười điều phối ghi điểm công khai trên màn hình. Nhóm có tổng điểm cao nhất được nhận quà. Nếu hòa, nhóm đặt được câu hỏi tốt hơn sẽ được ưu tiên.\nLưu ý: đây là đánh giá nhanh trong buổi học, không phải kết luận về năng lực từng bạn.\nTôi sẽ ghi nhận những nhóm biết đặt câu hỏi, giữ quan điểm có lý do, hoặc nhận ra điều mình chưa hiểu."
     },
     {
       "title": "Hỏi đáp mở",
