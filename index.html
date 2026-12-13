@@ -63,6 +63,7 @@
           </div>
         </div>
       </div>
+      <div class="card assessment-card"><div class="section-heading"><div><p class="eyebrow">TỰ ĐỘNG KHI NHÓM LƯU BÀI · CHỈ NGƯỜI ĐIỀU PHỐI</p><h2>Đánh giá AI theo nhóm</h2><p class="small">Chỉ người điều phối xem. Sinh viên không thấy bảng này.</p></div><button class="secondary" id="downloadAssessment" onclick="downloadTeamSummary()" disabled>Tải nhận xét</button></div><div id="judgeRank" class="small" style="margin:0 0 10px"></div><p id="assessmentStatus" class="small" role="status">Chờ nhóm lưu bài…</p><div id="assessmentTable" class="assessment-scroll" role="region" aria-label="Bảng tổng kết BẬT NGHĨ HỌC, có thể cuộn ngang" tabindex="0"></div></div>
       <div id="teacherTools" class="card narrow hidden">
         <h2>Điều phối từng bài</h2><p>Mở Sân chơi để mở bài, đếm ngược và chốt nộp cho cả phòng.</p><button class="primary" onclick="showTab('student')">Vào Sân chơi điều phối</button>
         <button class="secondary" onclick="window.open('danh-gia.html?report=1&room='+encodeURIComponent(teacherRoom),'_blank','noopener')">Báo cáo bài thu hoạch ↗</button>
@@ -96,7 +97,6 @@
         <div id="teamOverview" class="team-overview hidden"></div>
         <div id="screenMsg" class="notice hidden"></div>
       </div>
-      <div class="card assessment-card"><div class="section-heading"><div><p class="eyebrow">TỰ ĐỘNG KHI NHÓM LƯU BÀI</p><h2>Bảng tổng kết theo tiêu chí</h2></div><button class="secondary" id="downloadAssessment" onclick="downloadTeamSummary()" disabled>Tải nhận xét</button></div><p id="assessmentStatus" class="small" role="status">Chờ nhóm lưu bài…</p><div id="assessmentTable" class="assessment-scroll" role="region" aria-label="Bảng tổng kết BẬT NGHĨ HỌC, có thể cuộn ngang" tabindex="0"></div></div>
       <div id="submissions" class="submissions"></div>
 
     </section>
@@ -134,8 +134,8 @@
     <p class="footer">AI có thể nhầm. Điều chưa rõ, mình cùng hỏi lại hoặc đối chiếu tài liệu môn học.</p>
   </main>
 
-<script src="workshop-content.js?v=judging-v1"></script>
-<script src="assessment-ui.js?v=summary-v2"></script>
+<script src="workshop-content.js?v=facilitator-only-v1"></script>
+<script src="assessment-ui.js?v=facilitator-only-v1"></script>
 <script>
 const FUNCTION_URL = "https://qqagprguagjwrnuzozco.supabase.co/functions/v1/ai-on";
 const PUBLIC_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFxYWdwcmd1YWdqd3JudXpvemNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MjI2NTAsImV4cCI6MjExMjA5ODY1MH0.45xJM1vEA2_zlRhSv8SlD72VTbuWsRWw8epk10qO6P8";
@@ -179,6 +179,7 @@ function showTab(panel){
     if(teacherRoom&&!$("screenRoom").value) $("screenRoom").value=teacherRoom;
     startScreen();
   } else stopScreen();
+  if(panel==="teacher") startJudge(); else stopJudge();
   if(enteringPractice){
     $("introJourney").open=false;
     if(document.body.classList.contains("presenting"))togglePresentation();
@@ -421,7 +422,6 @@ async function loadSubmissions(){
   try{
     const d=await callApi("list-submissions",{code},10000);
     if(request!==screenRequest||code!==$("screenRoom").value.trim().toUpperCase())return;
-    void loadTeamSummary(code);
     // Team overview
     if(d.teams){
       const chips=[];

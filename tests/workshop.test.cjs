@@ -149,7 +149,7 @@ test('temporary refresh error keeps the open content instead of replacing it',as
  assert.equal(a.nodes.get('submissions').innerHTML,before);assert.match(a.nodes.get('screenMsg').textContent,/Giữ nguyên nội dung/);
 });
 test('server feedback renders pending and missing stages without inventing results and escapes evidence',async()=>{
- const options={summaryRows:[{team_no:1,source_count:1,status:'generating',summary:null}]};const a=app(new Map(),options);a.fill('screenRoom','TEST01');
+ const options={summaryRows:[{team_no:1,source_count:1,status:'generating',summary:null}]};const a=app(new Map(),options);a.fill('screenRoom','TEST01');a.run("teacherPin='TESTPIN'");
  await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentStatus').textContent,/đang cập nhật/);assert.match(a.nodes.get('assessmentTable').innerHTML,/1\/3 chặng/);
  options.summaryRows[0]={team_no:1,source_count:1,status:'ready',summary:{bat:{status:'clear',comment:'Đã hỏi trải nghiệm.',evidence:[{quote:'<script>bad()</script>'}],question:'Vì sao?'},nghi:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''},hoc:{status:'insufficient',comment:'Chưa lưu bài.',evidence:[],question:''}}};
  await a.run("loadTeamSummary('TEST01',false)");assert.match(a.nodes.get('assessmentTable').innerHTML,/Chưa đủ dữ liệu/);assert.match(a.nodes.get('assessmentTable').innerHTML,/&lt;script&gt;/);assert.doesNotMatch(a.nodes.get('assessmentTable').innerHTML,/<script>bad/);
@@ -168,4 +168,18 @@ test('deadline submits existing thoughts once and explicitly marks unfinished wo
 
 test('stage 4 practice entry collapses journey and opens the BAT workspace',()=>{
  const a=app();a.fill('wRoom','TEST01');a.nodes.get('introJourney').open=true;a.run('showPlayStage(3)');assert.match(a.nodes.get('playContent').innerHTML,/enterPractice/);a.run("enterPractice('solve')");assert.equal(a.nodes.get('introJourney').open,false);assert.equal(a.run('W.activity'),'solve');assert.equal(a.run('W.step'),3);assert.ok(a.nodes.get('guide').classList.contains('active'));
+});
+
+test('AI summaries require the facilitator PIN and show a hint only to the facilitator',async()=>{
+ const options={summaryRows:[
+  {team_no:1,source_count:3,status:'ready',summary:{bat:{status:'clear',comment:'a',evidence:[],question:'q'},nghi:{status:'clear',comment:'b',evidence:[],question:'q'},hoc:{status:'clear',comment:'c',evidence:[],question:'q'}}},
+  {team_no:2,source_count:3,status:'ready',summary:{bat:{status:'clear',comment:'a',evidence:[],question:'q'},nghi:{status:'follow_up',comment:'b',evidence:[],question:'q'},hoc:{status:'clear',comment:'c',evidence:[],question:'q'}}}
+ ]};
+ const a=app(new Map(),options);a.fill('screenRoom','TEST01');a.run("teacherPin='TESTPIN'");
+ await a.run("loadTeamSummary('TEST01',false)");
+ assert.match(a.nodes.get('judgeRank').innerHTML,/Nhóm 1 rõ nhất/);
+ assert.equal(a.calls.filter(x=>x.action==='list-team-summaries').length,1);
+ a.run("teacherPin=''");await a.run("loadTeamSummary('TEST01',false)");
+ assert.match(a.nodes.get('assessmentStatus').textContent,/Nhập mã điều phối/);
+ assert.equal(a.calls.filter(x=>x.action==='list-team-summaries').length,1);
 });

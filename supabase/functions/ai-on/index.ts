@@ -115,6 +115,10 @@ Deno.serve(async (req) => {
       if(error)throw error;return data||[];
     }
     if(body.action==="list-team-summaries"){
+      const pin = clean(body.pin, 100);
+      const expected = Deno.env.get("FACILITATOR_PIN");
+      if (!expected || pin !== expected)
+        return json({ error: "Mã điều phối không đúng." }, 401);
       return json({items:await syncTeamSummaries(),rubric_version:"journey-v1"});
     }
 

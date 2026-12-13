@@ -5,7 +5,8 @@ async function loadTeamSummary(code){
   const request=++assessmentRequest;
   if(assessmentCache?.code!==code){assessmentRows=[];$('assessmentTable').innerHTML='';$('downloadAssessment').disabled=true;$('assessmentStatus').textContent='Đang tải tổng kết của phòng…';}
   try{
-    const response=await callApi('list-team-summaries',{code},20000);
+    if(!teacherPin){$('assessmentStatus').textContent='Nhập mã điều phối ở Quản lý phòng để xem đánh giá.';return;}
+    const response=await callApi('list-team-summaries',{code,pin:teacherPin},20000);
     if(request!==assessmentRequest||code!==$('screenRoom').value.trim().toUpperCase())return;
     const rows=Array.isArray(response.items)?response.items:[];
     const signature=JSON.stringify({code,rows});
@@ -17,6 +18,7 @@ async function loadTeamSummary(code){
     if(assessmentCache?.code===code)for(const el of $('assessmentTable').querySelectorAll('details[data-assessment]'))if(el.open)openKeys.add(el.dataset.assessment);
     assessmentRows=rows;assessmentCache={code,signature};
     $('downloadAssessment').disabled=!rows.some(x=>x.summary);
+    $('judgeRank').innerHTML=judgeHint(rows);
     $('assessmentTable').innerHTML=rows.length?`<table class="assessment"><caption class="small">Tiêu chí hiện hành: BẬT — hiểu vấn đề; NGHĨ — tự lựa chọn; HỌC — tự giải thích.</caption><thead><tr><th scope="col">Nhóm</th><th scope="col">BẬT<br>Hiểu vấn đề</th><th scope="col">NGHĨ<br>Tự lựa chọn</th><th scope="col">HỌC<br>Tự giải thích</th><th scope="col">Câu hỏi dẫn tiếp</th></tr></thead><tbody>${rows.map(row=>{
       const processing=row.status==='pending'||row.status==='generating';
       const cells=['bat','nghi','hoc'].map(key=>{
@@ -34,6 +36,26 @@ async function loadTeamSummary(code){
     if(assessmentCache?.code!==code){$('assessmentTable').innerHTML='';assessmentRows=[];$('downloadAssessment').disabled=true;}
   }
 }
+/* Gợi ý cho người điều phối: so số tiêu chí "Đã thể hiện rõ" theo thứ tự BẬT, rồi NGHĨ, rồi HỌC. Không hiển thị cho sinh viên. */
+function judgeHint(rows){
+  const ready=rows.filter(r=>r.summary&&['bat','nghi','hoc'].every(k=>r.summary[k]));
+  if(!ready.length)return '';
+  const vec=r=>['bat','nghi','hoc'].map(k=>r.summary[k].status==='clear'?1:0);
+  const ranked=ready.map(r=>({team:r.team_no,v:vec(r)})).sort((a,b)=>b.v[0]-a.v[0]||b.v[1]-a.v[1]||b.v[2]-a.v[2]);
+  const top=ranked[0].v.join(),tied=ranked.filter(x=>x.v.join()===top).map(x=>'Nhóm '+x.team);
+  const label=v=>['BẬT','NGHĨ','HỌC'].filter((_,i)=>v[i]).join(', ')||'chưa đạt tiêu chí nào';
+  const head=tied.length>1?`Hòa: ${tied.join(', ')} (cùng đạt ${label(ranked[0].v)}).`:`Theo đánh giá AI: ${tied[0]} rõ nhất (đạt rõ: ${label(ranked[0].v)}).`;
+  return `<strong>Gợi ý cho người điều phối.</strong> ${esc(head)} Đây là gợi ý để bạn cân nhắc, không phải xếp hạng chính thức.`;
+}
+let judgeTimer=null;
+function startJudge(){
+  stopJudge();
+  if(!teacherRoom){$('assessmentStatus').textContent='Tạo phòng trước để xem đánh giá.';return;}
+  $('screenRoom').value=teacherRoom;
+  void loadTeamSummary(teacherRoom);
+  judgeTimer=setInterval(()=>loadTeamSummary(teacherRoom),6000);
+}
+function stopJudge(){if(judgeTimer){clearInterval(judgeTimer);judgeTimer=null;}}
 function downloadTeamSummary(){
   const lines=['AI On. Bật tư duy kinh doanh, làm chủ cách học','Phòng: '+$('screenRoom').value,'Tiêu chí: BẬT — hiểu vấn đề; NGHĨ — tự lựa chọn; HỌC — tự giải thích.'];
   for(const row of assessmentRows){
