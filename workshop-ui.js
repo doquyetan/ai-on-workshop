@@ -113,11 +113,10 @@ const VIEW_COPY=[
  ['Hỏi đáp mở: hỏi bất kỳ điều gì','Về AI, cách học, kinh doanh hoặc buổi hôm nay. Giơ tay hoặc viết ra giấy gửi lên.','Không có câu hỏi sai. Điều bạn thắc mắc có thể cũng là điều bạn khác muốn biết.'],
  ['Bạn sẽ mang cách nghĩ, cách học nào về?','Ghi một thay đổi trong cách nhìn vấn đề và một cách học muốn thử tiếp. Chia sẻ tự nguyện và chọn chủ đề cho buổi sau.','AI On: hiểu vấn đề, tự chọn có lý do, hiểu bằng lời mình.']
 ];
-/* Dán mã video YouTube (không công khai) vào đây: 11 ký tự sau "v=" trong link. Để trống thì hiện ghi chú chờ. */
-const THINKING_VIDEO_ID='';
+/* Video tư duy hệ thống, phát trực tiếp từ trang (không dùng YouTube). */
+const THINKING_VIDEO_SRC='assets/ai-tu-duy-he-thong.mp4';
 function thinkingVideoHtml(){
-  if(!/^[A-Za-z0-9_-]{11}$/.test(THINKING_VIDEO_ID))return '<div class="notice">Video “AI và tư duy hệ thống” sẽ hiện ở đây khi có link.</div>';
-  return `<div style="position:relative;width:100%;max-width:820px;margin:1rem auto"><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube-nocookie.com/embed/${THINKING_VIDEO_ID}?rel=0" title="AI và tư duy hệ thống" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>`;
+  return `<div style="width:100%;max-width:820px;margin:1rem auto"><video controls preload="metadata" playsinline style="width:100%;border-radius:12px;background:#000" aria-label="AI và tư duy hệ thống"><source src="${THINKING_VIDEO_SRC}" type="video/mp4">Trình duyệt chưa phát được video này.</video></div>`;
 }
 const PLAY=WORKSHOP.speech.map((x,i)=>({name:x.title,time:x.time,html:
   i===0?`<h2>Thẻ 365.000đ — uống cà phê cả năm</h2><div style="position:relative;width:100%;max-width:360px;margin:0 auto"><div style="position:relative;padding-bottom:177.78%;height:0;overflow:hidden;border-radius:12px"><iframe src="https://www.youtube.com/embed/8vNi6RO_BcQ?cc_load_policy=0&iv_load_policy=3&rel=0" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div><div class="choice-grid" style="margin-top:1rem"><article><h3>❶ Lỗ hay lời?</h3><p>Quán thuê 1 tỷ/tháng, bán 1.000đ/ly. Theo bạn?</p></article><article><h3>❷ Sao phải uống tại chỗ?</h3><p>Không cho mang đi, không cho mượn thẻ — vì lý do gì?</p></article><article><h3>❸ Bạn sẽ đến bao nhiêu lần?</h3><p>365 ngày hay ít hơn nhiều? Nghĩ con số thật.</p></article></div><div class="notice">Mình sẽ phân tích sau buổi. Bây giờ giữ câu trả lời của bạn.</div>`:
