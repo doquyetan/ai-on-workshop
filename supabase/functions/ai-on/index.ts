@@ -205,7 +205,7 @@ Deno.serve(async (req) => {
       if (error) throw error;
       const items = data ?? [];
       const teams: Record<number, number> = {};
-      for (let t = 1; t <= 5; t++)
+      for (let t = 1; t <= 10; t++)
         teams[t] = items.filter((s: any) => s.team_no === t).length;
       return json({ items, teams, session_status: session.status });
     }
