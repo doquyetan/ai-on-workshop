@@ -416,8 +416,8 @@ Deno.serve(async (req) => {
       const userDescription = clean(body.user_description, 500);
       const prompt = clean(body.prompt, 1800);
 
-      if (!Number.isInteger(team) || team < 1 || team > 5)
-        return json({ error: "Chọn nhóm từ 1 đến 5." }, 400);
+      if (!Number.isInteger(team) || team < 1 || team > 10)
+        return json({ error: "Chọn nhóm từ 1 đến 10." }, 400);
       if (!["solve", "learn", "market", "validate"].includes(activityType))
         return json({ error: "Loại hoạt động không hợp lệ." }, 400);
       if (problem.length < 8 || prompt.length < 12)

@@ -25,7 +25,7 @@ function paintTimedRound(){
  const r=currentTimedRound(),remaining=r?Math.max(0,Math.ceil((Date.parse(r.ends_at)-timedNow())/1000)):0;
  const name=WORKSHOP.stages.find(s=>s.id===W.activity)?.name||'';
  const receipts=timedState.receipts?.filter(x=>x.activity===W.activity)||[];
- $('roundClock').textContent=(timedOpen()?`${name} · ${Math.floor(remaining/60).toString().padStart(2,'0')}:${(remaining%60).toString().padStart(2,'0')} còn lại`:(r?'Đã chốt bài · Chờ cùng nhìn lại trên Sân khấu':'Chờ người điều phối mở BẬT'))+` · ${receipts.length}/5 nhóm đã nộp`;
+ $('roundClock').textContent=(timedOpen()?`${name} · ${Math.floor(remaining/60).toString().padStart(2,'0')}:${(remaining%60).toString().padStart(2,'0')} còn lại`:(r?'Đã chốt bài · Chờ cùng nhìn lại trên Sân khấu':'Chờ người điều phối mở BẬT'))+` · ${receipts.length}/10 nhóm đã nộp`;
  $('roundClock').classList.toggle('urgent',!!r&&remaining<=60);
  const locked=!timedOpen()||!!W.evaluated;
  $('btnSend').disabled=locked||!!W.subId||!!W.busy;

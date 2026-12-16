@@ -97,7 +97,7 @@ for(const id of ['wRoom','wTeam'])$(id).addEventListener('change',()=>{saveWorks
 window.addEventListener('pagehide',saveWorkshopDraft);
 const lastGroup=readLocal('aion_last_group_journey',{});
 if(!$('wRoom').value&&typeof lastGroup.room==='string')$('wRoom').value=lastGroup.room;
-if(lastGroup.room===$('wRoom').value&&['1','2','3','4','5'].includes(lastGroup.team))$('wTeam').value=lastGroup.team;
+if(lastGroup.room===$('wRoom').value&&['1','2','3','4','5','6','7','8','9','10'].includes(lastGroup.team))$('wTeam').value=lastGroup.team;
 loadWorkshopDraft();
 
 const VIEW_COPY=[
