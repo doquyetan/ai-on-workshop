@@ -105,7 +105,17 @@
 
     <!-- ===== KỊCH BẢN ===== -->
     <section id="script" class="panel">
-      <div class="card" style="max-width:800px;margin:0 auto">
+      <div id="scriptLock" class="card" style="max-width:420px;margin:60px auto;text-align:center">
+        <div style="font-size:48px;margin-bottom:12px">🔒</div>
+        <h2 style="color:#0c2652;margin:0 0 8px">Kịch bản điều phối</h2>
+        <p class="muted" style="margin:0 0 20px">Nhập mã điều phối để xem kịch bản</p>
+        <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">
+          <input id="scriptLockPin" type="password" placeholder="Mã điều phối" style="width:160px;text-align:center" autocomplete="off">
+          <button class="primary" id="scriptUnlockBtn" onclick="unlockScript()">Mở khóa</button>
+        </div>
+        <p id="scriptLockMsg" class="muted" style="margin-top:10px;min-height:1.4em"></p>
+      </div>
+      <div id="scriptContent" class="card hidden" style="max-width:800px;margin:0 auto">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
           <div>
             <h1>Kịch bản điều phối</h1>
@@ -128,7 +138,7 @@
         </div>
 
         <p class="notice">BẬT: hiểu vấn đề. NGHĨ: tự chọn có lý do. HỌC: hiểu bằng lời mình. 150 phút, dự kiến 30 sinh viên / 10 nhóm.</p><div class="nav-btns"><a class="secondary link-button" href="loi-dan.html?version=beginner" target="_blank" rel="noopener">Mở bản lời dẫn để đọc / in</a><a class="secondary link-button" href="AI-On-Bat-Nghi-Hoc.pdf" target="_blank" rel="noopener">Tải bản PDF nhập môn</a><button class="secondary" onclick="resetWorkshopScript()">Dùng kịch bản mới</button></div><details class="role-box"><summary>Lời dẫn đầy đủ từ đầu đến cuối</summary><p class="small">Lời nói mẫu, không cần đọc liên tục. Dành các khoảng dừng cho sinh viên thảo luận.</p><div id="speechFull"></div></details><div id="scriptBlocks"></div>
-      </div>
+      </div><!-- /scriptContent -->
     </section>
 
     <p class="footer">AI có thể nhầm. Điều chưa rõ, mình cùng hỏi lại hoặc đối chiếu tài liệu môn học.</p>
@@ -187,6 +197,26 @@ function showTab(panel){
   }else window.scrollTo?.({top:0,behavior:"instant"});
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>showTab(btn.dataset.panel)));
+
+let scriptUnlocked=false;
+async function unlockScript(){
+  const pin=$("scriptLockPin").value;
+  const msg=$("scriptLockMsg");
+  if(!pin){msg.textContent="Nhập mã điều phối.";msg.style.color="#9b2c2c";return;}
+  const btn=$("scriptUnlockBtn");btn.disabled=true;msg.textContent="Đang kiểm tra…";msg.style.color="";
+  try{
+    const room=teacherRoom||$("screenRoom")?.value||"";
+    if(!room){msg.textContent="Tạo phòng trước (tab Quản lý).";msg.style.color="#9b2c2c";btn.disabled=false;return;}
+    await callApi("list-surveys",{code:room,pin});
+    scriptUnlocked=true;
+    $("scriptLock").classList.add("hidden");
+    $("scriptContent").classList.remove("hidden");
+  }catch(e){
+    msg.textContent="Sai mã điều phối.";msg.style.color="#9b2c2c";
+  }finally{btn.disabled=false;}
+}
+$("scriptLockPin").addEventListener("keydown",e=>{if(e.key==="Enter")unlockScript();});
+
 if(endpointReady){$("connection").textContent="Không gian đã sẵn sàng";}else{$("connection").textContent="Cần cấu hình – xem README";}
 /* Auto-collapse hero on mobile so content is visible immediately */
 if(window.innerWidth<=580&&$("introJourney"))$("introJourney").open=false;
