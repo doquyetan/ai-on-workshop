@@ -139,3 +139,85 @@ button.primary:hover{background:linear-gradient(135deg,#0c2652,#17437f);box-shad
 }
 .play-hero .hero-actions .link-button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 18px;min-height:46px;display:inline-flex;align-items:center;text-decoration:none;font-weight:650;font-size:14px}
 .play-hero .hero-actions .link-button:hover{background:rgba(255,255,255,.2)}
+
+/* ===== Visual polish v2 ===== */
+/* Team overview cards on Sân khấu */
+.team-chip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:12px;min-width:110px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.team-chip:before{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--line);border-radius:0 0 14px 14px}
+.team-chip.active{border-color:#b6dfc8;background:linear-gradient(180deg,#f0f8f4,#fff);box-shadow:0 4px 12px rgba(23,109,86,.1)}
+.team-chip.active:before{background:linear-gradient(90deg,#42d6a4,#176d56)}
+.team-chip .chip-team{font-weight:750;color:var(--ink);font-size:13px;display:block;margin-bottom:4px}
+.team-chip .chip-count{color:var(--muted);font-size:11px}
+.team-overview{gap:10px}
+
+/* Kịch bản speech blocks */
+.tl-block{border-left:4px solid;border-image:linear-gradient(180deg,var(--blue),#7c3aed) 1;background:linear-gradient(135deg,#fff 0%,#faf9fe 100%);box-shadow:0 4px 16px rgba(20,20,60,.05);transition:box-shadow .2s}
+.tl-block:hover{box-shadow:0 8px 24px rgba(20,20,60,.1)}
+.tl-block h2{display:flex;align-items:center;gap:10px}
+.tl-time{background:linear-gradient(135deg,#f0eefb,#e8e5f8);color:#514785;font-weight:700;border:1px solid #e2dcf7}
+.tl-stage-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:750;letter-spacing:.1em;border-radius:6px;padding:3px 8px;margin-right:6px}
+.tl-stage-badge.bat{background:#e8f5ee;color:#236548}
+.tl-stage-badge.nghi{background:#fbf1db;color:#805e1b}
+.tl-stage-badge.hoc{background:#eeebfc;color:#514785}
+.steps div{padding:6px 0 6px 18px;border-left:2px solid #e8e5f0;margin-left:6px;position:relative}
+.steps div:before{content:"";position:absolute;left:-5px;top:12px;width:8px;height:8px;border-radius:50%;background:#e2dcf7;border:2px solid #fff}
+
+/* Choice grid (câu hỏi trên Sân chơi) */
+.choice-grid article{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fff,#fafafd);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.choice-grid article:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,20,60,.08)}
+.choice-grid article:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),#7c3aed);opacity:.5}
+.choice-grid article:last-child{background:linear-gradient(180deg,#f0f8f4,#fff)}
+.choice-grid article:last-child:before{background:linear-gradient(90deg,#42d6a4,#176d56)}
+.choice-grid h3{font-size:17px;display:flex;align-items:center;gap:8px}
+
+/* Survey / Thu hoạch intro */
+#reflection .eyebrow{background:linear-gradient(135deg,var(--blue),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#reflection>.card{border-top:4px solid;border-image:linear-gradient(90deg,var(--blue),#7c3aed,var(--amber)) 1;box-shadow:0 12px 32px rgba(20,20,60,.08)}
+#reflection h1{background:linear-gradient(135deg,#15162b,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Sân khấu heading */
+#screen>.card{border-top:4px solid;border-image:linear-gradient(90deg,var(--blue),#7c3aed) 1}
+#screen h1{background:linear-gradient(135deg,#15162b,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#screenMsg{border-radius:14px}
+
+/* Submissions cards polish */
+.submission{border-radius:18px;background:linear-gradient(180deg,#fff,#fafafd);transition:transform .15s,box-shadow .15s;border:1px solid var(--line)}
+.submission:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,20,60,.08)}
+.submission .team{background:linear-gradient(135deg,var(--blue),#1d4f9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-size:11px}
+
+/* Kịch bản card heading polish */
+#script>.card{border-top:4px solid;border-image:linear-gradient(90deg,var(--blue),#7c3aed,var(--amber)) 1}
+#script h1{background:linear-gradient(135deg,#15162b,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Teacher card heading */
+#teacher>.card:first-child{border-top:4px solid;border-image:linear-gradient(90deg,var(--blue),var(--amber)) 1}
+#teacher h1{background:linear-gradient(135deg,#15162b,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Notice polish */
+.notice{border-radius:14px;border-left:4px solid #c8beee}
+.notice.success{border-left-color:#42d6a4}
+.notice.warning{border-left-color:var(--amber)}
+.notice.error{border-left-color:#e74c5e}
+
+/* Theme strip polish */
+.theme-strip article{background:linear-gradient(180deg,#fff,#fafafd);border-radius:14px;transition:transform .15s}
+.theme-strip article:hover{transform:translateY(-2px)}
+.theme-strip strong{background:linear-gradient(135deg,var(--blue),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* Progress dots polish */
+.progress .dot.active{box-shadow:0 0 0 5px rgba(18,56,114,.12);background:linear-gradient(135deg,var(--blue),#1d4f9c)}
+
+/* Input focus glow */
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 4px rgba(18,56,114,.08)}
+
+/* Code display */
+.code{background:linear-gradient(135deg,#f0eefb,#fff);padding:16px 20px;border-radius:14px;border:1px solid #e2dcf7}
+
+/* Footer polish */
+.footer{border-top:0;background:linear-gradient(180deg,transparent,#eeedf5);padding:28px 0;border-radius:14px 14px 0 0}
+
+@media(max-width:580px){
+  .team-chip{min-width:0;padding:10px 12px;border-radius:12px}
+  .choice-grid article:hover,.submission:hover,.theme-strip article:hover{transform:none}
+  .steps div{padding-left:14px}
+}
