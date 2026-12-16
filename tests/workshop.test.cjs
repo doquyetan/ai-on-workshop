@@ -177,7 +177,7 @@ test('AI summaries require the facilitator PIN and show a hint only to the facil
  ]};
  const a=app(new Map(),options);a.fill('screenRoom','TEST01');a.run("teacherPin='TESTPIN'");
  await a.run("loadTeamSummary('TEST01',false)");
- assert.match(a.nodes.get('judgeRank').innerHTML,/Nhóm 1 rõ nhất/);
+ assert.match(a.nodes.get('judgeRank').innerHTML,/Nhóm 1.*★★★/);
  assert.equal(a.calls.filter(x=>x.action==='list-team-summaries').length,1);
  a.run("teacherPin=''");await a.run("loadTeamSummary('TEST01',false)");
  assert.match(a.nodes.get('assessmentStatus').textContent,/Nhập mã điều phối/);

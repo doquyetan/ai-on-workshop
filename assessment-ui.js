@@ -36,16 +36,29 @@ async function loadTeamSummary(code){
     if(assessmentCache?.code!==code){$('assessmentTable').innerHTML='';assessmentRows=[];$('downloadAssessment').disabled=true;}
   }
 }
-/* Gợi ý cho người điều phối: so số tiêu chí "Đã thể hiện rõ" theo thứ tự BẬT, rồi NGHĨ, rồi HỌC. Không hiển thị cho sinh viên. */
+/* Xếp hạng sao cho người điều phối: mỗi tiêu chí "clear" = 1 sao, tối đa 3 sao. Không hiển thị cho sinh viên. */
 function judgeHint(rows){
   const ready=rows.filter(r=>r.summary&&['bat','nghi','hoc'].every(k=>r.summary[k]));
   if(!ready.length)return '';
-  const vec=r=>['bat','nghi','hoc'].map(k=>r.summary[k].status==='clear'?1:0);
-  const ranked=ready.map(r=>({team:r.team_no,v:vec(r)})).sort((a,b)=>b.v[0]-a.v[0]||b.v[1]-a.v[1]||b.v[2]-a.v[2]);
-  const top=ranked[0].v.join(),tied=ranked.filter(x=>x.v.join()===top).map(x=>'Nhóm '+x.team);
-  const label=v=>['BẬT','NGHĨ','HỌC'].filter((_,i)=>v[i]).join(', ')||'chưa đạt tiêu chí nào';
-  const head=tied.length>1?`Hòa: ${tied.join(', ')} (cùng đạt ${label(ranked[0].v)}).`:`Theo đánh giá AI: ${tied[0]} rõ nhất (đạt rõ: ${label(ranked[0].v)}).`;
-  return `<strong>Gợi ý cho người điều phối.</strong> ${esc(head)} Đây là gợi ý để bạn cân nhắc, không phải xếp hạng chính thức.`;
+  const score=r=>['bat','nghi','hoc'].reduce((s,k)=>s+(r.summary[k].status==='clear'?1:0),0);
+  const ranked=ready.map(r=>({team:r.team_no,stars:score(r),detail:['bat','nghi','hoc'].map(k=>r.summary[k].status)})).sort((a,b)=>b.stars-a.stars);
+  const maxStars=ranked[0].stars;
+  const starHtml=(n)=>'★'.repeat(n)+'<span style="opacity:.2">★</span>'.repeat(3-n);
+  const stageIcon=(s)=>s==='clear'?'<span style="color:#236548" title="Rõ">✔</span>':'<span style="color:#805e1b" title="Chưa đủ">–</span>';
+  const labels=['BẬT','NGHĨ','HỌC'];
+  let html='<div class="judge-ranking">';
+  html+='<p class="judge-title">Xếp hạng nhóm <span class="judge-note">Gợi ý · Người điều phối quyết định</span></p>';
+  for(const r of ranked){
+    const isBest=r.stars===maxStars&&maxStars>0;
+    html+=`<div class="judge-row${isBest?' judge-best':''}">`;
+    html+=`<span class="judge-team">Nhóm ${r.team}</span>`;
+    html+=`<span class="judge-stars" style="color:${r.stars>=3?'#236548':r.stars>=2?'#805e1b':'#596074'}">${starHtml(r.stars)}</span>`;
+    html+=`<span class="judge-detail">${r.detail.map((s,i)=>stageIcon(s)+labels[i]).join(' ')}</span>`;
+    if(isBest)html+='<span class="judge-badge">Gợi ý trao giải</span>';
+    html+='</div>';
+  }
+  html+='</div>';
+  return html;
 }
 let judgeTimer=null;
 function startJudge(){
@@ -60,6 +73,8 @@ function downloadTeamSummary(){
   const lines=['AI On. Bật tư duy kinh doanh, làm chủ cách học','Phòng: '+$('screenRoom').value,'Tiêu chí: BẬT — hiểu vấn đề; NGHĨ — tự lựa chọn; HỌC — tự giải thích.'];
   for(const row of assessmentRows){
     lines.push('\nNHÓM '+row.team_no+' — '+row.source_count+'/3 chặng đã lưu','Trạng thái cập nhật: '+({ready:'Đã cập nhật',pending:'Đang chờ',generating:'Đang tổng kết',error:'Cập nhật gặp lỗi'}[row.status]||'Chưa rõ'));
+    const stars=['bat','nghi','hoc'].reduce((s,k)=>s+(row.summary?.[k]?.status==='clear'?1:0),0);
+    lines.push('Số sao: '+'★'.repeat(stars)+'☆'.repeat(3-stars)+' ('+stars+'/3)');
     for(const [key,title]of [['bat','BẬT'],['nghi','NGHĨ'],['hoc','HỌC']]){const cell=row.summary?.[key];lines.push(title+': '+(cell?ASSESSMENT_LABELS[cell.status]:'Chưa có nhận xét'));if(cell){lines.push(cell.comment);for(const evidence of cell.evidence||[])lines.push('Căn cứ: '+evidence.quote);lines.push('Hỏi thêm: '+cell.question);}}
   }
   downloadText('AI-On-Tong-ket-'+$('screenRoom').value+'.txt',lines.join('\n'));
